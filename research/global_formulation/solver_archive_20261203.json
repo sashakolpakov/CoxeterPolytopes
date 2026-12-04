@@ -1,0 +1,94 @@
+{
+  "scope": "Numerical outputs from an auxiliary SCS run, a duplicate Clarabel point and a superseded GMP fixture.",
+  "files": 13,
+  "logical_bytes": 5586192,
+  "restoration": "Find the file below and run git restore with its group’s recovery commit and its original path. Use --worktree to restore the bytes without staging them.",
+  "example": "git restore --source=41b202bf4e9c83a11bc70c98839391ce05c9e13e --worktree -- results/global_scs_auxiliary01/iterations.csv",
+  "verification": "Compare the SHA-256 of the restored file with its entry below.",
+  "groups": [
+    {
+      "recovery_commit": "41b202bf4e9c83a11bc70c98839391ce05c9e13e",
+      "reason": "SCS stopped at its time limit on the auxiliary common-margin problem. The retained summary records a primal affine residual of 0.242 and no exact certificate.",
+      "files": [
+        {
+          "path": "results/global_scs_auxiliary01/iterations.csv",
+          "bytes": 1390313,
+          "sha256": "243527007154b6d0764c568f62e3da10521af5dbaed1a7de1881f3cdb10bb311"
+        },
+        {
+          "path": "results/global_scs_auxiliary01/solution.npz",
+          "bytes": 3631814,
+          "sha256": "f5275870d11898f432a17e18d82091bd9069efe43cca0d405ff06f824abb5fb1"
+        }
+      ]
+    },
+    {
+      "recovery_commit": "41b202bf4e9c83a11bc70c98839391ce05c9e13e",
+      "reason": "The polishing run reused the compressed numerical point from the preceding rounding run.",
+      "files": [
+        {
+          "path": "results/global_clarabel_certificate_ray_polish02/compressed_numerical_point.npz",
+          "bytes": 549943,
+          "sha256": "4de66f9671f83725e870c968fe4e8b3bc866505ec294651d2fdee1f614328601",
+          "identical_retained_path": "results/global_clarabel_certificate_ray_check01/compressed_numerical_point.npz"
+        }
+      ]
+    },
+    {
+      "recovery_commit": "84cfc4d05a9b47d3a33042f6191d634b9f2a23a6",
+      "reason": "The first GMP restart fixture expected an xVec label on an unlabelled initial array. The corrected regression is recorded in results/global_gmp_checkpoint_checks02/result.json.",
+      "files": [
+        {
+          "path": "results/global_gmp_checkpoint_checks01/first/native.result",
+          "bytes": 4109,
+          "sha256": "cce635764f71aecd6f8b0aa659a8d07255d051ccf9f1dcd4de7802f0a2afd11e"
+        },
+        {
+          "path": "results/global_gmp_checkpoint_checks01/first/native_metadata.json",
+          "bytes": 966,
+          "sha256": "fa433c1d0aa24e6ddc540269a2cbb05872a0dfc0e13dee030799aeb896a12186"
+        },
+        {
+          "path": "results/global_gmp_checkpoint_checks01/first/param.sdpa",
+          "bytes": 128,
+          "sha256": "f0e5fb92e7c68db4ceecbb53fabd0ad745a0bcd4a1c6c6b3e754ebd505aebf8d"
+        },
+        {
+          "path": "results/global_gmp_checkpoint_checks01/first/solver.stdout",
+          "bytes": 985,
+          "sha256": "6ab14fc2cefd076e152f8d74cf5fb182f0128ffd81bfdf1226467f1770cb4430"
+        },
+        {
+          "path": "results/global_gmp_checkpoint_checks01/input.dat-s",
+          "bytes": 213,
+          "sha256": "659bb6a9beb000fabd40a9d9d3cdb7eeba09f19f6323d67703a99e30ea0fa9a1"
+        },
+        {
+          "path": "results/global_gmp_checkpoint_checks01/resumed/gmp_initial.dat",
+          "bytes": 1045,
+          "sha256": "302cd92336b0ed0498268fab0f73ef9a128bbb03de80f0f950e7a2cf2912706c"
+        },
+        {
+          "path": "results/global_gmp_checkpoint_checks01/resumed/native.result",
+          "bytes": 4187,
+          "sha256": "893f51677e84b6ab6d8dc9dcfba1f73d5f02812106e11d8f5be1d720c1be5a42"
+        },
+        {
+          "path": "results/global_gmp_checkpoint_checks01/resumed/native_metadata.json",
+          "bytes": 1290,
+          "sha256": "30569b7a170eb6efdba3485fd4860b56830e2e76998ffc2092bc98f403e3dec6"
+        },
+        {
+          "path": "results/global_gmp_checkpoint_checks01/resumed/param.sdpa",
+          "bytes": 128,
+          "sha256": "f0e5fb92e7c68db4ceecbb53fabd0ad745a0bcd4a1c6c6b3e754ebd505aebf8d"
+        },
+        {
+          "path": "results/global_gmp_checkpoint_checks01/resumed/solver.stdout",
+          "bytes": 1071,
+          "sha256": "1716ac3cc99bea3c2b9ea5879b9513cf283240d3f0fc12dcc2b59f862efa866e"
+        }
+      ]
+    }
+  ]
+}

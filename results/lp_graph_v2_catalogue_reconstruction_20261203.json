@@ -1,0 +1,54 @@
+{
+  "status": "PASS_BOUNDED_RESEARCH_CHECK",
+  "command": [
+    "scripts/check_lp_revision_support_graph.py"
+  ],
+  "elapsed_seconds": 0.966,
+  "peak_process_tree_rss_bytes": 81428480,
+  "initial_resources": {
+    "free_disk_gib": 188.75,
+    "available_memory_gib": 6.75,
+    "disk_free_bytes": 202665263104,
+    "disk_total_bytes": 994610155520,
+    "available_memory_bytes": 7252557824,
+    "physical_memory_bytes": 25769803776,
+    "free_disk_percent": 20.376352,
+    "available_memory_percent": 28.143628,
+    "resource_policy": {
+      "id": "percentage-v1-20261025",
+      "admission_disk_percent": 2,
+      "admission_memory_percent": 15,
+      "abort_disk_percent": 1,
+      "abort_memory_percent": 6,
+      "cleanup_disk_percent": 2,
+      "rounding_digits": 6,
+      "source_sha256": "51ff53ece114b805c50a79f1e69a72ba4f275296b4239679232fda2c3430114f"
+    }
+  },
+  "wall_limit_seconds": 300,
+  "rss_limit_bytes": 5000000000,
+  "threads": 1,
+  "wall_time_policy": {
+    "source": "User instruction, 22 November 2026",
+    "request": "we need probably 5 minutes or so.",
+    "wall_limit_seconds": 300,
+    "supersedes_scientific_default_seconds": 59,
+    "thread_lock_and_resource_gates_unchanged": true,
+    "memory_policy": "separate explicit 5GB user authorization"
+  },
+  "memory_policy": {
+    "source": "User instruction, 22 November 2026",
+    "request": "you can use up to 5Gb memory",
+    "rss_limit_bytes": 5000000000,
+    "units": "decimal GB; 5,000,000,000 bytes",
+    "supersedes_scientific_default_rss_bytes": 1073741824,
+    "wall_time_thread_lock_and_resource_gates_unchanged": true
+  },
+  "historical_runner_sha256": "4d8a2a74fa9fddcac796ca60f59505e633eb1f9912d4418a4e563debf4594132",
+  "previous_runner_sha256": "dae352803a8834bb892c47d2413de87d67f13996335ef4c437e344cf112e27a8",
+  "stdout_bytes": 1291,
+  "stdout": "{\"certificate_sha256\": \"5a8a96974434046a8f3717990f0b5f9a6c67bf7b7fe926cdd074644335e0e168\", \"combined\": {\"dual_rows\": 2488, \"dual_variables\": 3324, \"eta\": \"1\", \"groups\": {\"arithmetic_16\": {\"best_disjoint_sum_equals_one\": 9, \"classes\": 49, \"disjoint_sum_at_least_one\": 40, \"local_exclusions\": 9, \"minimum_best_disjoint_sum\": \"1\", \"minimum_example\": \"a16.g05.O7_A3\", \"rational_certificates\": 40}, \"arithmetic_17\": {\"best_disjoint_sum_equals_one\": 0, \"classes\": 39, \"disjoint_sum_at_least_one\": 32, \"local_exclusions\": 7, \"minimum_best_disjoint_sum\": \"12523/12500\", \"minimum_example\": \"a17.g11.whole\", \"rational_certificates\": 32}, \"compact_18_to_29\": {\"best_disjoint_sum_equals_one\": 60, \"classes\": 829, \"disjoint_sum_at_least_one\": 678, \"local_exclusions\": 151, \"minimum_best_disjoint_sum\": \"1\", \"minimum_example\": \"compact.n18:at_least_two_dominants\", \"rational_certificates\": 678}}, \"primal_rows\": 5147}, \"compact\": {\"dual_rows\": 2224, \"dual_variables\": 3157, \"eta\": \"1\", \"groups\": {\"compact_18_to_29\": {\"best_disjoint_sum_equals_one\": 60, \"classes\": 829, \"disjoint_sum_at_least_one\": 678, \"local_exclusions\": 151, \"minimum_best_disjoint_sum\": \"1\", \"minimum_example\": \"compact.n18:at_least_two_dominants\", \"rational_certificates\": 678}}, \"primal_rows\": 4876}, \"compact_classes_reused\": 829}\n",
+  "runner_sha256": "7dff95917bb7cf6eb84f772e7a26aed4b936439b6a5fb1a7107eba444aede386",
+  "checker_sha256": "7ff67c2f1c07738152d51e01d602fb62a1f92b6696f30d99d8c6e1d3b019d4d2",
+  "lock_owner": "wrapper"
+}

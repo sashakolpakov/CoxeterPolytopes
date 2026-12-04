@@ -1,6 +1,6 @@
 # Current bounds and verification
 
-Updated 23 November 2026. The repository has four prepared submission
+Updated 3 December 2026. The repository has four prepared submission
 manuscripts within its existing three paper families.
 Their results are internally reviewed written proofs at the stated geometric,
 literature and finite-data inputs. No new polytope example is claimed.
@@ -31,7 +31,7 @@ scopes and references are in the [assumption register](manuscript_assumptions.md
 | Dimension bounds 57 / 17 / 15 | [41 pages](../arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf) | [main.tex](../arxiv/hyperbolic_coxeter_dimension_bounds/main.tex) |
 | Sharp right-angled dimensions 8 / 4 | [6 pages, 2 figures](../arxiv/sharp_dimension_bounds_8_and_4/main.pdf) | [main.tex](../arxiv/sharp_dimension_bounds_8_and_4/main.tex) |
 | On the second smallest ideal right-angled hyperbolic four-polytope | [18 pages, 5 figures](../arxiv/ideal_four_dimensional_volume_and_structure/main.pdf) | [main.tex](../arxiv/ideal_four_dimensional_volume_and_structure/main.tex) |
-| Linear programming certificates for dimension bounds of hyperbolic Coxeter polytopes | [36 pages](../arxiv/linear_programming_dimension_bounds/main.pdf) | [main.tex](../arxiv/linear_programming_dimension_bounds/main.tex) |
+| Linear programming certificates for dimension bounds of hyperbolic Coxeter polytopes | [35 pages](../arxiv/linear_programming_dimension_bounds/main.pdf) | [main.tex](../arxiv/linear_programming_dimension_bounds/main.tex) |
 
 The concise article contains the main geometric arguments; its
 [GitHub proof catalogue](../arxiv/hyperbolic_coxeter_dimension_bounds/ADDENDA.md)
@@ -46,18 +46,20 @@ The [contents guide](../arxiv/DIMENSION_BOUNDS.md) identifies their locations.
 The [LP companion](../arxiv/linear_programming_dimension_bounds/README.md)
 recovers the same three bounds through a common homogeneous feasibility
 and certificate argument, retaining proved local inequalities and complete
-domains as inputs. Its prior reviewed four-file
-[working edition](../manuscripts/linear_programming_dimension_bounds/README.md)
-is preserved separately. Preparing this submission adds typesetting and
-source-package records, not new mathematical or Lean execution.
+domains as inputs. In its revised compact proofs, local theorems exclude
+167 configurations. The remaining 678 compact and 72 additional arithmetic
+classes each have a selection of inequalities with disjoint supports and
+a total lower bound of at least one. The exact check compares the stated
+selections with the combined catalogue.
+[Witnesses](../repro/lp_dimension_bounds/disjoint_supports.json) ·
+[Verification guide](../repro/lp_dimension_bounds/README.md) ·
+[Earlier working edition](../manuscripts/linear_programming_dimension_bounds/README.md)
 
 All three LP recoveries are complete at their stated local inputs. The
 [LP proof index](../notes/lp/README.md) selects the formulations and
 [exact certificate records](../notes/lp/existing_proof_lp_recovery_results_20261118.md).
 The subsequent 21–23 November search for additional finite-volume constraints
-has been removed. It established no improved dimension bound; the retained
-LP conclusions remain **57 / 17 / 15**. This documentation update reruns no
-mathematical checker, solver, Lean module or TeX build.
+has been removed. The recovered LP bounds are **57 / 17 / 15**.
 
 Each source folder also contains its matching `main.pdf`, beside `main.tex`,
 `references.bib` and the generated

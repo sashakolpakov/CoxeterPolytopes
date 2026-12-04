@@ -7,13 +7,11 @@ current article to complete written proofs, four small public arithmetic
 certificate snapshots and conditional Lean sources with actual audit records.
 The historical selectors below retain their original editions and scopes.
 
-For the LP companion's completed recovery of the same three bounds, use the
-[LP proof index](../notes/lp/README.md) and
-[exact recovery records](../notes/lp/existing_proof_lp_recovery_results_20261118.md).
-They identify the finite-volume certificate and the common compact/arithmetic
-assembler, saved rational certificates and separate regeneration checks.
-The later additional-constraint search has been removed; it is not a
-reproduction dependency.
+For the LP companion, the [v2 reproduction guide](lp_dimension_bounds/README.md)
+gives two ways to check the compact and compact arithmetic certificates from
+a fresh checkout. The [LP proof index](../notes/lp/README.md) and
+[original recovery records](../notes/lp/existing_proof_lp_recovery_results_20261118.md)
+cover the finite-volume calculation and the archived rational LP solutions.
 
 Start with the **[detailed reproduction guide](https://sashakolpakov.github.io/CoxeterPolytopes/reproducibility.html)**
 and [mathematical algorithm contracts](https://sashakolpakov.github.io/CoxeterPolytopes/algorithms.html).

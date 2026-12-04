@@ -1,0 +1,54 @@
+{
+  "status": "PASS_BOUNDED_RESEARCH_CHECK",
+  "command": [
+    "scripts/check_lp_disjoint_witness.py"
+  ],
+  "elapsed_seconds": 0.18,
+  "peak_process_tree_rss_bytes": 29818880,
+  "initial_resources": {
+    "free_disk_gib": 188.75,
+    "available_memory_gib": 6.76,
+    "disk_free_bytes": 202665238528,
+    "disk_total_bytes": 994610155520,
+    "available_memory_bytes": 7254130688,
+    "physical_memory_bytes": 25769803776,
+    "free_disk_percent": 20.376349,
+    "available_memory_percent": 28.149732,
+    "resource_policy": {
+      "id": "percentage-v1-20261025",
+      "admission_disk_percent": 2,
+      "admission_memory_percent": 15,
+      "abort_disk_percent": 1,
+      "abort_memory_percent": 6,
+      "cleanup_disk_percent": 2,
+      "rounding_digits": 6,
+      "source_sha256": "51ff53ece114b805c50a79f1e69a72ba4f275296b4239679232fda2c3430114f"
+    }
+  },
+  "wall_limit_seconds": 300,
+  "rss_limit_bytes": 5000000000,
+  "threads": 1,
+  "wall_time_policy": {
+    "source": "User instruction, 22 November 2026",
+    "request": "we need probably 5 minutes or so.",
+    "wall_limit_seconds": 300,
+    "supersedes_scientific_default_seconds": 59,
+    "thread_lock_and_resource_gates_unchanged": true,
+    "memory_policy": "separate explicit 5GB user authorization"
+  },
+  "memory_policy": {
+    "source": "User instruction, 22 November 2026",
+    "request": "you can use up to 5Gb memory",
+    "rss_limit_bytes": 5000000000,
+    "units": "decimal GB; 5,000,000,000 bytes",
+    "supersedes_scientific_default_rss_bytes": 1073741824,
+    "wall_time_thread_lock_and_resource_gates_unchanged": true
+  },
+  "historical_runner_sha256": "4d8a2a74fa9fddcac796ca60f59505e633eb1f9912d4418a4e563debf4594132",
+  "previous_runner_sha256": "dae352803a8834bb892c47d2413de87d67f13996335ef4c437e344cf112e27a8",
+  "stdout_bytes": 245,
+  "stdout": "{\"archived_candidate\": {\"eta\": \"1\", \"identical_class_vectors\": 742, \"nonbinary_row_multipliers\": 0, \"row_multipliers\": 3323}, \"classes\": {\"arithmetic_certified\": 72, \"arithmetic_excluded\": 16, \"compact_certified\": 678, \"compact_excluded\": 151}}\n",
+  "runner_sha256": "7dff95917bb7cf6eb84f772e7a26aed4b936439b6a5fb1a7107eba444aede386",
+  "checker_sha256": "3e4a71c33f6772e1a93dcf52586867e7bec573374f6ab8ae4a2f1a34ba0ad905",
+  "lock_owner": "wrapper"
+}

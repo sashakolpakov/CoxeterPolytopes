@@ -4,7 +4,7 @@ Coxeter polytopes: proofs and verification
 This repository studies dimension bounds, reflection chambers and
 right-angled volume and structure problems. The documentation explains the
 arguments, their finite algorithms and the limits of the verification.
-Updated 23 November 2026.
+Updated 3 December 2026.
 
 There are **four prepared arXiv manuscripts within three paper families**.
 A combined
@@ -13,12 +13,9 @@ dimension bounds. Separate articles treat sharp right-angled dimensions and the
 second ideal four-dimensional volume. An LP companion recovers the three
 general dimension bounds through a common certificate framework, retaining
 the proved local inequalities and complete domains as inputs.
-These three LP recoveries are complete at their stated inputs. The retained
-proofs and certificates are described in :doc:`linear_programming`; the later
-search for additional finite-volume constraints has been removed.
-Local preparation has not submitted a manuscript to arXiv.
-These presentation revisions preserve the mathematical conclusions;
-no new polytope example is claimed.
+The revised compact proofs give disjoint selections of local inequalities
+for 750 classes and identify the local exclusion for each of the other 167.
+See :doc:`linear_programming` for the certificates and their verification.
 
 Current dimension comparison
 ----------------------------
@@ -130,17 +127,15 @@ have complete source folders and reading PDFs:
   history of the compact and ideal extremal questions.
 * :download:`Dimension bounds 57 / 17 / 15, forty-one pages <../../arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf>`:
   a concise submission with the :download:`complete 551-page proof addenda <../../manuscripts/addenda/dimension_bounds_20261030/main.pdf>` retained separately.
-* :download:`Linear programming certificates for dimension bounds, thirty-six pages <../../arxiv/linear_programming_dimension_bounds/main.pdf>`:
-  one homogeneous feasibility and certificate principle, dimension
-  monotonicity, complete input domains and exact LP recoveries of 57/17/15.
+* :download:`Linear programming certificates for dimension bounds, thirty-five pages <../../arxiv/linear_programming_dimension_bounds/main.pdf>`:
+  vertex–face weights in finite volume and disjoint-support certificates
+  for the two compact cases.
 
 All four sources include the author and AI-use acknowledgment. Each folder
 contains ``main.tex``, ``references.bib`` and ``main.bbl`` and builds with standard
 pdfLaTeX and BibTeX, or ``latexmk -pdf main.tex``. The three earlier builds
 recorded on 30 October and 4 November passed with zero TeX or BibTeX warnings
-and no undefined references or citations. The LP manuscript has separate
-:download:`build <../../release/linear_programming_dimension_bounds/build_language03_20261119.json>`
-and :download:`local source-package <../../release/linear_programming_dimension_bounds/package_language03_20261119.json>` receipts.
+and no undefined references or citations.
 The
 :download:`submission-edition guide <../arxiv_submission_editions_20261028.md>`
 and :download:`current manifest <../../release/manifest.json>`

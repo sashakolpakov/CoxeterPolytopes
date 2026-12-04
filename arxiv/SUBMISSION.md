@@ -18,7 +18,7 @@ to arXiv. Upload packages belong in the ignored `dist/` directory; the
 | Dimension bounds **57 / 17 / 15** | [Concise main.tex](hyperbolic_coxeter_dimension_bounds/main.tex) and [bibliography](hyperbolic_coxeter_dimension_bounds/references.bib) | [Addendum map](hyperbolic_coxeter_dimension_bounds/ADDENDA.md), [complete source](../manuscripts/addenda/dimension_bounds_20261030/main.tex), [551-page complete proof PDF](../manuscripts/addenda/dimension_bounds_20261030/main.pdf) |
 | Sharp right-angled dimensions **8 / 4** | [main.tex](sharp_dimension_bounds_8_and_4/main.tex), with the bibliography in that folder | [Retained 6-page PDF](sharp_dimension_bounds_8_and_4/main.pdf) |
 | Second ideal right-angled four-volume | [main.tex](ideal_four_dimensional_volume_and_structure/main.tex), with the bibliography in that folder | [Retained 18-page PDF](ideal_four_dimensional_volume_and_structure/main.pdf) |
-| LP certificates for dimension bounds **57 / 17 / 15** | [main.tex](linear_programming_dimension_bounds/main.tex) and [bibliography](linear_programming_dimension_bounds/references.bib) | [36-page PDF](linear_programming_dimension_bounds/main.pdf), [source and package guide](linear_programming_dimension_bounds/README.md) |
+| LP certificates for dimension bounds **57 / 17 / 15** | [main.tex](linear_programming_dimension_bounds/main.tex) and [bibliography](linear_programming_dimension_bounds/references.bib) | [35-page PDF](linear_programming_dimension_bounds/main.pdf), [source and package guide](linear_programming_dimension_bounds/README.md) |
 
 ## Combined dimension-bound submission
 
@@ -51,11 +51,10 @@ contains the standard TeX commands and the monitored repository command.
 **Title:** Linear programming certificates for dimension bounds of hyperbolic Coxeter polytopes
 **Author:** Alexander Kolpakov
 
-The 36-page companion recovers the existing bounds 57/17/15 from the proved
-local inequalities and complete domains. One feasibility and certificate
-framework performs the global combination. The arithmetic pruning and other
-local theorem inputs retain their stated roles; this preparation runs no
-mathematical checkers.
+The 35-page companion recovers 57/17/15 from the proved local inequalities
+and classifications. In the two compact cases it gives disjoint selections
+of inequalities for 750 configuration classes. The other 167 classes are
+excluded by local theorems. [Witnesses and reproduction](../repro/lp_dimension_bounds/README.md)
 
 The canonical source folder is
 [`arxiv/linear_programming_dimension_bounds/`](linear_programming_dimension_bounds/README.md).
@@ -77,8 +76,8 @@ research data and Lean products are excluded. Build and package receipts
 are under `release/linear_programming_dimension_bounds/`, with their current
 paths and hashes in the [release manifest](../release/manifest.json).
 
-**Comments:** 36 pages; exact LP certificates, local theorem sources and
-reproduction records at https://github.com/sashakolpakov/CoxeterPolytopes.
+**Comments:** 35 pages. Exact certificates and source data are available at
+[github.com/sashakolpakov/CoxeterPolytopes](https://github.com/sashakolpakov/CoxeterPolytopes/tree/main/repro/lp_dimension_bounds).
 
 ## Bibliography and compiled editions
 

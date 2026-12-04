@@ -29,8 +29,8 @@ these submissions. The mathematical conclusions are unchanged.
      - Defect count, equality spectrum, actual cutting and restricted recognition.
      - :download:`main.tex <../../arxiv/ideal_four_dimensional_volume_and_structure/main.tex>`, :download:`references.bib <../../arxiv/ideal_four_dimensional_volume_and_structure/references.bib>`, :download:`main.bbl <../../arxiv/ideal_four_dimensional_volume_and_structure/main.bbl>`; :download:`proof map <../ideal_ra4_volume_and_structure_proof_map.md>`.
    * - :download:`LP certificates for dimension bounds 57 / 17 / 15 <../../arxiv/linear_programming_dimension_bounds/main.pdf>`
-     - 36
-     - Linear feasibility, incidence weights and squared projection norms; exact rational certificates.
+     - 35
+     - Weights on vertex–face incidences and disjoint supports of inequalities on squared projection norms.
      - :download:`main.tex <../../arxiv/linear_programming_dimension_bounds/main.tex>`, :download:`references.bib <../../arxiv/linear_programming_dimension_bounds/references.bib>`, :download:`main.bbl <../../arxiv/linear_programming_dimension_bounds/main.bbl>`; :download:`submission guide <../../arxiv/linear_programming_dimension_bounds/README.md>`.
 
 The :download:`compact RA4 source <../../manuscripts/compact_ra4_volume_constraints.tex>`
@@ -58,16 +58,13 @@ classes, then proves their linear programming consequences. The
 :download:`short LP reading guide <../../notes/lp/LP_READING_GUIDE.md>`
 explains the projection-norm variables, dual inequalities and diagram marks.
 The :download:`completed LP proof index <../../notes/lp/README.md>` selects
-the formulations and exact certificate records for 57/17/15. The subsequent
-additional-constraint search has been removed; it changes no manuscript or
-accepted bound. See :ref:`lp-retained-certificates` for the retained evidence.
-Its
+the formulations and exact certificate records for 57/17/15. See
+:ref:`lp-retained-certificates` for the retained evidence. The
 :download:`prior reviewed working edition <../../manuscripts/linear_programming_dimension_bounds/README.md>`
-retains the four TeX files and matching PDF. The canonical submission uses
-one TeX file and a BibTeX bibliography, with separate
-:download:`build <../../release/linear_programming_dimension_bounds/build_language03_20261119.json>`
-and :download:`local package <../../release/linear_programming_dimension_bounds/package_language03_20261119.json>` receipts.
-The package guide identifies the local ZIP; no arXiv upload is claimed.
+retains the four TeX files and matching PDF. The revised proofs give a
+disjoint-support certificate for each of the 750 classes requiring a norm
+estimate. The :download:`verification guide <../../repro/lp_dimension_bounds/README.md>`
+explains how to read each certificate.
 
 Open ``main.tex`` in a TeX editor configured for pdfLaTeX and BibTeX, or run
 ``latexmk -pdf main.tex`` from the paper's folder. No Python is needed.

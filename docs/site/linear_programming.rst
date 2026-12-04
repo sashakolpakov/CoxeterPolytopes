@@ -1,14 +1,12 @@
 Linear programming and the dimension bounds
 ===========================================
 
-The :download:`36-page LP manuscript <../../arxiv/linear_programming_dimension_bounds/main.pdf>`
+The :download:`35-page LP manuscript <../../arxiv/linear_programming_dimension_bounds/main.pdf>`
 combines proved local inequalities to recover three existing bounds.
 All three recoveries are complete at their stated geometric, arithmetic and
 finite-data inputs. The
 :download:`LP proof index <../../notes/lp/README.md>` identifies the retained
-work. The subsequent 21–23 November search for additional finite-volume
-constraints has been removed; it established no improved bound. The manuscript
-and its matching PDF retain their existing mathematical content.
+work.
 
 .. list-table:: Bounds recovered by the current LP arguments
    :header-rows: 1
@@ -78,6 +76,17 @@ contradicting the geometric upper bound. Exact rational checks verify
 these multipliers. The manuscript combines configuration classes into a
 homogeneous feasibility problem; scaling expresses the strict upper bound
 without choosing a fixed numerical tolerance.
+
+In the revised proof the vertices of a graph are the local inequalities
+applicable to a configuration. Two vertices are adjacent when their
+inequalities use a common coordinate. The selected vertices form an
+independent set whose lower bounds sum to at least one. Giving the selected
+inequalities multiplier one proves the desired contradiction. The
+:download:`witness file <../../repro/lp_dimension_bounds/disjoint_supports.json>`
+records these choices for 678 compact and 72 additional arithmetic classes,
+and the local theorems that exclude the other 167. The
+:download:`verification guide <../../repro/lp_dimension_bounds/README.md>`
+explains how to check each choice against the catalogue.
 
 Finite volume and diagram marks
 --------------------------------
@@ -157,6 +166,8 @@ depends on retained finite data; its complete older matrix is not included
 in the public source checkout. The :doc:`reproducibility` chapter distinguishes
 publicly available inputs from the unuploaded bulk collection.
 
-The 23 November documentation update runs only documentation and publication
-checks. It does not repeat these mathematical executions or add Lean or TeX
-verification.
+For the graph revision, two checks ran in a clean checkout. The
+:download:`witness replay <../../results/lp_graph_v2_witness_replay_20261203.json>`
+verified the selected inequalities. The
+:download:`catalogue reconstruction <../../results/lp_graph_v2_catalogue_reconstruction_20261203.json>`
+found the selections again and reproduced the published certificate byte for byte.

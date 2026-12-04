@@ -23,7 +23,7 @@ remains the proof addendum, with its [source](addenda/dimension_bounds_20261030/
 | Dimension bounds 57 / 17 / 15 | [41 pages](../arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf) | [main.tex](../arxiv/hyperbolic_coxeter_dimension_bounds/main.tex) |
 | Sharp right-angled dimensions 8 / 4 | [6 pages, 2 figures](../arxiv/sharp_dimension_bounds_8_and_4/main.pdf) | [main.tex](../arxiv/sharp_dimension_bounds_8_and_4/main.tex) |
 | On the second smallest ideal right-angled hyperbolic four-polytope | [18 pages, 5 figures](../arxiv/ideal_four_dimensional_volume_and_structure/main.pdf) | [main.tex](../arxiv/ideal_four_dimensional_volume_and_structure/main.tex) |
-| Linear programming certificates for dimension bounds of hyperbolic Coxeter polytopes | [36 pages](../arxiv/linear_programming_dimension_bounds/main.pdf) | [main.tex](../arxiv/linear_programming_dimension_bounds/main.tex) |
+| Linear programming certificates for dimension bounds of hyperbolic Coxeter polytopes | [35 pages](../arxiv/linear_programming_dimension_bounds/main.pdf) | [main.tex](../arxiv/linear_programming_dimension_bounds/main.tex) |
 
 The complete proof addendum has 71 pages of main exposition, followed by the complete
 case appendices from page 72. The appendices supply necessary proof steps.
@@ -46,8 +46,6 @@ The three earlier four-step pdfLaTeX/BibTeX builds passed with zero warnings and
 undefined references or citations.
 The LP submission's separate build and package receipts are indexed in
 [`release/manifest.json`](../release/manifest.json).
-No new mathematical checks or
-Lean modules were executed for these presentation revisions.
 
 For serial plans and resource rules, use [repro/README.md](../repro/README.md).
 Written proof, source audit, exact computation, conditional Lean and PDF
@@ -62,9 +60,15 @@ inputs within the same paper families. Use the
 
 The prepared [Linear programming certificates for dimension bounds of
 hyperbolic Coxeter polytopes](../arxiv/linear_programming_dimension_bounds/main.pdf)
-is a 36-page companion in the dimension-bound family. It derives 57/17/15
-from local inequalities by linear programming, with a common proof of
-monotonicity in the dimension threshold. The
+is a 35-page companion in the dimension-bound family. It derives 57/17/15
+from local inequalities by linear programming. For each of 678 compact
+classes and 72 additional arithmetic classes, it identifies local
+inequalities with disjoint supports whose lower bounds sum to at least
+one. The other 167 classes have explicit local exclusions.
+[Named witnesses](../repro/lp_dimension_bounds/disjoint_supports.json) ·
+[Verification guide](../repro/lp_dimension_bounds/README.md)
+
+The
 [short reading guide](../notes/lp/LP_READING_GUIDE.md) explains the variables,
 dual certificates and diagram markings. The article states the local
 geometric hypotheses, exhaustive configuration classes and numerical

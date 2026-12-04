@@ -1,6 +1,6 @@
 # arXiv submission editions
 
-Updated 19 November 2026. Four prepared manuscripts belong to the existing
+Updated 3 December 2026. Four prepared manuscripts belong to the existing
 three paper families. One combined article joins the finite-volume, compact
 and arithmetic compact dimension proofs; its LP companion recovers those
 same bounds through a common feasibility and certificate framework.
@@ -14,7 +14,7 @@ Preparing a source folder does not submit it to arXiv.
 | Sharp dimension bounds for right-angled hyperbolic polytopes | [main.tex](../arxiv/sharp_dimension_bounds_8_and_4/main.tex) | [6 pages](../arxiv/sharp_dimension_bounds_8_and_4/main.pdf) | 2 | Finite-volume right-angled dimension at most 8; entirely ideal dimension at most 4. Both bounds are attained by known examples. |
 | On the second smallest ideal right-angled hyperbolic four-polytope | [main.tex](../arxiv/ideal_four_dimensional_volume_and_structure/main.tex) | [18 pages](../arxiv/ideal_four_dimensional_volume_and_structure/main.pdf) | 5 | The second ideal volume is 8π²/3, uniquely attained by the reflected 24-cell double. A separate restricted facet-spectrum theorem gives chains of 24-cells. |
 | Dimension bounds for hyperbolic Coxeter polytopes | [main.tex](../arxiv/hyperbolic_coxeter_dimension_bounds/main.tex) | [41 pages](../arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf) | 0 | Finite-volume dimension at most 57, compact dimension at most 17, compact arithmetic dimension at most 15. |
-| Linear programming certificates for dimension bounds of hyperbolic Coxeter polytopes | [main.tex](../arxiv/linear_programming_dimension_bounds/main.tex) | [36 pages](../arxiv/linear_programming_dimension_bounds/main.pdf) | 0 | LP recovery of the existing bounds 57/17/15 from proved local inequalities and complete domains. |
+| Linear programming certificates for dimension bounds of hyperbolic Coxeter polytopes | [main.tex](../arxiv/linear_programming_dimension_bounds/main.tex) | [35 pages](../arxiv/linear_programming_dimension_bounds/main.pdf) | 0 | Vertex–face weights for finite volume and disjoint-support certificates in the two compact cases recover 57/17/15. |
 
 The [current source/PDF manifest](../release/manifest.json)
 records the exact editions. Each upload folder contains `main.tex`,
@@ -32,9 +32,19 @@ The [canonical LP submission](../arxiv/linear_programming_dimension_bounds/READM
 contains a single `main.tex`, `references.bib`, the generated `main.bbl`
 and the matching PDF. The four reviewed TeX files and PDF in
 [`manuscripts/linear_programming_dimension_bounds/`](../manuscripts/linear_programming_dimension_bounds/README.md)
-remain the prior working edition. The conversion inlines the TeX sections
-and supplies a BibTeX bibliography; it does not change the mathematical
-models or rerun their checkers.
+are the prior working edition. The 35-page revision gives an explicit
+selection of local norm inequalities for 678 compact and 72 additional
+arithmetic classes. In each class, the selected supports are disjoint and
+the sum of the rational lower bounds is at least one. For the remaining
+167 classes the catalogue identifies a local exclusion theorem.
+[Witnesses](../repro/lp_dimension_bounds/disjoint_supports.json) ·
+[Verification guide](../repro/lp_dimension_bounds/README.md)
+
+Hexagon accepted the revision as `2611.01157v2` at 02:47:06 UTC on
+4 December 2026 (3 December in Toronto). The receipt records HTTP 202
+and the status `processing` at that time.
+[Hexagon submission](https://hexagonmath.org/abs/2611.01157) ·
+[Version 2 receipt](../release/linear_programming_dimension_bounds/hexagon_v2_20261203.json)
 
 The local archive is
 `dist/CoxeterPolytopes-linear-programming-dimension-bounds-arxiv.zip`,
@@ -111,7 +121,7 @@ no earlier public priority is claimed for related local results.
 | Finite-volume 57 | [Reproduction map](finite_volume57_reproduce.md) | The 259-unit current-rule conjunction and earlier bounded replacements retain their explicit premises; no combined 146-job replay is claimed. |
 | Compact 17 | [Complete proof map](compact17_consolidated_proof_map_20261025.md) | Full written case proofs, with selected conditional scalar/composition kernels. |
 | Compact arithmetic 15 | [Dependency map](compact_arithmetic_consolidation_proof_map_20261025.md) | Four computed premises, the compact theorem and the published golden-lattice theorem remain explicit. |
-| LP recovery of 57/17/15 | [LP paradigm and evidence guide](../notes/lp/UNIFORM_LP_PARADIGM.md) | Retained local theorems and complete domains feed the common LP framework. Exact certificates have their own execution records; submission typesetting adds no mathematical replay. |
+| LP recovery of 57/17/15 | [Formulation](../notes/lp/UNIFORM_LP_PARADIGM.md) and [witness verification](../repro/lp_dimension_bounds/README.md) | The geometry and classifications are premises. The compact and arithmetic witness checks verify the selected rows in the combined catalogue. |
 
 The two right-angled script-only selections use small tracked inputs and require
 none of the unuploaded bulk collection. The broader dimension arguments retain
@@ -194,25 +204,20 @@ of the long article is made.
 
 The three earlier four-step builds passed with zero TeX or BibTeX warnings,
 no undefined references or citations, and Type 1 fonts. Their PDFs have
-6, 18 and 41 pages; the LP submission adds a 36-page PDF with separate
-receipts below. The full proof addendum retains its 551 pages. The builds' temporary
+6, 18 and 41 pages. The LP revision has 35 pages. The full proof addendum retains its 551 pages. The builds' temporary
 products were removed, while `main.bbl` is retained for each submission.
 
-The current build receipts are:
+Build records for the current editions are indexed in the [release manifest](../release/manifest.json).
 
 - [Sharp 6-page build](../release/right_angled_sharp/build_20261104.json).
 - [Ideal 18-page build](../results/arxiv_ideal_bibtex_build_20261030.json).
 - [Combined 41-page build](../release/dimension_bounds/build_ideas_final_20261104.json).
-- [LP 36-page build](../release/linear_programming_dimension_bounds/build_language03_20261119.json)
-  and [source-package receipt](../release/linear_programming_dimension_bounds/package_language03_20261119.json).
+- [LP 35-page build](../release/linear_programming_dimension_bounds/build_graph_v2_20261203.json)
+  and [local source-package receipt](../release/linear_programming_dimension_bounds/package_graph_v2_20261203.json).
 - [Preserved 551-page addendum build](../results/arxiv_dimensions_bibtex_build_20261030.json).
 
-No successful mathematical worker or Lean module was rerun for preparation of
-these submission editions. Existing executions retain their original sources
-and declared scopes.
-
-The 19 November language revision checks terminology against earlier work by
-Kolpakov, Vinberg and Nikulin. The current LP article has 36 pages. Its
-mathematical preservation review is
-[`lp_manuscript_language_source_review_20261119.json`](../audit/lp_manuscript_language_source_review_20261119.json);
-the current build and package use tag `language03_20261119`.
+The 36-page LP edition of 19 November checked terminology against earlier
+work by Kolpakov, Vinberg and Nikulin. Its dated records belong to that
+edition. [Language review](../audit/lp_manuscript_language_source_review_20261119.json) ·
+[November build](../release/linear_programming_dimension_bounds/build_language03_20261119.json) ·
+[November source package](../release/linear_programming_dimension_bounds/package_language03_20261119.json)

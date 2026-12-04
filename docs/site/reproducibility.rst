@@ -14,12 +14,13 @@ proofs and reproduction records remain in the GitHub proof catalogue and
 the preserved 551-page addendum. The compact theorem is an internal input to
 the arithmetic argument.
 
-The :download:`36-page LP companion <../../arxiv/linear_programming_dimension_bounds/main.pdf>`
+The :download:`35-page LP companion <../../arxiv/linear_programming_dimension_bounds/main.pdf>`
 derives the same bounds from the stated local estimates and exhaustive configuration classes.
 Its :download:`submission guide <../../arxiv/linear_programming_dimension_bounds/README.md>`
 separates the canonical single-file TeX source from the preserved reviewed
-working edition. Preparing its source package does not rerun the mathematical
-checks supporting those inputs.
+working edition. The :download:`witness reader guide <../../repro/lp_dimension_bounds/README.md>`
+explains how to verify the disjoint sums for 750 classes and the local
+exclusion identifiers for the other 167 in the compact and arithmetic proofs.
 The :download:`short LP reading guide <../../notes/lp/LP_READING_GUIDE.md>`
 explains what the variables and dual multipliers mean, and distinguishes
 diagram marks from edge weights.
@@ -154,7 +155,7 @@ bind the current public scientific sources to their reading PDFs:
      - Three existing proof families
      - :download:`Proof and computation maps <../../arxiv/DIMENSION_BOUNDS.md>`; no combined fresh replay claimed.
    * - :download:`LP-companion TeX <../../arxiv/linear_programming_dimension_bounds/main.tex>`; :download:`PDF <../../arxiv/linear_programming_dimension_bounds/main.pdf>`
-     - 36 / 0
+     - 35 / 0
      - :download:`LP input and certificate guide <../../arxiv/linear_programming_dimension_bounds/README.md>`
      - Existing exact LP certificates; typesetting runs no mathematical jobs.
 
@@ -195,14 +196,14 @@ and ledger path:
      --ledger results/fresh_lp_arxiv_build_monitor.json -- \
      scripts/build_lp_dimension_arxiv_20261118.py --tag fresh_tag
 
-The initial preparation has separate
-:download:`build <../../release/linear_programming_dimension_bounds/build_language03_20261119.json>`
-and :download:`package <../../release/linear_programming_dimension_bounds/package_language03_20261119.json>` receipts.
-Its local final archive is
+The 35-page December edition has separate
+:download:`build <../../release/linear_programming_dimension_bounds/build_graph_v2_20261203.json>`
+and :download:`local source-package <../../release/linear_programming_dimension_bounds/package_graph_v2_20261203.json>` receipts.
+The local archive for the current edition is
 ``dist/CoxeterPolytopes-linear-programming-dimension-bounds-arxiv.zip``,
 with a ``.sha256`` checksum beside it. The ZIP contains exactly
 ``main.tex``, ``references.bib`` and ``main.bbl`` at its root. It remains
-local and ignored by Git; no arXiv submission has been performed.
+local and ignored by Git.
 
 Supporting mathematical checks
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~

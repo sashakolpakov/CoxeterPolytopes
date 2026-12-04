@@ -21,7 +21,10 @@ families; do not create a paper for each numerical increment.
 The user's 23 November cleanup removes the subsequent finite-volume
 additional-constraint search. Keep the LP work focused on the completed
 57/17/15 bounds, their manuscript, sources and exact verification inputs.
-The published LP-manuscript checkpoint is commit `60303a81`.
+The November LP-manuscript checkpoint is commit `60303a81`. The 35-page
+Hexagon v2 source and PDF are in `arxiv/linear_programming_dimension_bounds/`.
+Use `repro/lp_dimension_bounds/README.md` for the saved graph witnesses,
+their exact catalogue reconstruction and the original LP inputs.
 
 The user's 24–25 November correction replaces the renewed incremental
 diagram search by a global necessary-data LP/SDP. The rejected search

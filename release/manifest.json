@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "date": "2026-11-23",
+  "date": "2026-12-03",
   "scope": "Current manuscript sources, matching PDFs, proof addenda, build receipts and local upload-package index; four prepared manuscripts within three paper families. Scientific verification and Git publication have separate records.",
   "author": "Alexander Kolpakov",
   "submission_guide": "arxiv/SUBMISSION.md",
@@ -196,11 +196,11 @@
       "family": "dimension_bounds",
       "title": "Linear programming certificates for dimension bounds of hyperbolic Coxeter polytopes",
       "author": "Alexander Kolpakov",
-      "submission_status": "TYPESET_PACKAGE_PREPARED",
+      "submission_status": "HEXAGON_REVISION_ACCEPTED",
       "submission_source": {
         "path": "arxiv/linear_programming_dimension_bounds/main.tex",
-        "bytes": 113795,
-        "sha256": "01b716fcac5e98c7e57282507af9614790a454d2a33affdbc418b9f93eb7a360"
+        "bytes": 110805,
+        "sha256": "e52c018979ea5742c97258868eaa0672e24ad73cf78583202ec7a6249edabf7a"
       },
       "bibliography": {
         "path": "arxiv/linear_programming_dimension_bounds/references.bib",
@@ -214,20 +214,20 @@
       },
       "pdf": {
         "path": "arxiv/linear_programming_dimension_bounds/main.pdf",
-        "bytes": 499252,
-        "sha256": "9d3473c36dab9d32ad8258628bf28068c6813912e5c06c0b4d48de9c4dba9bba"
+        "bytes": 500489,
+        "sha256": "108517ca42c06271afd26630ad01668358b7f50bcd5651ca10a666479fbdbd3e"
       },
-      "pages": 36,
+      "pages": 35,
       "bounds_recovered": {
         "general_finite_volume": 57,
         "general_compact": 17,
         "compact_arithmetic": 15
       },
-      "current_pdf_role": "Linear programming proofs of the existing dimension bounds from local incidence and projection-norm inequalities",
+      "current_pdf_role": "LP proof for 57/17/15 with disjoint-support certificates in the compact cases",
       "local_upload_package": {
         "path": "dist/CoxeterPolytopes-linear-programming-dimension-bounds-arxiv.zip",
-        "bytes": 38530,
-        "sha256": "0a2f6bf442dd7b04318947fd8edd93b0414d7c83d3ee7b782a283a3b767381b7"
+        "bytes": 38172,
+        "sha256": "5d5c4aafbfaee93b2163caec3591f39e9912127f7e164ca249c38a4e0e05916d"
       },
       "local_upload_checksum": "dist/CoxeterPolytopes-linear-programming-dimension-bounds-arxiv.zip.sha256",
       "package_entries": [
@@ -237,10 +237,10 @@
       ],
       "package_local_and_git_ignored": true,
       "preparation_record": "release/linear_programming_dimension_bounds/preparation_20261118.json",
-      "source_review": "audit/lp_manuscript_language_source_review_20261119.json",
-      "typesetting_receipt": "release/linear_programming_dimension_bounds/build_vinberg_remark01_20261123.json",
-      "package_verification_receipt": "release/linear_programming_dimension_bounds/package_vinberg_remark01_20261123.json",
-      "bounded_build_ledger": "results/lp_dimension_arxiv_vinberg_remark01_20261123_monitor.json",
+      "source_review": "release/linear_programming_dimension_bounds/graph_v2_verification_20261203.json",
+      "typesetting_receipt": "release/linear_programming_dimension_bounds/build_graph_v2_20261203.json",
+      "package_verification_receipt": "release/linear_programming_dimension_bounds/package_graph_v2_20261203.json",
+      "bounded_build_ledger": "results/lp_graph_v2_typesetting_20261203.json",
       "build_worker": "scripts/build_lp_dimension_arxiv_20261118.py",
       "prior_reviewed_working_edition": {
         "main.tex": {
@@ -271,18 +271,32 @@
       },
       "prior_manuscript_acceptance": "audit/lp_manuscript_citation_ack_completion_20261118.json",
       "submission_guide": "arxiv/linear_programming_dimension_bounds/README.md",
-      "upload_comments": "36 pages; exact LP certificates, local theorem sources and reproduction records at https://github.com/sashakolpakov/CoxeterPolytopes.",
-      "scientific_checks_or_Lean_rerun_for_preparation": false,
+      "upload_comments": "35 pages; exact LP and graph certificates and reproduction records at https://github.com/sashakolpakov/CoxeterPolytopes.",
       "arxiv_upload_performed": false,
       "language_layout_review": "audit/lp_language_layout_source_review_20261119.json",
       "final_clarity_review": "audit/lp_language_final_clarity_review_20261119.json",
       "language_revision_date": "2026-11-19",
-      "pre_language_edition": "release/linear_programming_dimension_bounds/pre_language_revision_20261119.json"
+      "pre_language_edition": "release/linear_programming_dimension_bounds/pre_language_revision_20261119.json",
+      "prior_edition_source_review": "audit/lp_manuscript_language_source_review_20261119.json",
+      "reproduction": "repro/lp_dimension_bounds/README.md",
+      "witness": {
+        "path": "repro/lp_dimension_bounds/disjoint_supports.json",
+        "bytes": 81297,
+        "sha256": "5a8a96974434046a8f3717990f0b5f9a6c67bf7b7fe926cdd074644335e0e168"
+      },
+      "hexagon_submission": "release/linear_programming_dimension_bounds/hexagon_v2_20261203.json",
+      "hexagon_version": "2611.01157v2",
+      "hexagon_status_at_acceptance": "processing",
+      "scientific_replays_for_v2": [
+        "results/lp_graph_v2_witness_replay_20261203.json",
+        "results/lp_graph_v2_catalogue_reconstruction_20261203.json"
+      ],
+      "documentation_build": "release/linear_programming_dimension_bounds/sphinx_graph_v2_20261203.json"
     }
   ],
   "repository_layout": "docs/repository_layout.md",
   "cleanup_receipt": "audit/ideas_manuscript_cleanup_20261104.json",
   "bulk_research_manifest_unchanged": "repro/public-data-manifest.json",
   "bulk_assets_uploaded": 0,
-  "publication_state": "Four submission source/PDF pairs are prepared within three paper families. The LP companion has a verified three-file local source ZIP. No arXiv submission or bulk upload has been performed."
+  "publication_state": "Four standalone manuscripts in three paper families. Hexagon accepted the 35-page LP revision as 2611.01157v2. The Hexagon receipt records the initial processing status."
 }

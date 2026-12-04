@@ -17,6 +17,7 @@ research history have distinct homes.
 | `release/linear_programming_dimension_bounds/` | LP submission build and local source-package receipts |
 | `repro/` | Reproduction instructions, pinned requirements, input and archive manifests |
 | `repro/dimension_bounds/` | Current 57/17/15 proposition-to-proof, checker, input and conditional Lean companion |
+| [repro/lp_dimension_bounds/](../repro/lp_dimension_bounds/README.md) | Named disjoint-support witnesses, local exclusion identifiers and exact replay instructions for the compact LP proofs |
 | `formal/` | Lean sources, project pins, certificates and retained verification inputs |
 | `results/`, `data/` | Scientific results, certificates, exact inputs and execution evidence at their recorded paths |
 | `audit/` | Repository organization checks, priority evidence and typesetting admission records |

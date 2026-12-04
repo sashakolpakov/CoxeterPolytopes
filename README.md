@@ -30,22 +30,21 @@ three paper families:
 [sharp dimensions 8/4, 6 pages](arxiv/sharp_dimension_bounds_8_and_4/main.pdf),
 [second ideal four-volume, 18 pages](arxiv/ideal_four_dimensional_volume_and_structure/main.pdf),
 [dimension bounds 57/17/15, 41 pages](arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf),
-and the [LP companion, 36 pages](arxiv/linear_programming_dimension_bounds/main.pdf).
+and the [LP companion, 35 pages](arxiv/linear_programming_dimension_bounds/main.pdf).
 Each PDF sits beside its source. The [551-page complete dimension proof
 addenda](manuscripts/addenda/dimension_bounds_20261030/main.pdf) preserve all
 case proofs separately. [Sources and verification scope](docs/arxiv_submission_editions_20261028.md)
 distinguish these copies from preserved earlier editions.
 
-The [LP companion](arxiv/linear_programming_dimension_bounds/README.md)
-recovers 57/17/15 by combining proved local inequalities on exhaustive
-configuration classes. The [completed LP proofs and certificates](notes/lp/README.md)
-give the reading route and exact execution records. The short
-[LP reading guide](notes/lp/LP_READING_GUIDE.md) explains the variables,
-the dual inequalities, and marks in a Coxeter diagram.
-The LP submission's source package and receipts are separate from the
-geometric article; the
-[reviewed working edition](manuscripts/linear_programming_dimension_bounds/README.md)
-remains preserved. Local preparation has not submitted a manuscript to arXiv.
+The revised LP companion proves the finite-volume bound using weights on
+vertex–two-face incidences. In the compact and compact arithmetic cases,
+local theorems exclude 167 of the 917 configuration classes. For each of the
+other 750, the article identifies inequalities on disjoint sets of squared
+projection norms whose lower bounds sum to at least one. The selections can
+be checked with exact rational addition.
+[Manuscript and sources](arxiv/linear_programming_dimension_bounds/README.md) ·
+[Graph certificates and reproduction](repro/lp_dimension_bounds/README.md) ·
+[LP reading guide](notes/lp/LP_READING_GUIDE.md)
 
 | Class | Largest published example | Published ceiling | Repository ceiling |
 |---|---:|---:|---:|

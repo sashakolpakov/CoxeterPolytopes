@@ -1,6 +1,6 @@
 # Reading the linear programming proof
 
-The [36-page manuscript](../../arxiv/linear_programming_dimension_bounds/main.pdf)
+The [35-page manuscript](../../arxiv/linear_programming_dimension_bounds/main.pdf)
 uses linear programming to combine previously proved local inequalities.
 It treats finite-volume, compact and compact arithmetic Coxeter polytopes.
 The recovered dimension bounds are **57, 17 and 15**, respectively.
@@ -50,8 +50,18 @@ $$
 \mathbf1^Te\ge\alpha^TAe\ge\alpha^Tc\ge1,
 $$
 
-contradicting the geometric strict upper bound. Exact rational checks
-verify the multipliers; a numerical solver's status is insufficient.
+contradicting the geometric strict upper bound.
+
+The revised article joins two local inequalities in a graph when they
+use a common coordinate. An independent set therefore consists of
+inequalities whose left sides use disjoint coordinates. For example,
+in the rank-16 arithmetic class $A_{11}+I+T_4$, the bounds $18/25$ on
+$A_{11}+I$ and $2/7$ on $T_4$ sum to $176/175$. Giving these two rows
+multiplier one proves the contradiction. The witness file records a choice
+for all 678 compact and 72 additional arithmetic classes requiring
+norm estimates, and a local exclusion for each of the remaining 167.
+[Named witnesses](../../repro/lp_dimension_bounds/disjoint_supports.json) ·
+[Verification guide](../../repro/lp_dimension_bounds/README.md)
 
 The manuscript's homogeneous formulation combines the configuration
 classes into one feasibility problem. Its scaling variables express the

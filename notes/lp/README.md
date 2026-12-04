@@ -14,9 +14,15 @@ Read these in order:
    certificate argument and the different inputs in each of the three cases.
 3. [Completed recoveries and execution evidence](existing_proof_lp_recovery_results_20261118.md):
    the exact results and their limitations.
-4. [The 36-page manuscript](../../arxiv/linear_programming_dimension_bounds/main.pdf)
-   and [submission guide](../../arxiv/linear_programming_dimension_bounds/README.md):
-   the detailed proofs, source files and typesetting records.
+4. [The 35-page manuscript](../../arxiv/linear_programming_dimension_bounds/main.pdf)
+   gives the detailed proofs. The [verification guide](../../repro/lp_dimension_bounds/README.md)
+   explains how to replay its compact and arithmetic graph certificates.
+
+In the combined catalogue, 167 classes are excluded by local theorems.
+Each of the other 750 has a selection of inequalities on disjoint sets
+of squared projection norms, with total lower bound at least one. The
+record lists the selected inequalities in each of 678 compact and 72
+additional arithmetic classes. [Named witnesses](../../repro/lp_dimension_bounds/disjoint_supports.json)
 
 The formulation notes give the individual models:
 
@@ -43,4 +49,4 @@ request. The replacement is the [global necessary-data formulation](global_formu
 with [primary-source constraints](global_sources.md) and one
 [research implementation](../../research/global_formulation/README.md).
 Every hypothetical polytope must map into the relaxation before a solver
-certificate can be used. The retained bounds remain57/17/15.
+certificate can be used. The retained bounds remain 57/17/15.
