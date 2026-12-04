@@ -15,18 +15,18 @@ The [concise 57/17/15 submission edition](../arxiv/hyperbolic_coxeter_dimension_
 is prepared with online proof addenda. Its source archive is indexed in
 [`release/manifest.json`](../release/manifest.json); the
 [submission guide](../arxiv/SUBMISSION.md) selects it for the dimension-bound
-paper. The [551-page complete edition](addenda/dimension_bounds_20261030/main.pdf)
+paper. The [565-page complete edition](addenda/dimension_bounds_20261030/main.pdf)
 remains the proof addendum, with its [source](addenda/dimension_bounds_20261030/main.tex).
 
 | Submission | PDF | Complete TeX |
 |---|---|---|
-| Dimension bounds 57 / 17 / 15 | [41 pages](../arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf) | [main.tex](../arxiv/hyperbolic_coxeter_dimension_bounds/main.tex) |
+| Dimension bounds 57 / 17 / 15 | [45 pages](../arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf) | [main.tex](../arxiv/hyperbolic_coxeter_dimension_bounds/main.tex) |
 | Sharp right-angled dimensions 8 / 4 | [6 pages, 2 figures](../arxiv/sharp_dimension_bounds_8_and_4/main.pdf) | [main.tex](../arxiv/sharp_dimension_bounds_8_and_4/main.tex) |
 | On the second smallest ideal right-angled hyperbolic four-polytope | [18 pages, 5 figures](../arxiv/ideal_four_dimensional_volume_and_structure/main.pdf) | [main.tex](../arxiv/ideal_four_dimensional_volume_and_structure/main.tex) |
 | Linear programming certificates for dimension bounds of hyperbolic Coxeter polytopes | [35 pages](../arxiv/linear_programming_dimension_bounds/main.pdf) | [main.tex](../arxiv/linear_programming_dimension_bounds/main.tex) |
 
-The complete proof addendum has 71 pages of main exposition, followed by the complete
-case appendices from page 72. The appendices supply necessary proof steps.
+The complete proof addendum has 76 pages of main exposition, followed by the complete
+case appendices from page 77. The appendices supply necessary proof steps.
 The arithmetic bound uses the general compact theorem within the same document.
 Its [contents and proof maps](../arxiv/DIMENSION_BOUNDS.md) identify that dependency.
 
@@ -78,7 +78,6 @@ are kept with the canonical PDF. The
 [completed LP proof index](../notes/lp/README.md) and
 [exact recovery records](../notes/lp/existing_proof_lp_recovery_results_20261118.md)
 identify the retained formulations, certificates and verification scopes.
-The later additional-constraint search is excluded from this work. The prior
-[reviewed working edition](linear_programming_dimension_bounds/README.md)
-retains its four TeX files and PDF. The three earlier submission editions
-and six accepted verification inputs retain their existing selections.
+The [working reference](linear_programming_dimension_bounds/README.md)
+uses the submission source and identifies the November editions reviewed
+in the historical records.

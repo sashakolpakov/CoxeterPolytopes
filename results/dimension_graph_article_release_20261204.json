@@ -1,0 +1,38 @@
+{
+  "status": "PASS_BOUNDED_RESEARCH_CHECK",
+  "command": [
+    "scripts/build_dimension_bounds_concise_20261104.py",
+    "--tag",
+    "graph_release_20261204"
+  ],
+  "elapsed_seconds": 7.959,
+  "peak_process_tree_rss_bytes": 132792320,
+  "initial_resources": {
+    "free_disk_gib": 170.57,
+    "available_memory_gib": 4.6,
+    "disk_free_bytes": 183150170112,
+    "disk_total_bytes": 994610155520,
+    "available_memory_bytes": 4944101376,
+    "physical_memory_bytes": 25769803776,
+    "free_disk_percent": 18.414267,
+    "available_memory_percent": 19.185638,
+    "resource_policy": {
+      "id": "percentage-v1-20261025",
+      "admission_disk_percent": 2,
+      "admission_memory_percent": 15,
+      "abort_disk_percent": 1,
+      "abort_memory_percent": 6,
+      "cleanup_disk_percent": 2,
+      "rounding_digits": 6,
+      "source_sha256": "51ff53ece114b805c50a79f1e69a72ba4f275296b4239679232fda2c3430114f"
+    }
+  },
+  "wall_limit_seconds": 59,
+  "rss_limit_bytes": 1073741824,
+  "threads": 1,
+  "stdout_bytes": 1963,
+  "stdout": "{\n  \"status\": \"PASS_ISOLATED_TEX_BUILD_ONLY\",\n  \"inputs_sha256\": {\n    \"arxiv/hyperbolic_coxeter_dimension_bounds/main.tex\": \"c5e1012e93a5f1403079a1d3caf78fffc00fed2db34e68a2e21c7e1c4800331f\",\n    \"arxiv/hyperbolic_coxeter_dimension_bounds/references.bib\": \"db48725ec1bf664a90f2a149f602d0ed41d1ef206978aca03ca8126aa355440a\"\n  },\n  \"source\": \"arxiv/hyperbolic_coxeter_dimension_bounds/main.tex\",\n  \"source_sha256\": \"c5e1012e93a5f1403079a1d3caf78fffc00fed2db34e68a2e21c7e1c4800331f\",\n  \"pdf\": \"arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf\",\n  \"builder_sha256\": \"2b580634627b991a7c48f2c9721d156084292cdebab4cbd7f4776fe14839b903\",\n  \"shared_inspector_sha256\": \"e7c4cd97cde8bc55cc26ba7ce92f601b514833394da6782970bf8bf7fb7793f7\",\n  \"passes\": [\n    {\n      \"pass\": 1,\n      \"program\": \"pdflatex\",\n      \"exit_code\": 0\n    },\n    {\n      \"pass\": 2,\n      \"program\": \"bibtex\",\n      \"exit_code\": 0\n    },\n    {\n      \"pass\": 3,\n      \"program\": \"pdflatex\",\n      \"exit_code\": 0\n    },\n    {\n      \"pass\": 4,\n      \"program\": \"pdflatex\",\n      \"exit_code\": 0\n    }\n  ],\n  \"mathematical_verification_claimed\": false,\n  \"full_proof_addendum_source_sha256\": \"a57741714e88185d0d8c2733a1d3845b50d87267bf88f16ddb192986fd8f2a8e\",\n  \"temporary_auxiliaries_removed\": true,\n  \"warnings\": [],\n  \"bibtex_warnings\": [],\n  \"undefined_references_or_citations\": false,\n  \"pages\": 45,\n  \"figure_pages\": [],\n  \"font_subtypes\": [\n    \"/Type1\"\n  ],\n  \"pdf_sha256\": \"7e5c4a3bd1187fc98dd56bd7818ba3a3b8eab235eea4f58dde5315bfd386b8c5\",\n  \"pdf_bytes\": 580036,\n  \"source_figure_environments\": 0,\n  \"compiled_bibliography_sha256\": \"1a200ffcd3f1f2796b49ad3842a64bed35ea0f3441d4ab6000932af6bf18bdaa\",\n  \"submission_zip\": {\n    \"path\": \"dist/CoxeterPolytopes-dimension-bounds-arxiv.zip\",\n    \"sha256\": \"d62959e9269372439ba609778942724d6d098c12437e3be3e3c693472c222214\",\n    \"entries\": [\n      \"main.tex\",\n      \"references.bib\",\n      \"main.bbl\"\n    ],\n    \"byte_round_trip_verified\": true\n  }\n}\n",
+  "runner_sha256": "4d8a2a74fa9fddcac796ca60f59505e633eb1f9912d4418a4e563debf4594132",
+  "checker_sha256": "2b580634627b991a7c48f2c9721d156084292cdebab4cbd7f4776fe14839b903",
+  "lock_owner": "wrapper"
+}

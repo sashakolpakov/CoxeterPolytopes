@@ -1,3 +1,8 @@
+-- Entry points for the current LP manuscript.
+import CoxeterProofs.ConstraintGraphDimension
+import CoxeterProofs.LPCornerIncidence
+
+-- Other papers and earlier verification editions, kept available to library users.
 import CoxeterProofs.CertificateBounds
 import CoxeterProofs.IdealRA4Gap
 import CoxeterProofs.DimensionComposition

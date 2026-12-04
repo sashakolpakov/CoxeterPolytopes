@@ -8,11 +8,11 @@ uses the complete earlier edition as its online proof addendum.
 |---|---|---|
 | Sharp dimension bounds 8 and 4 | [main.tex](sharp_dimension_bounds_8_and_4/main.tex) | [6-page PDF](sharp_dimension_bounds_8_and_4/main.pdf) |
 | On the second smallest ideal right-angled hyperbolic four-polytope | [main.tex](ideal_four_dimensional_volume_and_structure/main.tex) | [18-page PDF](ideal_four_dimensional_volume_and_structure/main.pdf) |
-| Dimension bounds for hyperbolic Coxeter polytopes: 57 / 17 / 15 | [main.tex](hyperbolic_coxeter_dimension_bounds/main.tex) | [41-page PDF](hyperbolic_coxeter_dimension_bounds/main.pdf) |
+| Dimension bounds for hyperbolic Coxeter polytopes: 57 / 17 / 15 | [main.tex](hyperbolic_coxeter_dimension_bounds/main.tex) | [45-page PDF](hyperbolic_coxeter_dimension_bounds/main.pdf) |
 | Linear programming certificates for dimension bounds of hyperbolic Coxeter polytopes | [main.tex](linear_programming_dimension_bounds/main.tex) | [35-page PDF](linear_programming_dimension_bounds/main.pdf) |
 
 Each folder contains `main.tex`, `references.bib`, `main.bbl` and the
-matching `main.pdf`. The [complete 551-page dimension proof addenda](../manuscripts/addenda/dimension_bounds_20261030/main.pdf)
+matching `main.pdf`. The [complete 565-page dimension proof addenda](../manuscripts/addenda/dimension_bounds_20261030/main.pdf)
 are retained separately. Current package paths and build receipts are in
 [`release/manifest.json`](../release/manifest.json). Generated ZIPs and
 checksums live in ignored `dist/`.
@@ -32,7 +32,7 @@ After a successful build, `main.bbl` supplies the bibliography for the upload.
 program is needed to typeset these papers.
 
 The concise dimension article presents all three bounds and their main
-geometric arguments. The existing complete proof addendum has 71 pages of
+geometric arguments. The existing complete proof addendum has 76 pages of
 main exposition followed by full case appendices. See the
 [GitHub proof catalogue](hyperbolic_coxeter_dimension_bounds/ADDENDA.md) and
 [dimension-paper guide](DIMENSION_BOUNDS.md) for the detailed proofs and records.
@@ -43,7 +43,7 @@ the retained local inequalities and complete domains, then recovers
 Its revised compact proofs give disjoint selections of norm inequalities for
 750 classes. A separate reader checks the selections against the catalogue.
 [Verification guide](../repro/lp_dimension_bounds/README.md) ·
-[Prior four-file working edition](../manuscripts/linear_programming_dimension_bounds/README.md)
+[Reference text and edition history](../manuscripts/linear_programming_dimension_bounds/README.md)
 The LP package contains only `main.tex`, `references.bib` and `main.bbl`.
 
 The verification suites are `right_angled_sharp` and

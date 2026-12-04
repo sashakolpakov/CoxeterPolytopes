@@ -9,6 +9,24 @@ The project does not claim a formal construction of every geometric object,
 a verified library of number fields, or a complete formalization of any long
 manuscript. The boundary is part of each theorem's meaning.
 
+The LP manuscript
+-----------------
+
+The finite-volume argument counts the same weighted corners at the vertices
+and at the two-faces. Its Lean theorem takes the local estimates and the
+strict incidence inequality as geometric inputs.
+
+The compact argument has a different final step. Two inequalities for the
+same farthest vector are adjacent in the intersection graph if they use a
+common projection coordinate. Lean proves that the lower bounds of an
+independent set sum to at most the total projection energy. The strict
+geometric bound on that energy makes even a sum of exactly one impossible.
+The reader checks the named selections for 750 classes and the local
+exclusion identifiers for 167 more. It executes on the published JSON files.
+The kernel proofs establish the disjoint-sum theorem and the dimension
+deductions at their class-coverage and local-geometry hypotheses.
+:download:`Manuscript witnesses, Lean replay and evidence <../../repro/lp_dimension_bounds/README.md>`
+
 .. figure:: _static/evidence-layers.svg
    :alt: Written proof, exact computation and conditional Lean are distinct evidence layers; publication checks bind their sources without proving their mathematical premises.
    :width: 100%

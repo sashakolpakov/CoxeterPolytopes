@@ -13,7 +13,7 @@ Preparing a source folder does not submit it to arXiv.
 |---|---|---|---:|---|
 | Sharp dimension bounds for right-angled hyperbolic polytopes | [main.tex](../arxiv/sharp_dimension_bounds_8_and_4/main.tex) | [6 pages](../arxiv/sharp_dimension_bounds_8_and_4/main.pdf) | 2 | Finite-volume right-angled dimension at most 8; entirely ideal dimension at most 4. Both bounds are attained by known examples. |
 | On the second smallest ideal right-angled hyperbolic four-polytope | [main.tex](../arxiv/ideal_four_dimensional_volume_and_structure/main.tex) | [18 pages](../arxiv/ideal_four_dimensional_volume_and_structure/main.pdf) | 5 | The second ideal volume is 8π²/3, uniquely attained by the reflected 24-cell double. A separate restricted facet-spectrum theorem gives chains of 24-cells. |
-| Dimension bounds for hyperbolic Coxeter polytopes | [main.tex](../arxiv/hyperbolic_coxeter_dimension_bounds/main.tex) | [41 pages](../arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf) | 0 | Finite-volume dimension at most 57, compact dimension at most 17, compact arithmetic dimension at most 15. |
+| Dimension bounds for hyperbolic Coxeter polytopes | [main.tex](../arxiv/hyperbolic_coxeter_dimension_bounds/main.tex) | [45 pages](../arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf) | 0 | Finite-volume dimension at most 57, compact dimension at most 17, compact arithmetic dimension at most 15. |
 | Linear programming certificates for dimension bounds of hyperbolic Coxeter polytopes | [main.tex](../arxiv/linear_programming_dimension_bounds/main.tex) | [35 pages](../arxiv/linear_programming_dimension_bounds/main.pdf) | 0 | Vertex–face weights for finite volume and disjoint-support certificates in the two compact cases recover 57/17/15. |
 
 The [current source/PDF manifest](../release/manifest.json)
@@ -30,9 +30,8 @@ For each submission, zip only `main.tex`, `references.bib` and
 
 The [canonical LP submission](../arxiv/linear_programming_dimension_bounds/README.md)
 contains a single `main.tex`, `references.bib`, the generated `main.bbl`
-and the matching PDF. The four reviewed TeX files and PDF in
-[`manuscripts/linear_programming_dimension_bounds/`](../manuscripts/linear_programming_dimension_bounds/README.md)
-are the prior working edition. The 35-page revision gives an explicit
+and the matching PDF. The [working reference](../manuscripts/linear_programming_dimension_bounds/README.md)
+locates that source and the historical November editions. The 35-page revision gives an explicit
 selection of local norm inequalities for 678 compact and 72 additional
 arithmetic classes. In each class, the selected supports are disjoint and
 the sum of the rational lower bounds is at least one. For the remaining
@@ -57,20 +56,21 @@ family, leaving the three earlier submission editions unchanged.
 
 ## The combined dimension article
 
-The concise 41-page submission presents the three theorems, main geometric
+The concise 45-page submission presents the three theorems, main geometric
 arguments and exact interfaces to the [GitHub proof catalogue](../arxiv/hyperbolic_coxeter_dimension_bounds/ADDENDA.md).
 Complete case and computational proofs remain in the repository. The existing
-[551-page full edition](../manuscripts/addenda/dimension_bounds_20261030/main.pdf)
-is preserved byte for byte as the proof addendum. Its contents are:
+[565-page full edition](../manuscripts/addenda/dimension_bounds_20261030/main.pdf)
+supplies the full local proofs. Both reading editions apply the disjoint-support
+argument to the compact and arithmetic catalogues. Its contents are:
 
 | Part | Argument | Begins on page |
 |---|---|---:|
 | I | Finite-volume dimension at most 57 | 5 |
-| II | Compact dimension at most 17 | 17 |
-| III | Compact arithmetic dimension at most 15 | 35 |
-| IV | Finite-volume proof appendices | 72 |
-| V | Compact proof appendices | 107 |
-| VI | Arithmetic proof appendices | 372 |
+| II | Compact dimension at most 17 | 19 |
+| III | Compact arithmetic dimension at most 15 | 39 |
+| IV | Finite-volume proof appendices | 77 |
+| V | Compact proof appendices | 113 |
+| VI | Arithmetic proof appendices | 386 |
 
 The first two results assume no arithmeticity. The arithmetic argument uses
 the independently proved compact theorem within the same document. Arithmetic
@@ -204,17 +204,23 @@ of the long article is made.
 
 The three earlier four-step builds passed with zero TeX or BibTeX warnings,
 no undefined references or citations, and Type 1 fonts. Their PDFs have
-6, 18 and 41 pages. The LP revision has 35 pages. The full proof addendum retains its 551 pages. The builds' temporary
-products were removed, while `main.bbl` is retained for each submission.
+6, 18 and 41 pages. The last of those counts identifies the 4 November
+edition. The LP graph revision has 35 pages. Each submission keeps its
+compiled bibliography beside the source.
 
 Build records for the current editions are indexed in the [release manifest](../release/manifest.json).
 
+The 4 December article has 45 pages and no typesetting warnings. Its
+565-page supplement has four underfull line warnings. Both builds have
+Type 1 fonts and resolve all references and citations. [Article build](../release/dimension_bounds/build_graph_release_20261204.json) ·
+[Supplement build](../results/dimension_graph_supplement_build_20261204.json)
+
 - [Sharp 6-page build](../release/right_angled_sharp/build_20261104.json).
 - [Ideal 18-page build](../results/arxiv_ideal_bibtex_build_20261030.json).
-- [Combined 41-page build](../release/dimension_bounds/build_ideas_final_20261104.json).
+- [4 November combined 41-page build](../release/dimension_bounds/build_ideas_final_20261104.json).
 - [LP 35-page build](../release/linear_programming_dimension_bounds/build_graph_v2_20261203.json)
   and [local source-package receipt](../release/linear_programming_dimension_bounds/package_graph_v2_20261203.json).
-- [Preserved 551-page addendum build](../results/arxiv_dimensions_bibtex_build_20261030.json).
+- [30 October 551-page addendum build](../results/arxiv_dimensions_bibtex_build_20261030.json).
 
 The 36-page LP edition of 19 November checked terminology against earlier
 work by Kolpakov, Vinberg and Nikulin. Its dated records belong to that

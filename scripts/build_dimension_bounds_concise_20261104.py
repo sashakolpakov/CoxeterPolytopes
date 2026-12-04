@@ -72,7 +72,8 @@ def main() -> None:
         "shared_inspector_sha256": publication.digest(Path(publication.__file__)),
         "passes": [],
         "mathematical_verification_claimed": False,
-        "full_proof_addenda_snapshot": "36eeaddf646eff25d4990c9ab730a20ada21f80f",
+        "full_proof_addendum_source_sha256": publication.digest(
+            ROOT / "manuscripts/addenda/dimension_bounds_20261030/main.tex"),
         "temporary_auxiliaries_removed": False,
     }
     try:
@@ -207,7 +208,6 @@ def main() -> None:
                     "sha256": report["compiled_bibliography_sha256"]}
                 paper["typesetting_receipt"] = str(receipt.relative_to(ROOT))
                 break
-        manifest["publication_state"] = "Concise submission package prepared; arXiv submission and bulk upload have not been performed."
         with tempfile.NamedTemporaryFile(mode="w", prefix=".manifest-",
                                          dir=manifest_path.parent, delete=False) as output:
             staged_manifest = Path(output.name)

@@ -6,20 +6,15 @@ deductions for all three bounds. Complete technical proofs, computational proofs
 and reproduction records remain in this existing supplement. No additional
 manuscript family is created.
 
-The complete 30 October source and PDF are also preserved byte for byte at
-[the repository supplement](../../manuscripts/addenda/dimension_bounds_20261030/).
-The immutable links below identify the exact proof version used by the paper.
-
-All mathematical statements are taken from the existing dimension-bound
-paper family. The complete source cited by the concise edition is frozen at
-[`36eeaddf646eff25d4990c9ab730a20ada21f80f`](https://github.com/sashakolpakov/CoxeterPolytopes/tree/36eeaddf646eff25d4990c9ab730a20ada21f80f).
-
-The [complete manuscript](https://github.com/sashakolpakov/CoxeterPolytopes/blob/36eeaddf646eff25d4990c9ab730a20ada21f80f/arxiv/hyperbolic_coxeter_dimension_bounds/main.tex)
-has Parts I--III for the main exposition and Parts IV--VI for the complete
-case proofs. Its
-[551-page PDF](https://github.com/sashakolpakov/CoxeterPolytopes/blob/36eeaddf646eff25d4990c9ab730a20ada21f80f/manuscripts/build/arxiv_hyperbolic_coxeter_dimension_bounds_20261028_current_20261030.pdf)
-is the corresponding reading copy. The proof appendices start on pages
-72, 107 and 372 for finite volume, compactness and arithmetic, respectively.
+The [complete supplement](../../manuscripts/addenda/dimension_bounds_20261030/)
+contains Parts I--III for the exposition and Parts IV--VI for the detailed
+case proofs. The geometric estimates and exclusions from the October
+edition supply the local inputs. The 4 December reading editions now sum
+the selected inequalities in the compact and compact arithmetic cases
+using the intersection graphs of the published LP companion.
+The [reproduction manifest](../../repro/dimension_bounds/manifest.json)
+records the reading editions and their relation to the historical proof
+and verification records.
 
 | Article source label | Complete source labels and proof home |
 |---|---|
@@ -30,6 +25,7 @@ is the corresponding reading copy. The proof appendices start on pages
 | `prop:surplus` | `fv:lem:concentration`, `fv:prop:terminal`, `fv:lem:low8`, with the actual factor envelope `fv:eq:envelope` |
 | `prop:fvtail` | `fv:app:tail`, `fv:app:narrow-tail`, including the complete terminal-tail lemma |
 | `lem:pointpressure`, `prop:shadows`, compact original vector and references | `compact:eq:original`, `compact:eq:allpoint`, `compact:eq:square`, `compact:eq:payment` |
+| `eq:disjoint-certificate` | `compact:eq:disjoint-certificate`, the intersection graph of the local estimates. Both equations sum lower bounds on disjoint groups of squared projections of the same original vector. |
 | `prop:compactcover` | `compact:sec:forests`, all listed row consumers, `compact:thm:tail`, `compact:app:tail:completeconjunction` |
 | `prop:d18`, `compact:lem:localA18` | `compact:sec:d18-setup`, `compact:sec:composition`, `compact:lem:localA18`; original references, head/fork inventories, and all six terminal fork pairs |
 | `lem:absorption` | `arith:app:arithsummedfeet`, `arith:eq:arithAsummed`; the concise lemma isolates its analytic combination |
@@ -37,25 +33,37 @@ is the corresponding reading copy. The proof appendices start on pages
 | `arith:prop:pair-output`: four finite output propositions | `arith:prop:pair-output`, `arith:sec:algorithms`, and their separate actual-domain inclusions and geometric consumers |
 | `prop:d16reduce` | `arith:prop:d16reduce`, `arith:lem:D16initial`, `arith:eq:reference`; full rank-sixteen endpoint and field reduction |
 | `arith:sec:odd-inert`, `arith:prop:noD16` | `arith:sec:odd-inert`, `arith:sec:ramified`, `arith:sec:split`, `arith:prop:noD16`; the worked odd-norm branch is printed in the article; the full inert, ramified and split cases remain at those source labels |
-| Final arithmetic composition | `arith:app:arithfinalimplication`, with the independent `compact:thm:main` |
+| Final arithmetic composition | `arith:prop:f17` and `arith:prop:f16` supply the necessary covers. The graph calculation uses `compact:eq:disjoint-certificate`, the applicable local exclusions and the independent `compact:thm:main`. The individual geometric reductions are detailed in `arith:app:arithfinalimplication`. |
 
 The article states the technical propositions precisely and explains their
 role before invoking them. References to the complete source are essential
 mathematical dependencies. Necessary forest lists and algebraic survivors
 are not asserted to be realized polytopes.
 
+For compact dimensions 18 through 29, the LP companion constructs a
+catalogue of 829 classes from spherical classification and the local
+estimates. The geometric theorems exclude 151. In each remaining class
+the certificate names inequalities whose supports are disjoint and whose
+rational lower bounds sum to at least one. A hypothetical polytope
+would give the selected inequalities on projections of a vector with
+squared norm strictly below one. The arithmetic catalogue adds 88
+classes at ranks 16 and 17, with 16 local exclusions and 72 disjoint
+selections. The cited compact and arithmetic dimension bounds are
+conclusions of this combination. Their local inputs are proved in Parts
+II/V and III/VI. [LP companion, §§4–8](../linear_programming_dimension_bounds/main.pdf) ·
+[Saved selections and exact reproduction](../../repro/lp_dimension_bounds/README.md)
+
 ## What is in the article and what remains online
 
-The article develops the ideas and representative arguments. The complete
-551-page supplement is unchanged; its first 71 pages and case appendices
-are not duplicated wholesale. A page count is not a measure of the fraction
+The article develops the ideas and representative arguments. The complete supplement contains all the detailed case proofs; these
+are not duplicated wholesale in the shorter article. A page count is not a measure of the fraction
 of proof obligations discharged in the article.
 
 | Family | Ideas and arguments explained in the article | Technical proofs in the existing supplement |
 |---|---|---|
 | Finite volume 57 | Corner payments and actual supporting diagrams; product-link cusp multiplicities; the dimension-58 transfer, concentration and curvature contradiction; the independent higher-dimensional argument, with framing walls, common height and two separate budgets. | Complete marked-rule tables and contact classifications; finite-forest and terminal-cusp computations; rank-specific residual cases; exceptional packing certificates and detailed terminal-tail cases. |
-| Compact 17 | One original farthest vector; feasibility against every actual wall; reciprocal shadows; reference-vector construction and funding; representative energy estimates; the D18 construction and a continuous near/far contradiction; the independent higher-rank cover. | Complete component inventories and coefficient estimates; proper-row consumers; whole B18 cases; full head/fork classification, signed cases and local A18 calculation; actual-rank cases 19–29. |
-| Arithmetic 15 | Actual defining field, integral cycles and golden invariant lattices; simultaneous absorption; exact finite-output propositions and rank reductions; the D16 triple, field-square condition and the norm/valuation mechanism of the final exclusion. | Complete component and wall inventories; coefficient boxes, enumeration algorithms and certificates; full rank-cover dispatches; endpoint polynomial estimates; exhaustive valuation tables and individual dyadic branches. |
+| Compact 17 | One original farthest vector, the intersection graph and its strict upper bound, component estimates, and the head and fork argument for the full D18 local exclusion. | Complete component inventories and estimates, proper component and full B18 cases, the D18 head and fork classification, and local cases at their actual ranks 19–29. |
+| Arithmetic 15 | Defining fields and integral cycles, golden invariant lattices, four finite-output propositions, the D16 local exclusion, and disjoint selections for the arithmetic classes. | Complete component and wall inventories, coefficient bounds, enumeration algorithms and certificates, endpoint polynomial estimates, and the individual dyadic branches. |
 
 The [current 57/17/15 reproduction and Lean companion](../../repro/dimension_bounds/README.md)
 connects these catalogue items to checkers, exact inputs, recorded executions
@@ -67,7 +75,7 @@ replays.
 ## Catalogue statements
 
 The identifiers below are used in the concise paper. They name statements
-proved in the fixed complete source, not new executions or new examples.
+proved in the complete supplement, not new executions or new examples.
 The full checking domains, finite arrays and continuous case proofs are
 those at the indicated source labels. Necessary algebraic survivors and
 forest lists are not asserted to be realized polytopes.
@@ -151,7 +159,7 @@ repository inputs from the separate 936-file/33-archive bulk collection;
 no bulk asset from that collection has been uploaded.
 
 
-The reproduction entry points at the same version are:
+The historical reproduction entry points are:
 
 - [Finite volume 57](https://github.com/sashakolpakov/CoxeterPolytopes/blob/36eeaddf646eff25d4990c9ab730a20ada21f80f/docs/finite_volume57_reproduce.md).
 - [Compact 17](https://github.com/sashakolpakov/CoxeterPolytopes/blob/36eeaddf646eff25d4990c9ab730a20ada21f80f/docs/compact17_consolidated_proof_map_20261025.md).

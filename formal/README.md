@@ -5,6 +5,28 @@ The kernels prove selected internal implications. Geometry, classification,
 actual-field interpretation and named computation outputs remain explicit
 parameters; printed foundational axioms do not enumerate those parameters.
 
+## The LP manuscript
+
+For the graph argument, begin with
+[the compact dimension deductions](CoxeterProofs/ConstraintGraphDimension.lean).
+Their only project dependencies are the [published catalogue reader](CoxeterProofs/ConstraintGraphReplay.lean)
+and [support intersection theorem](CoxeterProofs/ConstraintGraphCertificate.lean).
+An inequality uses a list of component coordinates of one vector. The checker
+resolves the selected row identifiers in the published catalogue. Lean proves
+that disjoint supports let the lower bounds add, including when they sum
+to exactly one. A class excluded directly uses its named geometric theorem.
+Vinberg's compact ceiling and coverage at the actual dimension enter the two
+dimension deductions as hypotheses.
+
+The [finite-volume module](CoxeterProofs/LPCornerIncidence.lean) follows the
+corner-weight comparison in §3. Its geometric inputs are the face and vertex
+estimates, the common incidences and the strict incidence excess in the tail.
+The manuscript gives the weights and the estimates proving those hypotheses.
+The [release guide](../repro/lp_dimension_bounds/README.md) gives the inputs,
+commands and separate execution records.
+
+## Other verified deductions
+
 Read the **[detailed formal guide](https://sashakolpakov.github.io/CoxeterPolytopes/formal_logic.html)**
 for module coverage, actual compilation and separate axiom-audit records,
 assumption maps, cache provenance and failures. The full predecessor inventory

@@ -4,7 +4,7 @@ Coxeter polytopes: proofs and verification
 This repository studies dimension bounds, reflection chambers and
 right-angled volume and structure problems. The documentation explains the
 arguments, their finite algorithms and the limits of the verification.
-Updated 3 December 2026.
+Updated 4 December 2026.
 
 There are **four prepared arXiv manuscripts within three paper families**.
 A combined
@@ -24,17 +24,17 @@ The repository ceilings are internally reviewed written arguments at their
 listed external and computed premises. They are not externally refereed results
 or complete geometric Lean formalizations. Read :doc:`scope` alongside the table.
 
-.. list-table:: Examples, published ceilings and repository arguments
+.. list-table:: Examples, prior bounds and repository arguments
    :header-rows: 1
    :widths: 40 14 16 30
 
    * - Class
      - Largest example
-     - Published ceiling
+     - Prior bound
      - Repository ceiling and boundary
    * - General Coxeter, finite volume
      - 21
-     - 995
+     - 995 (Prokhorov), 81 (`Guo–Zheng preprint <https://arxiv.org/abs/2611.01795>`_)
      - **57**; current-rule applications checked, inherited tail inputs explicit.
    * - General compact Coxeter
      - 8
@@ -125,8 +125,8 @@ have complete source folders and reading PDFs:
 * :download:`Second ideal four-volume, eighteen pages <../../arxiv/ideal_four_dimensional_volume_and_structure/main.pdf>`:
   five inline figures, the second-volume theorem, restricted chains and the
   history of the compact and ideal extremal questions.
-* :download:`Dimension bounds 57 / 17 / 15, forty-one pages <../../arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf>`:
-  a concise submission with the :download:`complete 551-page proof addenda <../../manuscripts/addenda/dimension_bounds_20261030/main.pdf>` retained separately.
+* :download:`Dimension bounds 57 / 17 / 15, 45 pages <../../arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf>`:
+  a concise submission with the :download:`complete 565-page proof addenda <../../manuscripts/addenda/dimension_bounds_20261030/main.pdf>` retained separately.
 * :download:`Linear programming certificates for dimension bounds, thirty-five pages <../../arxiv/linear_programming_dimension_bounds/main.pdf>`:
   vertex–face weights in finite volume and disjoint-support certificates
   for the two compact cases.

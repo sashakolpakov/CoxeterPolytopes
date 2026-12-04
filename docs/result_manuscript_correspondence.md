@@ -1,7 +1,7 @@
 # Results and manuscripts
 
-Updated 4 November 2026. There are **three arXiv submission manuscripts** drawn
-from six research families. Their current PDFs are beside the sources in
+There are **four submission manuscripts in three paper families**. The six
+entries in the historical verification catalogue select particular proof editions. Their current PDFs are beside the sources in
 `arxiv/`. The [reader’s index](../manuscripts/README.md) lists
 these submissions. Mathematical sources, proof maps and execution receipts
 retain their stated scopes.
@@ -10,7 +10,8 @@ retain their stated scopes.
 
 | Manuscript | Results and proof organization | Source and PDF |
 |---|---|---|
-| Dimension bounds for hyperbolic Coxeter polytopes | Finite volume ≤57, compact ≤17, compact arithmetic ≤15. Corner payments and incidence curvature give the first bound. One farthest vector and component energies give the compact bound; field restrictions and dyadic arguments sharpen the arithmetic case. The concise article cites the existing GitHub case and computational proofs. | [main.tex](../arxiv/hyperbolic_coxeter_dimension_bounds/main.tex), [67-page PDF](../arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf), [proof catalogue](../arxiv/hyperbolic_coxeter_dimension_bounds/ADDENDA.md) and [551-page full addendum](../manuscripts/addenda/dimension_bounds_20261030/main.pdf) |
+| Dimension bounds for hyperbolic Coxeter polytopes | Finite volume ≤57, compact ≤17, compact arithmetic ≤15. The finite-volume proof compares corner weights with incidence counts. In the compact cases an independent set of local inequalities bounds disjoint projections of one farthest-vertex vector. Field restrictions and dyadic arguments give the additional arithmetic inputs. | [main.tex](../arxiv/hyperbolic_coxeter_dimension_bounds/main.tex), [45-page PDF](../arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf), [proof catalogue](../arxiv/hyperbolic_coxeter_dimension_bounds/ADDENDA.md) and [complete proof addendum](../manuscripts/addenda/dimension_bounds_20261030/main.pdf) |
+| Linear programming certificates for dimension bounds of hyperbolic Coxeter polytopes | Vertex and two-face incidence totals give 57. Independent sets in the support intersection graphs give the disjoint energy sums for 17 and 15. | [LP v2](../arxiv/linear_programming_dimension_bounds/main.pdf), [witness and replay](../repro/lp_dimension_bounds/README.md) |
 | Sharp dimension bounds for right-angled hyperbolic polytopes | Finite-volume dimension ≤8 and entirely ideal dimension ≤4, both attained. A shared projection leads to separate spherical-code and ideal-equality arguments. | [main.tex](../arxiv/sharp_dimension_bounds_8_and_4/main.tex), [6-page PDF](../arxiv/sharp_dimension_bounds_8_and_4/main.pdf) |
 | On the second smallest ideal right-angled hyperbolic four-polytope | Second volume 8π²/3 and its unique reflected double. The volume gap and equality facet spectrum precede the restricted 24-cell chain theorem. | [main.tex](../arxiv/ideal_four_dimensional_volume_and_structure/main.tex), [18-page PDF](../arxiv/ideal_four_dimensional_volume_and_structure/main.pdf) |
 

@@ -1,4 +1,4 @@
-# Reproducing the compact dimension certificates
+# Reproducing the LP dimension certificates
 
 The [LP manuscript](../../arxiv/linear_programming_dimension_bounds/main.pdf)
 uses one list of local inequalities for each compact or compact arithmetic
@@ -8,7 +8,7 @@ excluding them. The compact catalogue in dimensions 18–29 is shared by both
 arguments. The combined catalogue adds the arithmetic cases in dimensions 16
 and 17.
 
-## Replay
+## Exact catalogue and LP replay
 
 Run these commands in order from the repository root with Python 3.11 or
 later. The repository watchdog uses the macOS resource utilities `vm_stat`,
@@ -51,3 +51,50 @@ catalogues as geometric inputs. Each archive's `verified.json` binds the
 catalogue, both matrices and the original candidate to their SHA-256 hashes.
 [Compact archive](../../results/existing_proof_compact17_energy_master01_20261118/)
 · [Combined archive](../../results/existing_proof_arithmetic15_energy_master01_20261118/)
+
+## Lean replay of the manuscript
+
+The [incidence theorem](../../formal/CoxeterProofs/LPCornerIncidence.lean)
+counts the same corners in two orders. A triangle receives weight at
+least two and a quadrilateral at least one. For a larger face with
+`s` sides, nonnegativity suffices for its lower bound `5 − s`.
+Summing over faces and then over vertices contradicts the strict
+incidence excess when the estimates hold in dimension at least 58.
+
+For the compact bounds the [graph theorem](../../formal/CoxeterProofs/ConstraintGraphCertificate.lean)
+identifies independence with disjoint coordinate supports. It permits
+real-valued component energies and checks rational lower bounds.
+The [Lean reader](../../formal/CoxeterProofs/ConstraintGraphReplay.lean)
+reads the published catalogue and witness, resolves class and row names,
+and checks the exact total on each selected family. In the remaining
+classes it looks up the local exclusion identifier. The [dimension theorems](../../formal/CoxeterProofs/ConstraintGraphDimension.lean)
+use Vinberg's ceiling 29 and coverage at each dimension from 18 through 29
+to deduce 17. They apply that result before using the additional arithmetic
+classes in dimensions 16 and 17 to deduce 15.
+
+The catalogue census is an executed Lean calculation. The graph inequality
+and the conditional dimension deductions are theorems checked by the Lean
+kernel. The geometric realization of the incidence data, the class coverage,
+the common-vector local inequalities and the geometric exclusions are inputs
+from the papers. The dynamic-programming maximum and the count of 69
+classes attaining exactly one are checked by the Python reconstruction above.
+
+All four modules compiled for this release. Separate audits printed eight
+declarations and used only the standard foundational axioms.
+
+From the repository root, verify the [release records](../../results/lp_lean_release_20261204/manifest.json)
+with Python 3.11 or later:
+
+```sh
+python3 -B scripts/check_lean_constraint_graph_release.py --recorded release_20261204
+```
+
+For a fresh Lean run, use the pinned toolchain and a new tag on a macOS
+host with the repository watchdog utilities. Each module has a bounded
+compile step and a separate axiom audit. The audit re-elaborates the reader
+and prints its actual census. The wrapper checks the SHA-256 of both data
+files before and after the run.
+
+```sh
+python3 -B scripts/check_lean_constraint_graph_release.py --run local_graph_check
+```

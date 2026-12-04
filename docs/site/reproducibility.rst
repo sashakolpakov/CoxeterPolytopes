@@ -8,17 +8,17 @@ saved-certificate check, regeneration of a finite search, a conditional Lean
 proof and a PDF build establish different things. Their receipts retain
 those differences even when they contribute to the same paper.
 
-The 41-page consolidated submission brings the finite-volume 57, compact 17
+The 45-page consolidated submission brings the finite-volume 57, compact 17
 and compact arithmetic 15 bounds together. Complete cases, computational
 proofs and reproduction records remain in the GitHub proof catalogue and
-the preserved 551-page addendum. The compact theorem is an internal input to
+the full proof addendum. The compact theorem is an internal input to
 the arithmetic argument.
 
 The :download:`35-page LP companion <../../arxiv/linear_programming_dimension_bounds/main.pdf>`
 derives the same bounds from the stated local estimates and exhaustive configuration classes.
 Its :download:`submission guide <../../arxiv/linear_programming_dimension_bounds/README.md>`
-separates the canonical single-file TeX source from the preserved reviewed
-working edition. The :download:`witness reader guide <../../repro/lp_dimension_bounds/README.md>`
+identifies the canonical single-file TeX source and the historical editions.
+The :download:`witness reader guide <../../repro/lp_dimension_bounds/README.md>`
 explains how to verify the disjoint sums for 750 classes and the local
 exclusion identifiers for the other 167 in the compact and arithmetic proofs.
 The :download:`short LP reading guide <../../notes/lp/LP_READING_GUIDE.md>`
@@ -151,7 +151,7 @@ bind the current public scientific sources to their reading PDFs:
      - ``ideal_ra4_volume_and_structure``
      - Four exact model/incidence/root checks.
    * - :download:`Combined-dimension TeX <../../arxiv/hyperbolic_coxeter_dimension_bounds/main.tex>`; :download:`PDF <../../arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf>`
-     - 41 / 0
+     - 45 / 0
      - Three existing proof families
      - :download:`Proof and computation maps <../../arxiv/DIMENSION_BOUNDS.md>`; no combined fresh replay claimed.
    * - :download:`LP-companion TeX <../../arxiv/linear_programming_dimension_bounds/main.tex>`; :download:`PDF <../../arxiv/linear_programming_dimension_bounds/main.pdf>`

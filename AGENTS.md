@@ -1,8 +1,8 @@
 # Working in CoxeterPolytopes
 
 Start with `README.md`, `manuscripts/README.md`, and
-`docs/current_bounds_and_verification.md`. They identify the three current
-arXiv submissions, their proof maps and the retained verification inputs.
+`docs/current_bounds_and_verification.md`. They identify the four current
+submission manuscripts in three paper families, their proof maps and the retained verification inputs.
 Keep the six accepted TeX editions and their historical verification records
 unchanged unless the current task explicitly calls for a revision. The user's
 4 November instruction places each current PDF beside its source as
@@ -25,6 +25,10 @@ The November LP-manuscript checkpoint is commit `60303a81`. The 35-page
 Hexagon v2 source and PDF are in `arxiv/linear_programming_dimension_bounds/`.
 Use `repro/lp_dimension_bounds/README.md` for the saved graph witnesses,
 their exact catalogue reconstruction and the original LP inputs.
+The 4 December geometric article and supplement use the v2 support graphs.
+The current LP entry points are `ConstraintGraphDimension` and `LPCornerIncidence`.
+Use the bounded release replay in the LP reproduction guide. Its graph proof
+depends only on the current graph modules and the published catalogue and witness.
 
 The user's 24–25 November correction replaces the renewed incremental
 diagram search by a global necessary-data LP/SDP. The rejected search

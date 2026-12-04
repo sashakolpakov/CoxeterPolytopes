@@ -143,13 +143,13 @@ finite residual templates and sufficient16g>=11H aggregate interface
 are explicit; the latter is UNPROVED universally. No full census or56
 is inferred from covered-port financing.
 
-The [H9 N-release theorem](../results/review_h9_prime41_n_release_order_upper_and_complete_nonunit_firstness_root_acceptance_20261024.md)
+The H9 N-release theorem (local review record)
 uses its exact ORIGINAL lattice, original reflector arrangement and
 relative ORDER-unit theorem. It asserts no maximal-order equality.
 An original mirror upper need not itself be simple or feasible against
 all unknown chamber walls; its finite collision bounds the actual
 first endpoint. Firstness still requires BOTH nonunit conics. The
-[cleared upper-search worker](../results/review_h9_prime41_n_release_norm_one_upper_worker_root_preexecution_clearance_20261024.md)
+cleared upper-search worker (local review record)
 is statically reviewed and UNEXECUTED. Neither unit existence nor a
 window-search terminal supplies explicit firstness or ambient volume.
 

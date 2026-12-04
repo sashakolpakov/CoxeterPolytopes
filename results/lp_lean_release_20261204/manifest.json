@@ -1,0 +1,107 @@
+{
+  "schema": "lp-constraint-graph-lean-v1",
+  "input_sha256": {
+    "results/existing_proof_arithmetic15_energy_master01_20261118/catalogue.json": "2e1f2efb7fa254ce81b953ad86bb1ef87704f91097b7d59eb1fcd3a7ff1fc558",
+    "repro/lp_dimension_bounds/disjoint_supports.json": "5a8a96974434046a8f3717990f0b5f9a6c67bf7b7fe926cdd074644335e0e168",
+    "formal/CoxeterProofs/ConstraintGraphCertificate.lean": "64f548af0ed5a11e496c128427e5a48298c4de89e3be57785026ac7548ff0bb1",
+    "formal/CoxeterProofs/ConstraintGraphReplay.lean": "b8d29eb717cdc32966e064369d0e4708b189cf980139b2e62e6a3edf2a8019a8",
+    "formal/CoxeterProofs/ConstraintGraphDimension.lean": "0526f980d4c2aaf7f12f3959193199aa01a4bc98688ae76d32acecdf63e04f16",
+    "formal/CoxeterProofs/LPCornerIncidence.lean": "e1cd74da502d7460885cb6be600c4623fa7d900b60569ec09e7fe4cd5eea6af2",
+    "scripts/run_bounded_research_check_20261018.py": "4d8a2a74fa9fddcac796ca60f59505e633eb1f9912d4418a4e563debf4594132",
+    "scripts/run_lean_batches_signal_safe_20261018.py": "c0ddc98cd98e55f669252e4f138345665c2ce2b0e4adf12d8d4ce96aed65af4d",
+    "scripts/audit_existing_lean_module_20261024.py": "1399fbc6fbc7f0c92496b7f7284fcc8389573c544ee8bb427739666c1af6f7d5",
+    "scripts/run_lean_batches_20261018.py": "51ff53ece114b805c50a79f1e69a72ba4f275296b4239679232fda2c3430114f",
+    "scripts/check_lean_constraint_graph_release.py": "afe67d22f2181d271f1492eb0b0c4ddb7556d5f079fef921958ba6329b114f96",
+    "formal/lean-toolchain": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273",
+    "formal/lakefile.toml": "73443c40e462d23ae9e85ea874c70387862454123db3272bd4a5790cd001d4d7",
+    "formal/lake-manifest.json": "31be85ca5def52ff06fe5a80b56180832c517cdc7d5bf9097ccf4a0d8b124395"
+  },
+  "classes": {
+    "compactEnergy": 678,
+    "compactExcluded": 151,
+    "arithmeticEnergy": 72,
+    "arithmeticExcluded": 16
+  },
+  "modules": {
+    "CoxeterProofs.ConstraintGraphCertificate": {
+      "new_object_this_run": true,
+      "olean_sha256": "2bfddeed775e4d46629e93f7bc879016d92a674df5760c86b918eabc6a9fa858",
+      "axioms": {
+        "CoxeterProofs.ConstraintGraph.nodup_iff_independent": [
+          "propext",
+          "Quot.sound"
+        ],
+        "CoxeterProofs.ConstraintGraph.independent_sum_le_total": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CoxeterProofs.ConstraintGraph.accepted_excludes": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "records": {
+        "certificate_compile.json": "a8f7b2cd229b6f4e73bd9ddf199540171d3282c815250024afb55a90a30daf23",
+        "certificate_axioms.json": "06e60b4ef2ba12bc08df8993e92fa8239893680bf7e6341dd478c3587f71aeaf"
+      }
+    },
+    "CoxeterProofs.ConstraintGraphReplay": {
+      "new_object_this_run": true,
+      "olean_sha256": "b4db4dca10092d8c93b3cf4528e564f31d48fb666ca9b9dfccf9a8579894f8d9",
+      "axioms": {
+        "CoxeterProofs.ConstraintGraph.Replay.Verdict.no_realization": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "records": {
+        "catalogue_compile.json": "b4c1f0845c2e0fabbd977cb0785dc9b974291226fb9edef77f359baccad65321",
+        "catalogue_axioms.json": "dd83c69d2755e39987f06d7a83f24d68451a6c9b8b2be94c97e146939b29e884"
+      }
+    },
+    "CoxeterProofs.ConstraintGraphDimension": {
+      "new_object_this_run": true,
+      "olean_sha256": "8dad13d6b70410c571b5038b0b63d07f2dba572c8c1c042fa0538bf75f39685d",
+      "axioms": {
+        "CoxeterProofs.ConstraintGraph.Dimension.compact_le_seventeen": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CoxeterProofs.ConstraintGraph.Dimension.compact_arithmetic_le_fifteen": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "records": {
+        "dimension_compile.json": "53e959b56acfc89d856b852735646bc0f41d05928bef4ab980dc56a6cc4e00cb",
+        "dimension_axioms.json": "48217e5a7407db8b20569381ba68905f4affd740480119a93734cd13ea9b14a2"
+      }
+    },
+    "CoxeterProofs.LPCornerIncidence": {
+      "new_object_this_run": true,
+      "olean_sha256": "0df0b13e6a38fd35c62e65684965152604ea30b9728c945c83f34903007baf6b",
+      "axioms": {
+        "CoxeterProofs.LPCornerIncidence.defect_le_vertex_allowance": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "CoxeterProofs.LPCornerIncidence.finite_volume_le_fifty_seven": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ]
+      },
+      "records": {
+        "incidence_compile.json": "d18556c70accf19d967d6728b8e7fd9247ba47af3294a8bce8b7e6a827559494",
+        "incidence_axioms.json": "c5697907146db48f28f84d16378a8f3136d5b084ad095bcd53281c54396fbdbf"
+      }
+    }
+  },
+  "scope": "Conditional on the incidence estimates, catalogue coverage, and local geometric inputs."
+}

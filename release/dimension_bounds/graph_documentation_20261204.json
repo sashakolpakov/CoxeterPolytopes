@@ -1,0 +1,85 @@
+{
+  "scope": "Documentation build and indexed Sphinx inputs",
+  "warnings_as_errors": true,
+  "sphinx_build": {
+    "publication_io_only": true,
+    "command": [
+      "python3",
+      "-B",
+      "-m",
+      "sphinx",
+      "-W",
+      "--keep-going",
+      "-E",
+      "-b",
+      "html",
+      "docs/site",
+      ".publication/graph_site_20261204"
+    ],
+    "exit_code": 0,
+    "stop_reason": null,
+    "observed_peak_group_rss_bytes": 89735168,
+    "rss_sampling_seconds": 1,
+    "start_resources": {
+      "free_disk_gib": 170.96,
+      "available_memory_gib": 5.76,
+      "disk_free_bytes": 183568625664,
+      "disk_total_bytes": 994610155520,
+      "available_memory_bytes": 6179405824,
+      "physical_memory_bytes": 25769803776,
+      "free_disk_percent": 18.456339,
+      "available_memory_percent": 23.979251,
+      "resource_policy": {
+        "id": "percentage-v1-20261025",
+        "admission_disk_percent": 2,
+        "admission_memory_percent": 15,
+        "abort_disk_percent": 1,
+        "abort_memory_percent": 6,
+        "cleanup_disk_percent": 2,
+        "rounding_digits": 6,
+        "source_sha256": "51ff53ece114b805c50a79f1e69a72ba4f275296b4239679232fda2c3430114f"
+      },
+      "free_disk_bytes": 183568625664,
+      "ram_available_bytes": 6179405824
+    },
+    "seconds": 2.09
+  },
+  "sphinx_input_audit": {
+    "publication_io_only": true,
+    "command": [
+      "python3",
+      "-B",
+      "tools/audit_sphinx_inputs.py",
+      "--require-indexed"
+    ],
+    "exit_code": 0,
+    "stop_reason": null,
+    "observed_peak_group_rss_bytes": 13238272,
+    "rss_sampling_seconds": 1,
+    "start_resources": {
+      "free_disk_gib": 170.53,
+      "available_memory_gib": 5.9,
+      "disk_free_bytes": 183103426560,
+      "disk_total_bytes": 994610155520,
+      "available_memory_bytes": 6338150400,
+      "physical_memory_bytes": 25769803776,
+      "free_disk_percent": 18.409567,
+      "available_memory_percent": 24.595261,
+      "resource_policy": {
+        "id": "percentage-v1-20261025",
+        "admission_disk_percent": 2,
+        "admission_memory_percent": 15,
+        "abort_disk_percent": 1,
+        "abort_memory_percent": 6,
+        "cleanup_disk_percent": 2,
+        "rounding_digits": 6,
+        "source_sha256": "51ff53ece114b805c50a79f1e69a72ba4f275296b4239679232fda2c3430114f"
+      },
+      "free_disk_bytes": 183103426560,
+      "ram_available_bytes": 6338150400
+    },
+    "seconds": 1.055
+  },
+  "input_issues": [],
+  "build_stdout_sha256": "f9dc0622aa2b9c90b2c08393ec0d4d8fd9f2ad3d6206921ee83b5a5950c55784"
+}

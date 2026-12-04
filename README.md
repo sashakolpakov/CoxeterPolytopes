@@ -17,7 +17,7 @@ It connects each technical proposition to its complete proof, checker,
 inputs, recorded execution and selected conditional formal deductions.
 
 The **[consolidated dimension-bound article](arxiv/hyperbolic_coxeter_dimension_bounds/main.tex)**
-combines **57 / 17 / 15** in a [41-page PDF](arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf).
+combines **57 / 17 / 15** in a [45-page PDF](arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf).
 It explains the proof strategies, central geometric and arithmetic arguments,
 and deductions of all three bounds. It cites the existing
 [GitHub proof catalogue](arxiv/hyperbolic_coxeter_dimension_bounds/ADDENDA.md)
@@ -29,9 +29,9 @@ Four **[prepared arXiv manuscripts](arxiv/README.md)** belong to the existing
 three paper families:
 [sharp dimensions 8/4, 6 pages](arxiv/sharp_dimension_bounds_8_and_4/main.pdf),
 [second ideal four-volume, 18 pages](arxiv/ideal_four_dimensional_volume_and_structure/main.pdf),
-[dimension bounds 57/17/15, 41 pages](arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf),
+[dimension bounds 57/17/15, 45 pages](arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf),
 and the [LP companion, 35 pages](arxiv/linear_programming_dimension_bounds/main.pdf).
-Each PDF sits beside its source. The [551-page complete dimension proof
+Each PDF sits beside its source. The [565-page complete dimension proof
 addenda](manuscripts/addenda/dimension_bounds_20261030/main.pdf) preserve all
 case proofs separately. [Sources and verification scope](docs/arxiv_submission_editions_20261028.md)
 distinguish these copies from preserved earlier editions.
@@ -40,15 +40,15 @@ The revised LP companion proves the finite-volume bound using weights on
 vertex–two-face incidences. In the compact and compact arithmetic cases,
 local theorems exclude 167 of the 917 configuration classes. For each of the
 other 750, the article identifies inequalities on disjoint sets of squared
-projection norms whose lower bounds sum to at least one. The selections can
-be checked with exact rational addition.
+projection norms whose lower bounds sum to at least one. Lean checks the selected supports and rational sums against the published
+catalogue. It deduces both compact bounds under the stated geometric inputs.
 [Manuscript and sources](arxiv/linear_programming_dimension_bounds/README.md) ·
 [Graph certificates and reproduction](repro/lp_dimension_bounds/README.md) ·
 [LP reading guide](notes/lp/LP_READING_GUIDE.md)
 
-| Class | Largest published example | Published ceiling | Repository ceiling |
+| Class | Largest published example | Prior bound | Repository ceiling |
 |---|---:|---:|---:|
-| General finite volume | 21 | 995 | **57** |
+| General finite volume | 21 | 995 (Prokhorov), 81 ([Guo–Zheng preprint](https://arxiv.org/abs/2611.01795)) | **57** |
 | General compact | 8 | 29 | **17** |
 | Compact arithmetic | 8 | 29 | **15** |
 | Noncompact arithmetic | 21 | 21 | **21**, published and sharp |
@@ -92,12 +92,8 @@ finite-volume constraints has been removed.
 
 A new [global LP/SDP research formulation](notes/lp/global_formulation.md)
 uses shared Gram data and common incidence marginals. It is separate from
-the completed proofs and has established no improved bound. The current
-frozen level-5 dimension-57 SDP is [exactly feasible](results/global_shared_cusp_independent/result.json),
-as checked independently in its full original matrices. A
-[revised edge compatibility model](research/global_formulation/README.md)
-retains those constraints and excludes that witness. An
-[exact dual-face reduction and solver comparison](results/global_solver_diagnosis_completion_20261126.json)
-diagnosed the SDPA restart stop and tested SCS and Clarabel. Feasibility of the
-stronger model remains undecided; no numerical status has passed exact
-certification.
+the completed proofs and has established no improved bound. The dimension-57 calculation has an exact feasible point in the
+[shared-cusp model](results/global_shared_cusp_independent/result.json).
+Later local experiments found exact feasible points for projected LPs. The
+full strengthened SDP remains open. The [research guide](research/global_formulation/README.md)
+describes the published models and their verification procedure.

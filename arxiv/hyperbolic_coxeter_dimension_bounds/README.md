@@ -11,10 +11,12 @@ connects those propositions to checkers, exact inputs, execution records and
 selected conditional Lean kernels. It distinguishes checks available from
 a public checkout from bulk-dependent regeneration.
 
-The version cited throughout is
-[`36eeaddf646eff25d4990c9ab730a20ada21f80f`](https://github.com/sashakolpakov/CoxeterPolytopes/tree/36eeaddf646eff25d4990c9ab730a20ada21f80f).
-The full manuscript and the six accepted earlier editions are preserved.
-This is the concise submission edition within that same paper family.
+The [GitHub supplement](../../manuscripts/addenda/dimension_bounds_20261030/)
+contains the detailed proofs. The 4 December editions derive the
+compact and compact arithmetic conclusions by selecting local inequalities
+with disjoint supports. Each selected support refers to squared projections
+of one original farthest-vertex vector. The finite-volume comparison sums
+corner weights. [Compact certificates and replay](../../repro/lp_dimension_bounds/README.md)
 
 Build in this directory with standard pdfLaTeX and BibTeX:
 
@@ -45,9 +47,9 @@ are stored under `release/dimension_bounds/`; the current artifact index is
 [`release/manifest.json`](../../release/manifest.json). See the
 [submission guide](../../arxiv/SUBMISSION.md).
 
-[Read the 41-page PDF](main.pdf). The final monitored build has zero TeX or
-BibTeX warnings, no undefined references or citations, and Type 1 fonts. The full technical proofs are retained in
-the unchanged [complete proof addenda](../../manuscripts/addenda/dimension_bounds_20261030/main.pdf).
+[Read the 45-page PDF](main.pdf). The [4 December build](../../release/dimension_bounds/build_graph_release_20261204.json)
+has no typesetting warnings or unresolved references. The full technical proofs are in
+the [complete proof addenda](../../manuscripts/addenda/dimension_bounds_20261030/main.pdf).
 The release manifest records the matching PDF's page count and typesetting
 receipt, including reference and font checks.
 

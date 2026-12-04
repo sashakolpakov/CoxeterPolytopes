@@ -3,16 +3,14 @@
 Compact bounds: one vector, geometry and arithmetic
 ===================================================
 
-The general compact working article proves the repository ceiling
-:math:`n\leq17`. Its arithmetic companion proves :math:`n\leq15` by
-adding restrictions on the actual ground field and integral cycles.
-These are two existing paper families. Their complete working revisions
-retain the same geometric foundation and separate the places where the
-arguments branch.
+The dimension article proves :math:`n\leq17` for compact polytopes.
+The arithmetic hypothesis gives :math:`n\leq15` through restrictions on
+the ground field, integral cycles and wall parameters. Both arguments use
+lower bounds on squared projections of one vector.
 
 The :download:`general compact proof map <../compact17_consolidated_proof_map_20261025.md>`
 and :download:`arithmetic proof map <../compact_arithmetic_consolidation_proof_map_20261025.md>`
-identify the printed proof of each case. The current :download:`combined dimension article <../../manuscripts/addenda/dimension_bounds_20261030/main.pdf>`
+identify the printed proof of each case. The :download:`complete geometric supplement <../../manuscripts/addenda/dimension_bounds_20261030/main.pdf>`
 contains the compact argument in Parts II/V and the arithmetic argument in
 Parts III/VI. Its :download:`TeX source <../../manuscripts/addenda/dimension_bounds_20261030/main.tex>`
 makes the compact theorem an internal dependency of the arithmetic proof.
@@ -26,6 +24,16 @@ count has been established by separating off the common exposition.
 
    The budget is geometric. Arithmeticity supplies additional constraints
    on actual root lines; it is absent from the general compact proof.
+
+Given a configuration, make one graph vertex for each applicable local
+inequality and join two vertices if their inequalities use a common
+component. An independent set counts each squared projection at most
+once. Its total lower bound must therefore be strictly less than one.
+The :download:`published selections <../../repro/lp_dimension_bounds/disjoint_supports.json>`
+give a sum at least one in 678 compact classes and 72 additional arithmetic
+classes. Local geometric theorems exclude the other 167. The
+:download:`LP proof map <../../manuscripts/linear_programming_dimension_bounds/README.md>`
+locates the coverage arguments and the exact certificate checks.
 
 .. _compact-original-vector:
 

@@ -95,8 +95,8 @@ they are not relabelled as external published facts.
 
 K7 source SHA256:
 `08f1398fd3d80b5176bb4e8f59d844ddd9a9e6f8beae089716f9d92230d4fad6`.
-The [capped compilation record](../formal/.proof-batches/CoxeterProofs_ArithmeticK7Field19.json)
-and [separate axiom audit](../formal/.proof-batches/CoxeterProofs_ArithmeticK7Field19_axiom_audit.json)
+The [capped compilation record](../results/lean_execution_ledgers_snapshot_20261021/CoxeterProofs_ArithmeticK7Field19.json)
+and [separate axiom audit](../results/lean_execution_ledgers_snapshot_20261021/CoxeterProofs_ArithmeticK7Field19_axiom_audit.json)
 both passed. The original capped compilation took0.52seconds; the
 current fresh six-theorem audit in the completed combined core took
 0.39seconds (the earlier separate audit took0.44seconds). Six named theorems

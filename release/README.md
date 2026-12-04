@@ -10,7 +10,10 @@ typesetting and sampled visual-review receipts. `right_angled_sharp/`
 records the matching refreshed PDF build.
 `linear_programming_dimension_bounds/` records the LP companion's isolated
 pdfLaTeX/BibTeX build and three-file source package. Its prior reviewed
-working source and PDF are preserved separately. Generated upload ZIPs and checksums live only in
+working source and PDF are pinned to a Git revision in the
+[edition history](../manuscripts/linear_programming_dimension_bounds/README.md).
+The two December geometric reading editions use the support intersection
+graphs alongside the local case proofs in the supplement. Generated upload ZIPs and checksums live only in
 ignored `dist/`; each current PDF is beside its source in `arxiv/`.
 
 The [v2 submission receipt](linear_programming_dimension_bounds/hexagon_v2_20261203.json)
@@ -23,3 +26,5 @@ the records of the preceding edition.
 This manuscript artifact index is separate from the research-data release.
 No bulk research asset has been uploaded, and the existing bulk-data
 manifest and uploader are unchanged.
+
+The December geometric edition and its supplement use the LP support graphs. [Geometric article build](dimension_bounds/build_graph_release_20261204.json) · [Supplement build](dimension_bounds/build_graph_supplement_20261204.json) · [Lean release](../results/lp_lean_release_20261204/manifest.json) · [Documentation build](dimension_bounds/graph_documentation_20261204.json)

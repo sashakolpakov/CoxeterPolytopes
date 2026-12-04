@@ -1,5 +1,11 @@
 # Detailed formal-verification records retained on 25 October 2026
 
+This file records the October formalization. For the current LP proof, see
+the [graph and incidence modules](../formal/README.md) and the
+[manuscript replay](../repro/lp_dimension_bounds/README.md). Several older
+source headers describe their status when written. The compilation and
+separate audit ledgers report the subsequent checks of those source bytes.
+
 This is the detailed predecessor of the concise formal README. Dated execution
 records, failures, cache provenance and older resource values retain their
 original scopes. Use the [current formal guide](site/formal_logic.rst) and
@@ -241,7 +247,7 @@ retains all extra spectator costs and removes original2,5,8,11, leaving14
 necessary groups. The [two-A1 theorem](../results/review_arithmetic15_a13_two_ordinary_a1_root_full_source_acceptance_20261023.md)
 narrows original12 to ordinary irreducible T2. Both are complete reviewed
 written proofs with no new Lean instance or numerical14 theorem. The
-[compact spectral tool](../results/review_spectral_frog_canonical_lorentz_gram_band_root_full_source_acceptance_20261023.md)
+compact spectral tool (local review record)
 likewise has a full written proof of B³-B positive semidefinite for an
 appropriately scaled FULL wall Gram. Unknown-wall control and a local
 dimension application remain open; this has no formalization credit.
@@ -250,15 +256,15 @@ all-degree closure, small-tail H4 projection and fresh partition exhaustion
 have no new Lean instance;
 the older compiled frontier modules retain their stated dimensions.
 
-The new [complete native-six finite budgets](../results/review_finite57_all_single_native_six_finite_budgets_root_acceptance_20261023.md)
+The new complete native-six finite budgets (local review record)
 cover all finite vertices containing native6, including Context and old
 tokens. The same-rank replacement certificate, strict modular endpoint
 and complete finite remainder bounds have full written review. These
 and the weighted incidence/minima/conditional ideal comparison have no
-new Lean instance. The [selected old ideal debts](../results/review_finite57_native_six_all_old_ideal_debts_root_full_source_acceptance_20261023.md)
+new Lean instance. The selected old ideal debts (local review record)
 are covered in a separately reviewed written argument. The residual
-bare small-factor worker now has [actual generation, separate full replay
-and complete ideal-budget acceptance](../results/review_finite57_native_six_complete_weighted_ideal_budgets_root_acceptance_20261023.md):
+bare small-factor worker now has actual generation, separate full replay
+and complete ideal-budget acceptance (local review record):
 All 6,626 cases are strictly positive across 862 profiles. Every one of the 6,656
 canonical record was regenerated with strict EOF, under two separately
 admitted guarded units. The exact selected weighted ideal ledger is
@@ -266,7 +272,7 @@ closed by its conjunction with the old-debt theorem. This is same-
 implementation execution, not a new Lean instance or silent additional
 premise of any older compiled module. The k0 finite-heavy and global
 face-coverage obligations remain.
-The [new weighted strict-counting proof](../results/review_finite57_native_six_weighted_global_extrema_strictness_root_acceptance_20261023.md)
+The new weighted strict-counting proof (local review record)
 is complete written mathematics, with no new Lean instance. It closes
 the global positive-correction step while retaining every face-payment,
 ledger-conservation and finite/ideal cap premise.

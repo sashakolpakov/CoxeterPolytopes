@@ -9,8 +9,8 @@ research history have distinct homes.
 | `arxiv/` | Four prepared manuscripts within the three paper families and their [submission selection](../arxiv/SUBMISSION.md) |
 | `arxiv/hyperbolic_coxeter_dimension_bounds/` | Concise 57/17/15 manuscript, matching PDF, bibliography and exact proof-addendum map |
 | `arxiv/linear_programming_dimension_bounds/` | Canonical LP companion submission: single TeX source, bibliography, BBL, matching PDF and build guide |
-| `manuscripts/linear_programming_dimension_bounds/` | Prior reviewed LP working edition: four TeX files and its matching PDF |
-| `manuscripts/addenda/dimension_bounds_20261030/` | Byte-preserved full dimension proof: source, bibliography and 551-page PDF |
+| `manuscripts/linear_programming_dimension_bounds/` | Working reference for the LP companion, with the proof map and links to the canonical source and archived editions |
+| `manuscripts/addenda/dimension_bounds_20261030/` | Complete geometric proof supplement, including the compact support-intersection argument, its bibliography and its matching PDF |
 | `dist/` | Latest local upload ZIP and checksum; generated and ignored by Git |
 | `release/manifest.json` | Current manuscript and package index |
 | `release/dimension_bounds/` | Concise-edition preparation and typesetting receipts |
@@ -73,3 +73,23 @@ found no remaining Lean or TeX compiler products in this checkout.
 The separate 936-file/33-archive research payload was not altered or
 uploaded. The [public-data guide](../repro/PUBLIC_DATA.md) records its
 availability independently of source packaging.
+
+## December graph revision and cleanup plan
+
+1. Keep one editable LP reference at `arxiv/linear_programming_dimension_bounds/`.
+   The working manuscript index points to that source. The release manifest
+   identifies the commit containing the November edition and its build inputs.
+2. Use the geometric article and its supplement for the proofs of the local
+   inequalities and catalogue coverage. In both texts identify the support
+   intersection graph used to combine the compact inequalities.
+3. Give the graph argument its own Lean entry. Read the published catalogue
+   and selections, verify independent supports and their rational totals, and
+   name the local theorem for every direct exclusion. The finite-volume proof
+   keeps its own incidence calculation.
+4. Build the geometric sources, bind each PDF and bibliography to its source,
+   and update the theorem maps and current edition guides. Cite the original
+   execution ledger for each earlier proof.
+5. Remove loose solver outputs after checking their archived bytes and their
+   uses by current models, preflight checks and restart commands. The
+   [cleanup inventory](../audit/graph_revision_cleanup_20261204.json) records
+   each deletion and the reasons for keeping the remaining inputs and bases.

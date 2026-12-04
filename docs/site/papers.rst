@@ -17,8 +17,8 @@ these submissions. The mathematical conclusions are unchanged.
      - Technique
      - Complete source and proof map
    * - :download:`Dimension bounds: 57 / 17 / 15 <../../arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf>`
-     - 41
-     - Corner payments and cusp curvature; farthest-vertex component energies; arithmetic field restrictions.
+     - 45
+     - Corner weights and cusp incidence, disjoint inequalities on farthest-vertex projection energies, and arithmetic field restrictions.
      - :download:`main.tex <../../arxiv/hyperbolic_coxeter_dimension_bounds/main.tex>`, :download:`references.bib <../../arxiv/hyperbolic_coxeter_dimension_bounds/references.bib>`, :download:`main.bbl <../../arxiv/hyperbolic_coxeter_dimension_bounds/main.bbl>`; :download:`full proof addenda <../../manuscripts/addenda/dimension_bounds_20261030/main.pdf>`.
    * - :download:`Sharp right-angled dimensions: 8 and 4 <../../arxiv/sharp_dimension_bounds_8_and_4/main.pdf>`
      - 6
@@ -46,8 +46,8 @@ The four prepared arXiv manuscripts
 Each source folder contains ``main.tex``, ``references.bib`` and the generated
 ``main.bbl`` and matching ``main.pdf``. Figures in the two right-angled
 articles are inline TikZ. The sharp-dimension paper contains
-two figures; the ideal-volume paper contains five. The 41-page dimension
-submission refers to the complete 551-page proof addenda, which retain nine figures. All name Alexander Kolpakov
+two figures; the ideal-volume paper contains five. The 45-page dimension
+submission refers to the complete 565-page proof addenda, which retain nine figures. All name Alexander Kolpakov
 and include the requested AI-use acknowledgment. The
 :download:`edition guide <../arxiv_submission_editions_20261028.md>` and
 :download:`current source/PDF manifest <../../release/manifest.json>`
@@ -60,8 +60,8 @@ explains the projection-norm variables, dual inequalities and diagram marks.
 The :download:`completed LP proof index <../../notes/lp/README.md>` selects
 the formulations and exact certificate records for 57/17/15. See
 :ref:`lp-retained-certificates` for the retained evidence. The
-:download:`prior reviewed working edition <../../manuscripts/linear_programming_dimension_bounds/README.md>`
-retains the four TeX files and matching PDF. The revised proofs give a
+:download:`working reference <../../manuscripts/linear_programming_dimension_bounds/README.md>`
+maps the published proof and identifies the historical editions. The revised proofs give a
 disjoint-support certificate for each of the 750 classes requiring a norm
 estimate. The :download:`verification guide <../../repro/lp_dimension_bounds/README.md>`
 explains how to read each certificate.
@@ -89,19 +89,19 @@ submission PDF builds are new typesetting evidence, not new proof executions;
 
 The complete proof addendum brings the three general/arithmetic proof families into
 one document, with the compact theorem now an internal input to the arithmetic
-argument. Its main exposition occupies pages 1--71. Complete case appendices
-begin on page 72; the finite-volume, compact and arithmetic appendix groups
-begin on pages 72, 107 and 372, respectively. The
+argument. Its main exposition occupies pages 1--76. Complete case appendices
+begin on page 77; the finite-volume, compact and arithmetic appendix groups
+begin on pages 77, 113 and 386, respectively. The
 :download:`dimension-paper guide <../../arxiv/DIMENSION_BOUNDS.md>` identifies
 the original proof maps and the scope of the source-preservation review.
 
 How much of a paper is essential?
 ---------------------------------
 
-The 41-page consolidated article explains the proof strategies and central
+The 45-page consolidated article explains the proof strategies and central
 arguments, with exact
 interfaces to the :download:`GitHub proof catalogue <../../arxiv/hyperbolic_coxeter_dimension_bounds/ADDENDA.md>`.
-Its full proof addendum has 71 pages of main exposition before its case
+Its full proof addendum has 76 pages of main exposition before its case
 appendices. Those front sections require the case appendices. Actual-rank
 tails, exceptional endpoint/fork cases and the four arithmetic finite-output
 contracts remain necessary. The independent compact theorem is included

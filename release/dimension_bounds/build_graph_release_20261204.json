@@ -1,0 +1,59 @@
+{
+  "status": "PASS_ISOLATED_TEX_BUILD_ONLY",
+  "inputs_sha256": {
+    "arxiv/hyperbolic_coxeter_dimension_bounds/main.tex": "c5e1012e93a5f1403079a1d3caf78fffc00fed2db34e68a2e21c7e1c4800331f",
+    "arxiv/hyperbolic_coxeter_dimension_bounds/references.bib": "db48725ec1bf664a90f2a149f602d0ed41d1ef206978aca03ca8126aa355440a"
+  },
+  "source": "arxiv/hyperbolic_coxeter_dimension_bounds/main.tex",
+  "source_sha256": "c5e1012e93a5f1403079a1d3caf78fffc00fed2db34e68a2e21c7e1c4800331f",
+  "pdf": "arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf",
+  "builder_sha256": "2b580634627b991a7c48f2c9721d156084292cdebab4cbd7f4776fe14839b903",
+  "shared_inspector_sha256": "e7c4cd97cde8bc55cc26ba7ce92f601b514833394da6782970bf8bf7fb7793f7",
+  "passes": [
+    {
+      "pass": 1,
+      "program": "pdflatex",
+      "exit_code": 0
+    },
+    {
+      "pass": 2,
+      "program": "bibtex",
+      "exit_code": 0
+    },
+    {
+      "pass": 3,
+      "program": "pdflatex",
+      "exit_code": 0
+    },
+    {
+      "pass": 4,
+      "program": "pdflatex",
+      "exit_code": 0
+    }
+  ],
+  "mathematical_verification_claimed": false,
+  "full_proof_addendum_source_sha256": "a57741714e88185d0d8c2733a1d3845b50d87267bf88f16ddb192986fd8f2a8e",
+  "temporary_auxiliaries_removed": true,
+  "warnings": [],
+  "bibtex_warnings": [],
+  "undefined_references_or_citations": false,
+  "pages": 45,
+  "figure_pages": [],
+  "font_subtypes": [
+    "/Type1"
+  ],
+  "pdf_sha256": "7e5c4a3bd1187fc98dd56bd7818ba3a3b8eab235eea4f58dde5315bfd386b8c5",
+  "pdf_bytes": 580036,
+  "source_figure_environments": 0,
+  "compiled_bibliography_sha256": "1a200ffcd3f1f2796b49ad3842a64bed35ea0f3441d4ab6000932af6bf18bdaa",
+  "submission_zip": {
+    "path": "dist/CoxeterPolytopes-dimension-bounds-arxiv.zip",
+    "sha256": "d62959e9269372439ba609778942724d6d098c12437e3be3e3c693472c222214",
+    "entries": [
+      "main.tex",
+      "references.bib",
+      "main.bbl"
+    ],
+    "byte_round_trip_verified": true
+  }
+}

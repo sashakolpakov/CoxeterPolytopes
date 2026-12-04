@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "date": "2026-11-04",
+  "date": "2026-12-04",
   "title": "Dimension bounds 57/17/15: written proofs, exact certificates and conditional Lean companion",
   "repository": "https://github.com/sashakolpakov/CoxeterPolytopes",
   "scope": "An index within a full Git checkout. It binds selected public evidence and a complete small input snapshot for each of the four arithmetic combiners; it is not a full transitive regeneration package.",
@@ -9,7 +9,7 @@
     "source": "manuscripts/addenda/dimension_bounds_20261030/main.tex",
     "pdf": "manuscripts/addenda/dimension_bounds_20261030/main.pdf",
     "original_proof_commit": "36eeaddf646eff25d4990c9ab730a20ada21f80f",
-    "scope": "Complete preserved 30 October 551-page proof supplement."
+    "scope": "4 December geometric supplement with complete local case proofs and the compact support intersection argument."
   },
   "navigation_paths": [
     "arxiv/hyperbolic_coxeter_dimension_bounds/main.tex",
@@ -26,7 +26,8 @@
     "docs/manuscript_assumptions.md",
     "docs/bugaenko_golden_lattice_cutoff_authentication_20261026.md",
     "repro/PUBLIC_DATA.md",
-    "repro/EXTERNAL_INPUTS.md"
+    "repro/EXTERNAL_INPUTS.md",
+    "repro/lp_dimension_bounds/README.md"
   ],
   "proof_items": [
     {
@@ -89,7 +90,7 @@
     },
     {
       "id": "FV4",
-      "statement": "Independent exclusions 59\u2013163 and unbounded narrow-facet/two-budget exclusion from 164.",
+      "statement": "Independent exclusions 59–163 and unbounded narrow-facet/two-budget exclusion from 164.",
       "article_labels": [
         "prop:fvtail"
       ],
@@ -124,7 +125,7 @@
     },
     {
       "id": "C2",
-      "statement": "Whole D18 head/fork exclusion and independent actual-rank19\u201329 tail, then the published ceiling.",
+      "statement": "Whole D18 head/fork exclusion and independent actual-rank19–29 tail, then the published ceiling.",
       "article_labels": [
         "prop:d18"
       ],
@@ -320,7 +321,7 @@
         "results/compact17_arithmetic15_final_working_source_root_acceptance_20261025.json",
         "results/review_compact17_final_tail_integration_and_joint_logic_fresh_20261025.md"
       ],
-      "scope": "Written original-vector estimates, necessary forests and all actual-rank 18\u201329 consumers. No universal numerical checker or fresh full replay is claimed."
+      "scope": "Written original-vector estimates, necessary forests and all actual-rank 18–29 consumers. No universal numerical checker or fresh full replay is claimed."
     },
     "arithmetic_written": {
       "worker": null,
@@ -787,7 +788,11 @@
       "formal/CoxeterProofs/ManuscriptDataBounds.lean",
       "formal/CoxeterProofs/ManuscriptFinite57.lean",
       "formal/CoxeterProofs/QuadraticDyadicTripleKernel.lean",
-      "formal/CoxeterProofs/ResidualBellmanCertificate.lean"
+      "formal/CoxeterProofs/ResidualBellmanCertificate.lean",
+      "formal/CoxeterProofs/ConstraintGraphCertificate.lean",
+      "formal/CoxeterProofs/ConstraintGraphReplay.lean",
+      "formal/CoxeterProofs/ConstraintGraphDimension.lean",
+      "formal/CoxeterProofs/LPCornerIncidence.lean"
     ],
     "modules": {
       "CoxeterProofs.GuardedRank58": {
@@ -1032,6 +1037,42 @@
           "results/lean_arithmetic16_composition_verification_20261022/first_axiom_audit_admission_refusal.json"
         ],
         "audited_declarations": 3
+      },
+      "CoxeterProofs.ConstraintGraphCertificate": {
+        "source": "formal/CoxeterProofs/ConstraintGraphCertificate.lean",
+        "scope": "Independent sets of local inequalities on common energy coordinates, rational floors and the strict upper bound.",
+        "separate_execution_records": [
+          "results/lp_lean_release_20261204/certificate_compile.json",
+          "results/lp_lean_release_20261204/certificate_axioms.json"
+        ],
+        "evidence_kind": "Monitored Lean 4.32.2 compile and separate axiom audit"
+      },
+      "CoxeterProofs.ConstraintGraphReplay": {
+        "source": "formal/CoxeterProofs/ConstraintGraphReplay.lean",
+        "scope": "Published class and witness replay, with a conditional contradiction for each returned verdict.",
+        "separate_execution_records": [
+          "results/lp_lean_release_20261204/catalogue_compile.json",
+          "results/lp_lean_release_20261204/catalogue_axioms.json"
+        ],
+        "evidence_kind": "Monitored Lean 4.32.2 compile and separate axiom audit"
+      },
+      "CoxeterProofs.ConstraintGraphDimension": {
+        "source": "formal/CoxeterProofs/ConstraintGraphDimension.lean",
+        "scope": "Compact ceilings 17 and 15 from the checked class at the actual dimension with explicit geometric coverage, local estimates, local exclusions and Vinberg’s compact ceiling.",
+        "separate_execution_records": [
+          "results/lp_lean_release_20261204/dimension_compile.json",
+          "results/lp_lean_release_20261204/dimension_axioms.json"
+        ],
+        "evidence_kind": "Monitored Lean 4.32.2 compile and separate axiom audit"
+      },
+      "CoxeterProofs.LPCornerIncidence": {
+        "source": "formal/CoxeterProofs/LPCornerIncidence.lean",
+        "scope": "Aggregation of the finite-volume corner inequalities and conditional dimension ceiling 57.",
+        "separate_execution_records": [
+          "results/lp_lean_release_20261204/incidence_compile.json",
+          "results/lp_lean_release_20261204/incidence_axioms.json"
+        ],
+        "evidence_kind": "Monitored Lean 4.32.2 compile and separate axiom audit"
       }
     },
     "boundary": "Conditional internal implications. Printed axioms do not enumerate ordinary theorem parameters. Geometry, literature, field instances, classifications and computed outputs are supplied by the written proof and named finite checks.",
@@ -1131,6 +1172,18 @@
       "bytes": 14051,
       "sha256": "1d0ef280bf631105fb0d6ef41166a298c6aaac7002bd8f05d3cd26bf8e9a8983"
     },
+    "formal/CoxeterProofs/ConstraintGraphCertificate.lean": {
+      "bytes": 6508,
+      "sha256": "64f548af0ed5a11e496c128427e5a48298c4de89e3be57785026ac7548ff0bb1"
+    },
+    "formal/CoxeterProofs/ConstraintGraphDimension.lean": {
+      "bytes": 3526,
+      "sha256": "0526f980d4c2aaf7f12f3959193199aa01a4bc98688ae76d32acecdf63e04f16"
+    },
+    "formal/CoxeterProofs/ConstraintGraphReplay.lean": {
+      "bytes": 8788,
+      "sha256": "b8d29eb717cdc32966e064369d0e4708b189cf980139b2e62e6a3edf2a8019a8"
+    },
     "formal/CoxeterProofs/ContextCover59.lean": {
       "bytes": 2368,
       "sha256": "d85abba53b12cbfb0e18d175327df43fac1c2237825b19b8707e50889d1c210c"
@@ -1151,6 +1204,10 @@
       "bytes": 1425,
       "sha256": "62959684734a09a1ff2fba8e1c75010de5c6369ed2a5ba4821c8ce8258c65b9f"
     },
+    "formal/CoxeterProofs/LPCornerIncidence.lean": {
+      "bytes": 5044,
+      "sha256": "e1cd74da502d7460885cb6be600c4623fa7d900b60569ec09e7fe4cd5eea6af2"
+    },
     "formal/CoxeterProofs/ManuscriptDataBounds.lean": {
       "bytes": 1567,
       "sha256": "ca26fe981352784d191aa5d8bd0781c4799396317b508046bf811c9a92e18047"
@@ -1167,6 +1224,10 @@
       "bytes": 8274,
       "sha256": "cd2a05a693cf9dd8c93b5a143bb90ed2ae2932f2ca7d872e5a1139fc05daa3d9"
     },
+    "formal/lake-manifest.json": {
+      "bytes": 145,
+      "sha256": "31be85ca5def52ff06fe5a80b56180832c517cdc7d5bf9097ccf4a0d8b124395"
+    },
     "formal/lakefile.toml": {
       "bytes": 113,
       "sha256": "73443c40e462d23ae9e85ea874c70387862454123db3272bd4a5790cd001d4d7"
@@ -1176,12 +1237,12 @@
       "sha256": "2bdc48adfa58d0017e538a0ad117c5d73d35deec879978f909406a80c8037273"
     },
     "manuscripts/addenda/dimension_bounds_20261030/main.pdf": {
-      "bytes": 3399733,
-      "sha256": "1515d19406afe30e5d3e1a2ab996364137b3197363f07afa8b7cc64d10c7ec85"
+      "bytes": 3465185,
+      "sha256": "a5fdb8a95e2352fb0b1155ac1a556f2943f3232920e04a2e72e7cfa3e1804f1e"
     },
     "manuscripts/addenda/dimension_bounds_20261030/main.tex": {
-      "bytes": 1804221,
-      "sha256": "e77f5ba5d67a3b93e9c5ceb1baa4119e4300f7c6e5fe1d49fdef8888a95b164c"
+      "bytes": 1869626,
+      "sha256": "a57741714e88185d0d8c2733a1d3845b50d87267bf88f16ddb192986fd8f2a8e"
     },
     "manuscripts/compact_arithmetic_dimension_bound.tex": {
       "bytes": 72895,
@@ -1214,6 +1275,10 @@
     "manuscripts/right_angled_sharp_dimension_bounds_publication.tex": {
       "bytes": 15738,
       "sha256": "0c29a7869fa46e4e1a542d8ae6f4dfc7e616136c7a1aad3984d941a95cf89722"
+    },
+    "repro/lp_dimension_bounds/disjoint_supports.json": {
+      "bytes": 81297,
+      "sha256": "5a8a96974434046a8f3717990f0b5f9a6c67bf7b7fe926cdd074644335e0e168"
     },
     "repro/public-data-manifest.json": {
       "bytes": 213687,
@@ -1586,6 +1651,10 @@
     "results/d17_one_isolated_quadratic_fork_runtime_manifest_20261022.json": {
       "bytes": 11743,
       "sha256": "edf00535f92d522546bea743323c615a10dc17885aa241967783c9496e6b3cf8"
+    },
+    "results/existing_proof_arithmetic15_energy_master01_20261118/catalogue.json": {
+      "bytes": 1047289,
+      "sha256": "2e1f2efb7fa254ce81b953ad86bb1ef87704f91097b7d59eb1fcd3a7ff1fc558"
     },
     "results/finite57_adaptive22_copy_map_execution_20261025.json": {
       "bytes": 2962,
@@ -2939,6 +3008,42 @@
       "bytes": 5459,
       "sha256": "25b4702ba37e9d35481be9a7d12b1cbd2716eb8440a087418098644282c84b02"
     },
+    "results/lp_lean_release_20261204/catalogue_axioms.json": {
+      "bytes": 4313,
+      "sha256": "dd83c69d2755e39987f06d7a83f24d68451a6c9b8b2be94c97e146939b29e884"
+    },
+    "results/lp_lean_release_20261204/catalogue_compile.json": {
+      "bytes": 6320,
+      "sha256": "b4c1f0845c2e0fabbd977cb0785dc9b974291226fb9edef77f359baccad65321"
+    },
+    "results/lp_lean_release_20261204/certificate_axioms.json": {
+      "bytes": 4585,
+      "sha256": "06e60b4ef2ba12bc08df8993e92fa8239893680bf7e6341dd478c3587f71aeaf"
+    },
+    "results/lp_lean_release_20261204/certificate_compile.json": {
+      "bytes": 6099,
+      "sha256": "a8f7b2cd229b6f4e73bd9ddf199540171d3282c815250024afb55a90a30daf23"
+    },
+    "results/lp_lean_release_20261204/dimension_axioms.json": {
+      "bytes": 4768,
+      "sha256": "48217e5a7407db8b20569381ba68905f4affd740480119a93734cd13ea9b14a2"
+    },
+    "results/lp_lean_release_20261204/dimension_compile.json": {
+      "bytes": 6560,
+      "sha256": "53e959b56acfc89d856b852735646bc0f41d05928bef4ab980dc56a6cc4e00cb"
+    },
+    "results/lp_lean_release_20261204/incidence_axioms.json": {
+      "bytes": 4349,
+      "sha256": "c5697907146db48f28f84d16378a8f3136d5b084ad095bcd53281c54396fbdbf"
+    },
+    "results/lp_lean_release_20261204/incidence_compile.json": {
+      "bytes": 6066,
+      "sha256": "d18556c70accf19d967d6728b8e7fd9247ba47af3294a8bce8b7e6a827559494"
+    },
+    "results/lp_lean_release_20261204/manifest.json": {
+      "bytes": 4945,
+      "sha256": "d15069b5dfb7f139622b566e107c975f67dc530762ae902ae8f8b8a0d0062383"
+    },
     "results/publication_logic_records_20261020/CoxeterProofs_ConcentrationDescent58_audit_03685601345b.json": {
       "bytes": 1439,
       "sha256": "03685601345beaa578a8f377f6bf8a3c4af206e11e500ce77e0a500a335343dd"
@@ -3171,6 +3276,10 @@
       "bytes": 74730,
       "sha256": "3b9843ba745e8e760007dc5647cdcddfbb78354121109401f35f75b5c3c7240c"
     },
+    "scripts/check_lean_constraint_graph_release.py": {
+      "bytes": 8826,
+      "sha256": "afe67d22f2181d271f1492eb0b0c4ddb7556d5f079fef921958ba6329b114f96"
+    },
     "scripts/finite57_literal_weights_audit_20261024.py": {
       "bytes": 17982,
       "sha256": "f6eba7af77af50b821e9e99c589388c1352f9ba5a99052aaeee64393f5ada1e0"
@@ -3209,7 +3318,15 @@
     }
   },
   "new_scientific_execution": false,
-  "new_lean_compilation": false,
-  "new_axiom_audit": false,
-  "full_transitive_regeneration": false
+  "new_lean_compilation": true,
+  "new_axiom_audit": true,
+  "full_transitive_regeneration": false,
+  "current_lp_proof": {
+    "manuscript": "arxiv/linear_programming_dimension_bounds/main.tex",
+    "compact_article_label": "eq:disjoint-certificate",
+    "compact_supplement_label": "compact:eq:disjoint-certificate",
+    "proof_guide": "repro/lp_dimension_bounds/README.md",
+    "lean_replay": "results/lp_lean_release_20261204/manifest.json",
+    "scope": "The published LP carries the finite-volume weights and geometric estimates. The compact conclusions use the published catalogue and witness, the local geometric inputs and class coverage."
+  }
 }

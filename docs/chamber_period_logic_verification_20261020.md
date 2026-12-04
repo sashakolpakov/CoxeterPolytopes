@@ -9,9 +9,9 @@ a geometric Lean proof of any host exclusion.
 
 The source SHA256 is
 `7bb2d31edcc18d15b5801588890751aa094b7f43d64930ff73144da5b9f25288`.
-The [compilation ledger](../formal/.proof-batches/CoxeterProofs_ChamberPeriod.json)
+The [compilation ledger](../results/lean_execution_ledgers_snapshot_20261021/CoxeterProofs_ChamberPeriod.json)
 records0.35 seconds; the
-[separate axiom-audit ledger](../formal/.proof-batches/CoxeterProofs_ChamberPeriod_axiom_audit.json)
+[separate axiom-audit ledger](../results/lean_execution_ledgers_snapshot_20261021/CoxeterProofs_ChamberPeriod_axiom_audit.json)
 records0.29 seconds. All seven prints pass; there is no sorryAx, and the
 only printed logical dependencies are propext and Quot.sound. The module
 imports only Std. One induction proof was corrected after a rejected

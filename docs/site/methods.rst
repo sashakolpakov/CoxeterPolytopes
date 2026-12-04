@@ -1,7 +1,7 @@
 How the arguments fit together
 ==============================
 
-The six paper families use local geometric information to force a global
+The six groups of results in the verification catalogue use local geometric information to force a global
 contradiction or a rigidity statement. Their reductions have different
 domains. A scalar inequality, finite list or root model becomes relevant
 only after the written argument connects it to every actual case required

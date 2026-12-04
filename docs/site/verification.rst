@@ -1,7 +1,7 @@
 What has actually been verified
 ===============================
 
-Updated 23 November 2026. The repository contains internally reviewed
+Updated 4 December 2026. The repository contains internally reviewed
 written arguments, scoped exact computations, selected conditional Lean
 kernels and matching compiled PDFs. Each has its own evidence. No
 complete geometric formalization or fresh combined whole-manuscript
@@ -79,14 +79,18 @@ binds each source to its PDF and build receipt.
      - None
      - :download:`Ideal build <../../results/arxiv_ideal_bibtex_build_20261030.json>`.
    * - General dimension bounds 57/17/15
-     - 41
+     - 45
      - None
-     - :download:`Combined build <../../release/dimension_bounds/build_ideas_final_20261104.json>`.
+     - :download:`4 December build <../../release/dimension_bounds/build_graph_release_20261204.json>`.
    * - LP certificates for dimension bounds 57/17/15
-     - 36
+     - 35
      - See receipt
-     - :download:`LP build <../../release/linear_programming_dimension_bounds/build_language03_20261119.json>`;
-       :download:`local source-package receipt <../../release/linear_programming_dimension_bounds/package_language03_20261119.json>`.
+     - :download:`LP v2 build <../../release/linear_programming_dimension_bounds/build_graph_v2_20261203.json>` and
+       :download:`source-package receipt <../../release/linear_programming_dimension_bounds/package_graph_v2_20261203.json>`.
+
+The complete geometric supplement has 565 pages. Its
+:download:`4 December build <../../results/dimension_graph_supplement_build_20261204.json>`
+reported four underfull lines and resolved all references and citations.
 
 The selected ``main.tex`` and ``references.bib`` are copied into a temporary
 directory. The build runs pdfLaTeX, BibTeX and two further pdfLaTeX passes,

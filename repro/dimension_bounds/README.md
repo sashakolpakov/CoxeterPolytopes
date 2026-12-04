@@ -1,5 +1,10 @@
 # Reproducibility and Lean companion: dimension bounds 57/17/15
 
+The updated graph argument has a [dedicated Lean and data replay](../lp_dimension_bounds/README.md).
+For the compact conclusions, start there to see how the local inequalities
+below combine on the support intersection graphs. The older Lean modules
+listed here document particular geometric or arithmetic deductions.
+
 This is the companion to the single consolidated
 [dimension-bound article](../../arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf).
 Use it inside a full checkout of this repository. It connects the article's
@@ -13,9 +18,13 @@ hashes, all thirteen catalogue items, the four explicit arithmetic input
 snapshots, and the selected Lean source closure. The
 [proof catalogue](../../arxiv/hyperbolic_coxeter_dimension_bounds/ADDENDA.md)
 states the mathematical domains in full. The complete
-[551-page supplement](../../manuscripts/addenda/dimension_bounds_20261030/main.pdf)
+[565-page supplement](../../manuscripts/addenda/dimension_bounds_20261030/main.pdf)
 and its [source](../../manuscripts/addenda/dimension_bounds_20261030/main.tex)
-are preserved byte for byte from the existing proof edition at
+give the complete local proofs. The December revision adds the
+common-vector graph argument at `compact:eq:disjoint-certificate`
+and applies it to the compact and arithmetic catalogues.
+[Named witnesses and replay](../lp_dimension_bounds/README.md).
+The October edition remains available at
 [`36eeaddf`](https://github.com/sashakolpakov/CoxeterPolytopes/tree/36eeaddf646eff25d4990c9ab730a20ada21f80f).
 
 ## Statement-to-proof map
@@ -210,9 +219,10 @@ from that collection. Older source records also refer to superseded guide
 bytes or retired PDF locations; the manifest lists those unresolved historical
 links as provenance, not prerequisites for these small arithmetic replays.
 
-All actual jobs use the existing serial runners: scientific work is limited
-to 59 seconds, 1 GiB and one thread, and Lean to one 2048 MiB module followed
-by a separate audit. Normal admission requires 2% free disk and 15% available
+The four historical arithmetic replays use the serial 59-second, 1 GiB
+runner with one thread. The current LP guide specifies the runner for each
+check. Lean compiles one module at a time with a 2048 MiB compiler cap and a
+separate axiom audit. Normal admission requires 2% free disk and 15% available
 RAM; an active job stops below 1% disk or 6% RAM. Plans, metadata validation, restored
 bytes and typeset PDFs are kept separate from mathematical execution evidence.
 
@@ -224,3 +234,5 @@ records successful metadata validation of all 13 proposition entries and
 under the current bounded monitor and launched no mathematical worker or
 Lean compiler. Original mathematical execution remains in the dated records
 linked above.
+
+The [4 December metadata check](../../results/dimension_graph_metadata_20261204.json) binds 540 public files and checks all thirteen geometric proof items. The [Lean release](../../results/lp_lean_release_20261204/manifest.json) records the four new compilations and their separate audits.

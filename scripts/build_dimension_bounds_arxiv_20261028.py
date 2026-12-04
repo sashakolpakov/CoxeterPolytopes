@@ -56,6 +56,8 @@ def main() -> None:
     parser.add_argument("--tag", required=True)
     parser.add_argument("--render-pages")
     parser.add_argument("--replace-current", action="store_true")
+    parser.add_argument("--supplement", action="store_true",
+                        help="Build the complete proof supplement beside its source")
     args = parser.parse_args()
     if not re.fullmatch(r"[a-z0-9][a-z0-9_-]{0,31}", args.tag):
         raise ValueError("Unsafe tag")
@@ -68,6 +70,10 @@ def main() -> None:
     submission.PDF_LIMIT = PDF_LIMIT
     submission.REVIEW = WORK
     submission.pdf_description = describe_pdf
+    source_directory = None
+    if args.supplement:
+        source_directory = ROOT / "manuscripts/addenda/dimension_bounds_20261030"
+        submission.CURRENT_PDFS[PAPER] = source_directory / "main.pdf"
     submission.checked(WORK).mkdir(parents=True, exist_ok=True)
     stem = f"arxiv_{PAPER}_20261028_{args.tag}"
     pdf = submission.checked(WORK / (stem + ".pdf"))
@@ -86,7 +92,8 @@ def main() -> None:
                "max_tex_passes": 3, "bibtex_passes": 1, "scientific_checks_run": False,
                "resource_policy": "Unchanged existing exclusive 59-second/1-GiB/one-thread wrapper"}
     submission.write_report(WORK / (stem + "_profile.json"), profile)
-    submission.build(PAPER, stem, pdf, report, replace_current=args.replace_current)
+    submission.build(PAPER, stem, pdf, report, replace_current=args.replace_current,
+                     source_directory=source_directory)
     print(json.dumps(profile, indent=2))
 
 

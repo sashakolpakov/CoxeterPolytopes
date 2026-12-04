@@ -1,24 +1,22 @@
 # Manuscript organization and proof methods
 
-Updated 4 November 2026. There are three arXiv submission manuscripts:
-the combined dimension-bounds article, the sharp right-angled dimension article,
-and the second ideal four-volume article. They consolidate the research
-families without turning each numerical improvement into a paper.
+The four current manuscripts comprise two articles on dimension bounds, the sharp
+right-angled dimension article, and the second ideal four-volume article.
 The [submission guide](arxiv_submission_editions_20261028.md) lists their
-standalone sources and the three current PDFs.
+standalone sources and the current PDFs.
 
 ## Common methods and case divisions
 
 | Submission | Common argument | Where the arguments separate |
 |---|---|---|
 | [Dimension bounds 57 / 17 / 15](../arxiv/hyperbolic_coxeter_dimension_bounds/main.tex) | A common introduction presents the three theorems, their external inputs and proof organization. | The finite-volume proof uses angle payments and incidence curvature. The compact proof uses one original farthest vector and component energies. The arithmetic proof adds field restrictions and exact algebraic exclusions to that geometry, using the compact theorem internally. |
+| [LP dimension certificates](../arxiv/linear_programming_dimension_bounds/main.pdf) | The finite-volume argument compares the two ways of summing corner weights. | In each compact case a named local theorem excludes the class or an independent set gives a sum of at least one in the support intersection graph. |
 | [Sharp right-angled dimensions 8 / 4](../arxiv/sharp_dimension_bounds_8_and_4/main.tex) | Projection from a finite interior point to a facet of maximum height. | The general case uses a cubic spherical-code bound; the ideal case uses a cardinality bound and a metric-equality exclusion. |
 | [Second ideal four-volume](../arxiv/ideal_four_dimensional_volume_and_structure/main.tex) | Defect counting and cusp geometry. | The volume gap and equality facet spectrum come first. A separately proved cutting and recognition theorem applies to the restricted octahedral facet spectrum, then identifies the equality double. |
 
-The 67-page dimension article presents all three main arguments and cites the
+The geometric dimension article presents all three main arguments and cites the
 existing [GitHub proof catalogue](../arxiv/hyperbolic_coxeter_dimension_bounds/ADDENDA.md).
-The preserved 551-page full edition supplies complete cases and computational
-proofs; its 71-page opening exposition requires those appendices.
+The full supplement supplies the local inequalities, case analyses and computational proofs.
 The compact and arithmetic arguments use the same original farthest vector
 throughout each component-energy estimate. Every auxiliary point must satisfy
 every original wall inequality. Arithmetic restrictions enter where integral
@@ -27,8 +25,7 @@ not hypotheses of the general bounds.
 
 The ideal-volume paper proves the facet hypothesis before invoking its chain
 theorem. It does not claim that arbitrary ideal four-polytopes decompose into
-24-cells. The compact RA4 constraint source remains supporting work rather
-than a fourth arXiv submission.
+24-cells. The compact RA4 constraint source remains supporting work within the right-angled volume research.
 
 ## How computations are presented
 

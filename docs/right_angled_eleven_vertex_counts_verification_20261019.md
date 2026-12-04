@@ -19,8 +19,8 @@ uncompiled status.
 |Mixed11/12 fractions47I5<4N5 and248I6<15N6|Complete ideal/nonideal face lists, the internal ideal-face structures, published other-face minima16/27 and strict NK averages20/42. Positive denominators are derived.|
 
 Compilation took0.45s; the separate axiom audit took0.40s. The
-[compile ledger](../formal/.proof-batches/CoxeterProofs_RightAngledElevenVertexCounts.json)
-and [axiom-audit ledger](../formal/.proof-batches/CoxeterProofs_RightAngledElevenVertexCounts_axiom_audit.json)
+[compile ledger](../results/lean_execution_ledgers_snapshot_20261021/CoxeterProofs_RightAngledElevenVertexCounts.json)
+and [axiom-audit ledger](../results/lean_execution_ledgers_snapshot_20261021/CoxeterProofs_RightAngledElevenVertexCounts_axiom_audit.json)
 bind the final source, compiler and three capped cached dependencies.
 Start resources were187.13GiB disk and7.43/7.44GiB available RAM.
 The batch used one thread and2048MiB, removed temporary outputs, and

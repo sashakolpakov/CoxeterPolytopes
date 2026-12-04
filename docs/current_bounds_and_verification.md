@@ -1,15 +1,15 @@
 # Current bounds and verification
 
-Updated 3 December 2026. The repository has four prepared submission
+Updated 4 December 2026. The repository has four prepared submission
 manuscripts within its existing three paper families.
 Their results are internally reviewed written proofs at the stated geometric,
 literature and finite-data inputs. No new polytope example is claimed.
 
 ## Dimension bounds
 
-| Class | Largest published example | Published ceiling | Repository ceiling |
+| Class | Largest published example | Prior bound | Repository ceiling |
 |---|---:|---:|---:|
-| General Coxeter, finite volume | 21 | 995, Prokhorov/Khovanskii | **57** |
+| General Coxeter, finite volume | 21 | 995 (Prokhorov/Khovanskii), 81 ([Guo–Zheng preprint](https://arxiv.org/abs/2611.01795)) | **57** |
 | General compact Coxeter | 8 | 29, Vinberg | **17** |
 | Compact arithmetic Coxeter | 8 | 29, Vinberg | **15** |
 | Noncompact arithmetic Coxeter | 21 | 21, Esselmann | **21**, published and sharp |
@@ -28,7 +28,7 @@ scopes and references are in the [assumption register](manuscript_assumptions.md
 
 | Manuscript | PDF | TeX source |
 |---|---|---|
-| Dimension bounds 57 / 17 / 15 | [41 pages](../arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf) | [main.tex](../arxiv/hyperbolic_coxeter_dimension_bounds/main.tex) |
+| Dimension bounds 57 / 17 / 15 | [45 pages](../arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf) | [main.tex](../arxiv/hyperbolic_coxeter_dimension_bounds/main.tex) |
 | Sharp right-angled dimensions 8 / 4 | [6 pages, 2 figures](../arxiv/sharp_dimension_bounds_8_and_4/main.pdf) | [main.tex](../arxiv/sharp_dimension_bounds_8_and_4/main.tex) |
 | On the second smallest ideal right-angled hyperbolic four-polytope | [18 pages, 5 figures](../arxiv/ideal_four_dimensional_volume_and_structure/main.pdf) | [main.tex](../arxiv/ideal_four_dimensional_volume_and_structure/main.tex) |
 | Linear programming certificates for dimension bounds of hyperbolic Coxeter polytopes | [35 pages](../arxiv/linear_programming_dimension_bounds/main.pdf) | [main.tex](../arxiv/linear_programming_dimension_bounds/main.tex) |
@@ -37,8 +37,8 @@ The concise article contains the main geometric arguments; its
 [GitHub proof catalogue](../arxiv/hyperbolic_coxeter_dimension_bounds/ADDENDA.md)
 locates the full case proofs, computational proofs and reproduction records.
 The [complete dimension proof addendum](../manuscripts/addenda/dimension_bounds_20261030/main.pdf)
-has 71 pages of main exposition and complete
-proof appendices from page 72. Parts I/IV prove finite volume 57; Parts II/V
+has 76 pages of main exposition and complete
+proof appendices from page 77. Parts I/IV prove finite volume 57; Parts II/V
 prove compact 17; Parts III/VI prove arithmetic compact 15, using the compact
 theorem within the same document. The appendices supply necessary case proofs.
 The [contents guide](../arxiv/DIMENSION_BOUNDS.md) identifies their locations.
@@ -50,10 +50,11 @@ domains as inputs. In its revised compact proofs, local theorems exclude
 167 configurations. The remaining 678 compact and 72 additional arithmetic
 classes each have a selection of inequalities with disjoint supports and
 a total lower bound of at least one. The exact check compares the stated
-selections with the combined catalogue.
+selections with the combined catalogue. Lean separately checks those selections and
+deduces the two compact bounds at the stated geometric premises.
 [Witnesses](../repro/lp_dimension_bounds/disjoint_supports.json) ·
 [Verification guide](../repro/lp_dimension_bounds/README.md) ·
-[Earlier working edition](../manuscripts/linear_programming_dimension_bounds/README.md)
+[Reference text and edition history](../manuscripts/linear_programming_dimension_bounds/README.md)
 
 All three LP recoveries are complete at their stated local inputs. The
 [LP proof index](../notes/lp/README.md) selects the formulations and

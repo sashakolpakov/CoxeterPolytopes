@@ -1,0 +1,40 @@
+{
+  "status": "PASS_BOUNDED_RESEARCH_CHECK",
+  "command": [
+    "scripts/build_dimension_bounds_arxiv_20261028.py",
+    "--tag",
+    "graph_20261204",
+    "--supplement",
+    "--replace-current"
+  ],
+  "elapsed_seconds": 41.888,
+  "peak_process_tree_rss_bytes": 139280384,
+  "initial_resources": {
+    "free_disk_gib": 170.63,
+    "available_memory_gib": 5.84,
+    "disk_free_bytes": 183215108096,
+    "disk_total_bytes": 994610155520,
+    "available_memory_bytes": 6270992384,
+    "physical_memory_bytes": 25769803776,
+    "free_disk_percent": 18.420796,
+    "available_memory_percent": 24.334653,
+    "resource_policy": {
+      "id": "percentage-v1-20261025",
+      "admission_disk_percent": 2,
+      "admission_memory_percent": 15,
+      "abort_disk_percent": 1,
+      "abort_memory_percent": 6,
+      "cleanup_disk_percent": 2,
+      "rounding_digits": 6,
+      "source_sha256": "51ff53ece114b805c50a79f1e69a72ba4f275296b4239679232fda2c3430114f"
+    }
+  },
+  "wall_limit_seconds": 59,
+  "rss_limit_bytes": 1073741824,
+  "threads": 1,
+  "stdout_bytes": 2994,
+  "stdout": "{\n  \"status\": \"PASS_ISOLATED_TEX_BUILD_ONLY\",\n  \"source\": \"manuscripts/addenda/dimension_bounds_20261030/main.tex\",\n  \"source_sha256\": \"a57741714e88185d0d8c2733a1d3845b50d87267bf88f16ddb192986fd8f2a8e\",\n  \"source_bytes\": 1869626,\n  \"pdf\": \"manuscripts/addenda/dimension_bounds_20261030/main.pdf\",\n  \"passes\": [\n    {\n      \"pass\": 1,\n      \"program\": \"pdflatex\",\n      \"exit_code\": 0,\n      \"stdout_bytes\": 115995\n    },\n    {\n      \"pass\": 2,\n      \"program\": \"bibtex\",\n      \"exit_code\": 0,\n      \"stdout_bytes\": 153\n    },\n    {\n      \"pass\": 3,\n      \"program\": \"pdflatex\",\n      \"exit_code\": 0,\n      \"stdout_bytes\": 24807\n    },\n    {\n      \"pass\": 4,\n      \"program\": \"pdflatex\",\n      \"exit_code\": 0,\n      \"stdout_bytes\": 21954\n    }\n  ],\n  \"builder_sha256\": \"e7c4cd97cde8bc55cc26ba7ce92f601b514833394da6782970bf8bf7fb7793f7\",\n  \"mathematical_verification_claimed\": false,\n  \"bibliography\": \"manuscripts/addenda/dimension_bounds_20261030/references.bib\",\n  \"bibliography_sha256\": \"0699e51099d778dd35f39508dcf793a4a70cc0bf734903bae72d3408ab6d8278\",\n  \"bibliography_bytes\": 4141,\n  \"isolated_input\": \"Only main.tex and references.bib are copied; BibTeX generates main.bbl.\",\n  \"pipeline\": [\n    \"pdflatex main.tex\",\n    \"bibtex main\",\n    \"pdflatex main.tex\",\n    \"pdflatex main.tex\"\n  ],\n  \"temporary_auxiliaries_removed\": true,\n  \"bibtex_warnings\": [],\n  \"warnings\": [\n    \"Underfull \\\\hbox (badness 1237) in paragraph at lines 15392--15402\",\n    \"Underfull \\\\hbox (badness 1152) in paragraph at lines 15392--15402\",\n    \"Underfull \\\\hbox (badness 1383) in paragraph at lines 23069--23078\",\n    \"Underfull \\\\hbox (badness 2111) in paragraph at lines 44962--44972\"\n  ],\n  \"undefined_references_or_citations\": false,\n  \"repository_inputs_read_by_tex\": [],\n  \"pages\": 565,\n  \"font_subtypes\": [\n    \"/Type1\"\n  ],\n  \"part_start_pages\": {\n    \"part.1\": 5,\n    \"part.2\": 19,\n    \"part.3\": 39,\n    \"part.4\": 77,\n    \"part.5\": 113,\n    \"part.6\": 386\n  },\n  \"pdf_inspection\": \"All page resources inspected; full-page text extraction omitted.\",\n  \"pdf_sha256\": \"a5fdb8a95e2352fb0b1155ac1a556f2943f3232920e04a2e72e7cfa3e1804f1e\",\n  \"pdf_bytes\": 3465185,\n  \"source_figure_environments\": 9,\n  \"compiled_bibliography\": \"manuscripts/addenda/dimension_bounds_20261030/main.bbl\",\n  \"compiled_bibliography_sha256\": \"03bd7198661688f4263aa673a3299b9406db0a3ec510d0a9b77fb7f391d3b3b4\",\n  \"compiled_bibliography_bytes\": 3615\n}\n{\n  \"status\": \"TYPESETTING_CONFIGURATION_ONLY\",\n  \"worker\": \"scripts/build_dimension_bounds_arxiv_20261028.py\",\n  \"worker_sha256\": \"7c8d1c7d89d096ecacd25668c0bc3d1759ef87491fc2a3234664d8ad7ed474cb\",\n  \"shared_builder_sha256\": \"e7c4cd97cde8bc55cc26ba7ce92f601b514833394da6782970bf8bf7fb7793f7\",\n  \"source_limit_bytes\": 4194304,\n  \"pdf_limit_bytes\": 33554432,\n  \"page_limit\": 800,\n  \"per_pass_timeout_seconds\": 18,\n  \"max_tex_passes\": 3,\n  \"bibtex_passes\": 1,\n  \"scientific_checks_run\": false,\n  \"resource_policy\": \"Unchanged existing exclusive 59-second/1-GiB/one-thread wrapper\"\n}\n",
+  "runner_sha256": "4d8a2a74fa9fddcac796ca60f59505e633eb1f9912d4418a4e563debf4594132",
+  "checker_sha256": "7c8d1c7d89d096ecacd25668c0bc3d1759ef87491fc2a3234664d8ad7ed474cb",
+  "lock_owner": "wrapper"
+}

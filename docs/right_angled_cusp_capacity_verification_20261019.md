@@ -20,8 +20,8 @@ its numerical applications retain the earlier carrier and transport inputs.
 
 The source hash is
 `0952426c063a438d5ab9cc6028b3dc51b5487d44f616c4d3afaae0f3d20b4baa`.
-[Compilation](../formal/.proof-batches/CoxeterProofs_RightAngledCuspPropagation.json)
-took1.02s, and the [separate axiom audit](../formal/.proof-batches/CoxeterProofs_RightAngledCuspPropagation_axiom_audit.json)
+[Compilation](../results/lean_execution_ledgers_snapshot_20261021/CoxeterProofs_RightAngledCuspPropagation.json)
+took1.02s, and the [separate axiom audit](../results/lean_execution_ledgers_snapshot_20261021/CoxeterProofs_RightAngledCuspPropagation_axiom_audit.json)
 took0.34s. Only one new module ran; its two dependencies had capped cached
 objects. Gates recorded190.24GiB disk and7.93/7.86GiB available RAM,
 one thread,2048MiB. No warning or `sorryAx`; only standard foundational
@@ -54,8 +54,8 @@ the count interfaces remain written premises, not kernel-formalized
 hyperbolic objects. No final size bound is assumed as an axiom.
 
 The single-module batch and printed-axiom audit both passed:
-[compile ledger](../formal/.proof-batches/CoxeterProofs_RightAngledCuspDefect.json),
-[audit ledger](../formal/.proof-batches/CoxeterProofs_RightAngledCuspDefect_axiom_audit.json).
+[compile ledger](../results/lean_execution_ledgers_snapshot_20261021/CoxeterProofs_RightAngledCuspDefect.json),
+[audit ledger](../results/lean_execution_ledgers_snapshot_20261021/CoxeterProofs_RightAngledCuspDefect_axiom_audit.json).
 Source SHA256: `928fe9775396600704d610041f2142fe88432722d276a4471800023e2cc32cd8`.
 Compilation took0.59s and the audit0.43s, with one thread and2048MiB
 cap, after fresh gates at190.89GiB disk and7.31/7.29GiB available RAM.
@@ -91,8 +91,8 @@ with a2048MiB cap. Final source SHA256:
 Compilation took0.45seconds and the audit0.43seconds. The audit prints
 only `propext`, `Classical.choice` and `Quot.sound`; exact rounding uses
 no axioms. There is no `sorryAx` or source warning. The
-[compilation ledger](../formal/.proof-batches/CoxeterProofs_RightAngledCuspCapacity.json)
-and [axiom-audit ledger](../formal/.proof-batches/CoxeterProofs_RightAngledCuspCapacity_axiom_audit.json)
+[compilation ledger](../results/lean_execution_ledgers_snapshot_20261021/CoxeterProofs_RightAngledCuspCapacity.json)
+and [axiom-audit ledger](../results/lean_execution_ledgers_snapshot_20261021/CoxeterProofs_RightAngledCuspCapacity_axiom_audit.json)
 bind the source, compiler and resource settings. Temporary outputs were
 removed by the batch runner.
 

@@ -27,7 +27,7 @@
 \newcommand{\ph}{\varphi}
 \title{Dimension bounds for hyperbolic Coxeter polytopes}
 \author{Alexander Kolpakov}
-\date{4 November 2026}
+\date{4 December 2026}
 \begin{document}
 \maketitle
 
@@ -35,15 +35,15 @@
 We prove that a finite-volume hyperbolic Coxeter polytope has dimension
 at most $57$, that a compact one has dimension at most $17$, and that a
 compact arithmetic one has dimension at most $15$. The finite-volume
-argument compares corner weights with the geometry of vertex links.
-The compact arguments use projections of one vector associated with an
-original farthest vertex; arithmeticity further restricts the ground
-field and integral wall parameters. We explain the three proof strategies,
-prove their central geometric and arithmetic steps, and give precise
-technical propositions from which the global bounds follow. Complete
-technical proofs, finite inventories and computational certificates are
-provided in a versioned GitHub supplement, with a reproduction guide and
-selected conditional Lean kernels.
+argument compares weights at the corners of two-dimensional faces with
+incidence formulas for the polytope. For the compact bound, we use the
+geometry at a vertex farthest from a fixed interior point to bound
+the squared projections of one vector. Selecting inequalities with
+disjoint supports makes their lower bounds additive. In the arithmetic case, integrality
+and positivity at the other real embeddings impose further restrictions
+on the defining field and wall parameters. We explain these arguments
+and give their main proofs. The detailed case analyses and computations
+are collected in the GitHub supplement.
 \end{abstract}
 
 \section{Introduction}
@@ -52,6 +52,7 @@ full-dimensional. A hyperbolic Coxeter polytope has dihedral angles
 that are integer submultiples of $\pi$; reflection in its facets
 generates a discrete group with the polytope as fundamental domain.
 Hyperbolic space has curvature $-1$.
+All terminating decimals in this paper denote exact rational numbers.
 
 \begin{theorem}\label{thm:main}
 Let $P\subset\HH^n$ be a finite-volume hyperbolic Coxeter polytope.
@@ -76,8 +77,8 @@ Guo and Zheng recently obtained the general finite-volume bound
 $81$~\cite{GuoZheng2026}. An earlier version of our bound $57$,
 including its corner-weight method and higher-dimensional argument,
 was publicly posted on 21 October 2026~\cite{FirstDisclosure}.
-The present article condenses the three proof families assembled in
-the repository edition of 30 October~\cite{Addenda}.
+We present the three bounds together, with the detailed case proofs in
+the GitHub supplement~\cite{Addenda}.
 
 The methods separate after the common local geometry. In the
 finite-volume case, triangles and quadrilaterals require corner
@@ -85,48 +86,55 @@ payments that high-dimensional vertex diagrams cannot accommodate.
 Nonsimple ideal vertices are treated through the product structure
 of their links. In the compact case, local walls force quadratic
 lower bounds for components of a single vector of norm less than one.
+The intersection graph of their supports records which bounds can be
+added without counting a projection twice~\cite{GraphCertificates}.
 Arithmeticity enters only in the third argument, through integral
 cycles and positivity at the other real embeddings.
 
-\paragraph{Detailed proofs and version.}
-The full proof addenda~\cite{Addenda} are fixed at repository commit
-\texttt{36eeaddf646eff25d4990c9ab730a20ada21f80f}.
-Parts I and IV contain the finite-volume argument, Parts II and V
-the compact argument, and Parts III and VI the arithmetic argument.
-We refer to these as Addenda FV, C and A, respectively. This article explains
-the mechanisms of the proofs: how local corner charges become a global
-curvature contradiction, how actual walls force energy into one fixed
-vector, and how arithmeticity converts continuous wall parameters into
-integral data. We give the central arguments and representative calculations,
-state the technical propositions with their hypotheses, and prove the
-deductions of the three dimension bounds. Detailed geometric case analyses,
-finite inventories and computational proofs remain in the supplement.
-They are essential parts of the proofs, cited at a fixed version independent
-of subsequent research. Section~\ref{sec:reproduction} identifies the
-current proof catalogue and reproduction/Lean companion.
+\paragraph{Supplementary proofs.}
+The detailed proofs are collected in the
+\href{https://github.com/sashakolpakov/CoxeterPolytopes/tree/main/manuscripts/addenda/dimension_bounds_20261030}{GitHub supplement}~\cite{Addenda}.
+Parts I and IV concern finite-volume polytopes, Parts II and V compact
+polytopes, and Parts III and VI compact arithmetic polytopes. We refer
+to them as Supplement FV, C and A, respectively.
+
+The present paper develops the main arguments and illustrates them with
+representative calculations. We state the results needed from the longer
+case analyses where they are used. Their full proofs, including the
+finite computations, are in the supplement. Section~\ref{sec:reproduction}
+gives links to the programs and reproduction instructions.
 
 \tableofcontents
 \medskip
 
-\section{Actual walls and vertex diagrams}\label{sec:geometry}
+\section{Walls and vertex diagrams}\label{sec:geometry}
 We use a Lorentz space of signature $(-,+,\ldots,+)$ and the future
 unit hyperboloid model of $\HH^n$. Outward wall normals are spacelike;
 the chamber inequalities are $\ip{y}{e_i}\le0$. Distinct wall normals
-have nonpositive products. Finite vertex diagrams are spherical.
+have nonpositive products. The vertex diagram $\Gamma_v$ has one node
+for each facet containing $v$, with the Coxeter labels determined by
+their pairwise inner products. At a finite vertex it is spherical:
+its Gram matrix is positive definite. We also use the standard term
+\emph{elliptic} for such a diagram. A spherical diagram is a disjoint
+union of connected spherical diagrams, which we call its components.
 A horospherical link at an ideal vertex is a product
 \begin{equation}\label{eq:link}
  L_v=\prod_i\Delta^{r_i},\qquad \sum_i r_i=n-1,
 \end{equation}
-whose factors correspond to irreducible affine diagrams of orders
-$r_i+1$. These standard face and link facts are used in their
-actual-wall form~\cite{Vin85,FeliksonTumarkin}.
+where $\Delta^{r_i}$ is an $r_i$-dimensional simplex. The factors
+correspond to the connected affine components of $\Gamma_v$, each
+with $r_i+1$ nodes and Gram rank $r_i$. Thus the \emph{order} of a
+diagram is its number of nodes, whereas its \emph{rank} is the rank
+of its Gram matrix. We use these standard descriptions of faces and vertex
+links throughout~\cite{Vin85,FeliksonTumarkin}.
 
 Two elementary observations account for much of the local geometry.
 
 \begin{lemma}\label{lem:positive}
 A positive-definite Gram matrix with nonpositive off-diagonal entries
-has entrywise nonnegative inverse. A positive-definite principal set
-of actual chamber walls has a feasible finite common point.
+has entrywise nonnegative inverse. If a collection of walls of the
+polytope has positive-definite Gram matrix, those walls meet at a
+finite point of the polytope.
 \end{lemma}
 \begin{proof}
 If $B$ is the matrix, choose $s$ larger than its largest eigenvalue.
@@ -147,20 +155,24 @@ products are nonpositive. Normalize $q$ to the hyperboloid.
 
 An irreducible affine principal set has a positive kernel vector
 $(u_i)$. The root combination $\nu=\sum_i u_i e_i$ is null,
-nonzero since $\ip{o}{\nu}<0$, and feasible against every wall.
-It represents an actual ideal point. Irreducibility and the positive
-definiteness of proper deletions identify its whole affine factor.
+nonzero since $\ip{o}{\nu}<0$, and satisfies every wall inequality.
+It therefore represents an ideal point $v$ of the polytope. The
+selected affine diagram is a connected component of $\Gamma_v$:
+it lies in one affine component, and cannot be a proper principal
+subdiagram of that component because such a subdiagram is positive
+definite.
 In contrast, a kernel vector in an indefinite core represents the
 zero vector: that vector is null and orthogonal to a timelike
 vector in the core span, whose perpendicular space is positive
-definite. Both interpretations are needed when controlling extensions.
+definite. We use these two observations to restrict the walls that can
+meet a given configuration.
 
-At an actual two-face, the supporting walls form a positive-definite
+At a two-face of the polytope, the supporting walls form a positive-definite
 diagram of rank $n-2$. Adding one side gives an edge diagram, and
 adding two adjacent sides gives a positive-semidefinite corner
 diagram. For opposite sides of a quadrilateral, the corresponding
 principal diagram is indefinite. A positive or affine alternative
-would give a feasible common finite or ideal point of those sides.
+would give a common finite or ideal point of those sides in the polytope.
 Minimal indefinite subdiagrams, inverse Gram matrices and the
 classification of finite and affine diagrams consequently reduce
 the local payment questions to explicit marked configurations.
@@ -171,28 +183,34 @@ In dimension 58 the proof compares corner payments with the
 curvature of vertex links. Its improvement comes from transferring
 one unit away from eight extremal finite forests while preserving
 the required face payments. Nonsimple cusps contribute a strictly
-positive surplus. Separate dimension-specific rules, followed by
-an all-rank narrow-facet argument, exclude the higher dimensions;
+positive surplus. Separate dimension-specific rules exclude a bounded range of higher
+dimensions. A narrow-facet argument excludes every remaining dimension;
 we do not assume that arbitrary faces inherit Coxeter angles.
 
-We develop these mechanisms and their final deductions below.
-Catalogue FV1--FV4 in the pinned Addendum FV supplies the exhaustive
-local classifications, numerical tables and computational proofs
-at the interfaces where they are used.
+We explain the geometric arguments and their final deductions below.
+The exhaustive local classifications, numerical tables and computational
+proofs are given in Supplement FV. We cite its entries FV1--FV4
+where these detailed proofs are needed.
 
 For each two-face $F$, let $s(F)$ be its number of sides, and put
 \[
  \Dfive(P)=\sum_{\dim F=2}(5-s(F)).
 \]
-A nonnegative corner rule assigns $w(v,F)$ to an actual incidence
-$(v,F)$; its charge at $v$ is $C(v)=\sum_{F\ni v}w(v,F)$.
+A \emph{corner} is an incidence $(v,F)$ of a vertex and a two-face
+containing it. A nonnegative corner rule assigns a real number
+$w(v,F)\ge0$ to every such incidence; its \emph{charge} at $v$ is
+$C(v)=\sum_{F\ni v}w(v,F)$. We call the sum of these weights over the
+vertices of $F$ its payment. Let $v_f$ and $v_i$ be the numbers of
+finite and ideal vertices, respectively.
 
 \begin{lemma}[Payment comparison]\label{lem:payment}Suppose every triangular face receives total payment at least 2
 and every quadrilateral receives at least 1. Then
  \[
  \Dfive(P)\le\sum_v C(v).
 \]
-More generally, suppose an incidence argument gives
+More generally, let $B$ be a finite-vertex allowance, let $\kappa(v)$
+be an allowance assigned to each ideal vertex, and suppose an
+incidence argument gives
  \[
  \Dfive(P)\ge Bv_f+\sum_{v\text{ ideal}}\kappa(v)+\Delta,
  \qquad\Delta>0,
@@ -210,78 +228,117 @@ gives $0\ge\Delta+\varepsilon v_i>0$.
 \end{proof}
 
 
-\subsection{Actual cores, extensions and whole components}
+\subsection{Minimal indefinite diagrams and their extensions}
 \label{fv:sec:finite-interface}
-We use outward norm-two roots, with diagonal Gram entries 2 and
-nonpositive off-diagonal entries. At an actual two-face in dimension $n$,
-the supporting white roots form a positive-definite rank $n-2$ diagram.
-White roots together with one black side give a strictly positive-definite
-edge diagram; adjacent corners are positive semidefinite. A finite corner
-has an elliptic forest of rank $n$.
+We normalize the outward wall roots to squared norm two, so their
+Gram matrix has diagonal entries 2 and nonpositive off-diagonal entries.
+For a two-face $F$ in dimension $n$, call the normals of facets
+containing $F$ its \emph{white roots}. The normal of a further facet
+whose intersection with $F$ is a side is a \emph{black root}.
+These names distinguish the two roles in the local diagram; they
+do not change the normalization. The white roots span a positive-definite space
+of rank $n-2$. Adding one side root gives the positive-definite Gram
+matrix of an edge; adding two consecutive side roots gives a positive
+semidefinite corner matrix. At a finite vertex the diagram is a
+spherical forest of rank $n$. The two facets that contain the corner
+vertex but do not contain $F$ specify two nodes of this forest; these
+are the \emph{marked nodes}. A component used in a finite corner
+weight always means a connected component of the entire vertex
+diagram $\Gamma_v$. A subdiagram of the same Coxeter type inside a
+larger connected component does not satisfy that condition. At an
+ideal vertex the corresponding weights use the affine components
+of $\Gamma_v$ and the product-link incidences described below.
 
-Lemma~\ref{lem:positive} makes these diagrams geometric: a positive
-principal set has an actual common finite point, strict against
-all other walls. An irreducible affine set has a positive relation
-giving a nonzero feasible null vector, hence an actual ideal point.
-It is a whole cusp factor, since each proper principal subdiagram
-is positive definite; see also~\cite[Section~1]{FeliksonTumarkin}.
+By Lemma~\ref{lem:positive}, walls whose Gram matrix is positive
+definite meet at a finite point of the polytope, and all remaining
+wall inequalities are strict there. For an irreducible affine
+diagram, a positive kernel vector gives a nonzero null combination
+of its roots satisfying every wall inequality. It therefore determines
+an ideal point of the polytope. As explained in
+Section~\ref{sec:geometry}, it is one of the connected affine
+components of the diagram at that point; see
+also~\cite[Section~1]{FeliksonTumarkin}.
 
 \begin{lemma}[Opposite sides and minimal cores]\label{fv:lem:opposite-cores}
-For either opposite pair of sides of an actual quadrilateral, the
-supporting whites and that pair form an indefinite principal set.
+For either opposite pair of sides of a quadrilateral face, the
+supporting white roots and the two side roots have an indefinite
+Gram matrix.
 An inclusion-minimal indefinite subset contains both marked sides.
-Its order is at most ten; if all proper principal subsets are
-elliptic, its order is at most five.
+It has at most ten nodes, and at most five if every proper
+principal subdiagram is elliptic.
 \end{lemma}
 \begin{proof}
-A positive set would have an actual common finite point by the
-projection argument. A positive-semidefinite singular set would
-have a common ideal point by its affine kernel. Opposite closed
+If the Gram matrix were positive definite, the projection argument
+would give a common finite point on the walls. If it were positive
+semidefinite and singular, the positive kernel of an affine component
+would give a common ideal point. Opposite closed
 sides of a nondegenerate quadrilateral are disjoint, so neither is
-possible. Deleting either marked side leaves a subset of an actual
-finite edge diagram. Hence both marks lie in every minimal
+possible. Deleting either marked side leaves a subdiagram of the
+positive-definite diagram of an edge. Hence both marks lie in every minimal
 indefinite subset. The published Lann\'er/quasi-Lann\'er order
 bounds now apply; the classification through order ten
 is~\cite{Chein}.
 \end{proof}
 
-Two opposite cores cannot be orthogonal: their negative vectors
-would give two negative directions. Their overlap or a joining
-path therefore supplies an adjacent-side route. The local theorem
-must restore every other supporting white. All presence conditions
-refer to connected components of the \emph{whole actual corner
-diagram}, not merely to the displayed core.
+Here a \emph{core} is an inclusion-minimal indefinite principal
+subdiagram. Label the four sides cyclically $a,b,c,d$, and choose
+cores for the opposite pairs $a,c$ and $b,d$. If their spans were
+orthogonal, a negative vector from each span would give two
+orthogonal negative directions, contradicting the Lorentz signature.
+The cores therefore share a node or have a nonzero inner product
+between two of their roots. Their union contains a path from a
+mark in $\{a,c\}$ to a mark in $\{b,d\}$. A shortest such path has
+only white internal nodes, and its endpoints are consecutive sides
+of the quadrilateral. The local classification bounds these path
+lengths and identifies the marked positions used in the weight rule.
 
-\begin{lemma}[Two ways to seal a component]\label{fv:lem:seals}
-Let $G$ be the Gram matrix of an actual indefinite core.
+The cores need not contain all supporting roots of $F$. Restoring the
+omitted white roots may enlarge their connected components, so a
+weight based on a specified component type requires a further
+argument. The next lemma gives the two linear-algebraic restrictions
+used to prove such statements.
+
+\begin{lemma}[Bounds on additional supporting roots]\label{fv:lem:seals}
+Let $G$ be the Gram matrix of an indefinite core formed by walls
+of the polytope.
 \begin{enumerate}
-\item A Gram-kernel vector $z$ of this core gives the actual zero
-root relation $\sum_i z_i e_i=0$. Every further wall therefore
+\item A vector $z$ in the kernel of $G$ gives the root relation $\sum_i z_i e_i=0$. Every further wall therefore
 satisfies $\sum_i z_i(e,e_i)=0$.
-\item Suppose $G$ is nonsingular, an added forest contacts it only
-at a position $p$, and $(G^{-1})_{pp}=r>1$. If every connected
-component of the added forest contacts $p$, its total rank is at
-most $1/(r-1)$.
+\item Suppose $G$ is nonsingular. Let $f_1,\ldots,f_M$ be additional
+supporting roots with positive-definite Gram matrix, such that
+$(e_i,f_j)=0$ for every core position $i\ne p$. Suppose every
+connected component of the added roots contains a root with
+$(e_p,f_j)<0$. If $(G^{-1})_{pp}=r>1$, then
+$M\le1/(r-1)$.
 \end{enumerate}
 \end{lemma}
 \begin{proof}
-The span of an indefinite core contains a timelike vector. The root
-combination associated with a Gram-kernel vector is null and
-orthogonal to that timelike vector. The perpendicular space is
-positive definite, so the combination is zero. This differs from
-the nonzero feasible null vector of an affine block.
+The span of the indefinite core contains a timelike vector. A root
+combination corresponding to a vector in the Gram kernel is null
+and orthogonal to this timelike vector. Its orthogonal complement
+is positive definite, so the root combination is zero. By contrast,
+the positive kernel combination of an affine block is a nonzero
+null vector satisfying all wall inequalities.
 
-For the second statement let $B$ be the positive Gram matrix of all
-added supporting whites, including indirect tails, and let $u$ be
-their contact column at $p$. Schur elimination and the one-negative-
-direction condition give $B-r uu^T\succeq0$, whence
- $u^TB^{-1}u\le1/r$.
+For the second statement, let $B=((f_i,f_j))$ and
+$u_j=-(e_p,f_j)\ge0$. If $\varepsilon_p$ denotes the $p$th coordinate
+vector, the Gram matrix of the core and the added roots is
+\[
+ \begin{pmatrix}G&-\varepsilon_pu^T\\-u\varepsilon_p^T&B\end{pmatrix}.
+\]
+Eliminating the nonsingular block $G$ leaves the Schur complement
+$B-r uu^T$. The block $G$ already has the unique negative
+direction allowed by the ambient Lorentz form, so this complement
+is positive semidefinite. Congruence by $B^{-1/2}$ gives
+$I-r(B^{-1/2}u)(B^{-1/2}u)^T\succeq0$, equivalently
+$u^TB^{-1}u\le1/r$.
 
-For a connected square-two finite Coxeter Gram of rank $k$, every
-inverse diagonal is at least $k/(k+1)$. This follows by induction:
+For a connected spherical Coxeter diagram of rank $k$, with root
+squares two, each diagonal entry of the inverse Gram matrix is
+at least $k/(k+1)$. This follows by induction:
 delete the chosen node, let the remaining component ranks be $k_j$,
 and use a contact of magnitude at least one into each component.
-Inverse positivity gives Schur cost at least
+The nonnegative inverse entries give a Schur-complement term at least
  $\sum_j k_j/(k_j+1)\ge(k-1)/k$. The resulting inverse diagonal
 is at least $1/(2-(k-1)/k)=k/(k+1)$; the rank-one base is $1/2$.
 For an added forest of total rank $M$ contacted in each component,
@@ -289,18 +346,28 @@ the same bound gives $u^TB^{-1}u\ge M/(M+1)$.
 Thus $M/(M+1)\le1/r$, proving $M\le1/(r-1)$.
 \end{proof}
 
-The Schur argument includes every indirect tail. A radical seal
-instead pairs its zero relation with every further root: the
-contact signs force either an already paid shortcut or orthogonality.
-An indirect extension has a first contacting root, so these tests
-really control whole components.
+The matrix $B$ includes every additional root in the components under
+consideration, even if a root is joined to the core only through other
+additional roots. The rank bound therefore applies to the full
+extension, not just the neighbors of the core.
+
+For a singular core, write $c_i=-(e,e_i)\ge0$ for the contacts of
+a further root $e$. The first statement gives $\sum_i z_i c_i=0$.
+If every permitted contact position has a nonzero coefficient $z_i$,
+a nonzero contact row must use coefficients of both signs. The
+classification in FV1 checks those pairs of positions: in the cases
+where the original component must remain a component of the corner
+diagram, each such pair supplies an already established corner
+payment. If these alternatives are absent, every contact vanishes.
+No longer chain can then enlarge the component, since any such chain
+would have a first root with a nonzero contact to it.
 
 At an ideal vertex the link is $\prod_i\Delta^{r_i}$, with
 $\sum r_i=n-1$. A marked pair in factor $i$ occurs in
-$V/(r_i+1)$ actual corner fibers, where $V=\prod_i(r_i+1)$:
+$V/(r_i+1)$ corner fibers, where $V=\prod_i(r_i+1)$:
 an edge varies in that factor and chooses an arbitrary vertex
-in every other factor. Thus an affine factor envelope $(r+1)c(r)$
-gives the actual charge bound
+in every other factor. Thus an upper bound $(r+1)c(r)$ for the varying affine factor's total
+weight gives the corner-charge bound
 \begin{equation}\label{eq:envelope}
  C_{\mathrm{act}}\le C_{\mathrm{up}}=V\sum_i c(r_i).
 \end{equation}
@@ -308,100 +375,114 @@ The marked pair restores the varying affine factor; other factors
 appear with one node deleted. Omitting these fiber multiplicities
 would not count a nonsimple cusp correctly.
 
-The intrinsic tables, including role priorities, are fixed in
-Addendum FV, ``The intrinsic corner weights'' (FV1). They specify
-within-component, cross-component and contextual finite weights
-and the varying affine-factor weights. The preliminary rule below
+Supplement FV, ``The intrinsic corner weights'' (FV1), defines
+every weight and specifies which formula applies when several
+conditions overlap. It gives the weights within and between finite
+components, the additional terms depending on other components,
+and the weights in a varying affine factor. The preliminary rule below
 restores the $B_{13}$ endpoint unit and omits the three rank-15
 changes. All later modifications are to this one simultaneous rule.
 
-\subsection{Why the final unit matters}
+\subsection{The preliminary weights and their maximum}
 
 The finite calculation ranges over spherical forests of total rank 58.
-Its alphabet consists of the classical components through that rank,
+We consider the classical components through that rank,
 $E_6,E_7,E_8,F_4,H_3,H_4$, and a single cost symbol $I_2^*$ for the
-remaining dihedral components. The last symbol is justified by the
-all-label local theorem; it imposes no cutoff on the dihedral angle.
-Every actual finite vertex lies in this domain. Its formal members
-need not all be realized by polytopes.
+remaining dihedral components. The local theorem proves the same charge estimates for every
+dihedral label represented by the last symbol. In particular, no
+angle is excluded by a numerical cutoff. Every finite vertex has
+one of these forests, although the list may contain forests that
+are not realized by polytopes.
 
 After multiplying charges by 64, the complete cost has the form
 \begin{align}\label{eq:forest}
 C_{64}(m)&=\sum_T b(T)m_T+\sum_Tj(T,T)\binom{m_T}{2}\notag\\
 &\quad+\sum_{T<U}j(T,U)m_Tm_U+\Psi(m).
 \end{align}
-The tables $b,j$ give component and cross-component costs; $\Psi$
-contains the contextual additions. FV2 fixes context-sensitive
-counts before an additive recurrence treats the residual rank.
-Every last-component transition, not just a maximizing path,
-is checked. The exact tables, complete domains and computational
-proof are in Addendum FV, ``Contexts in the finite-forest
-calculation.'' Their geometric identification with actual charges
-is the separate local theorem FV1.
+Here $m_T$ is the number of connected components of type $T$, so
+$\sum_T\operatorname{rank}(T)m_T=58$. The entry $b(T)$ is the
+sum of the ordinary weights within one component of type $T$, and
+$j(T,U)$ is the sum between two distinct components of types $T,U$,
+all multiplied by 64. The term $\Psi(m)$ is the sum of the additional
+weights whose definitions depend on other components being present.
+After fixing the relevant multiplicities, an additive recurrence
+maximizes the remaining contribution. Its proof checks the inequality
+for every possible last component, as well as an attaining choice.
+The exact tables and complete calculation are in Supplement FV,
+FV2, ``Contexts in the finite-forest calculation.'' The geometric
+proof that they give the required corner payments is FV1.
 
-\begin{proposition}[Computed finite interface]\label{fv:prop:oldcount}
-The preceding simultaneous rule in ambient 58 pays every triangle at
-least 2 and every quadrilateral at least 1. Every actual rank 58 finite
-forest has charge at most 377 except precisely the following eight formal
+\begin{proposition}[The preliminary finite maximum]\label{fv:prop:oldcount}
+In dimension 58, the preliminary weights give every triangle at
+least 2 and every quadrilateral at least 1. Every spherical forest
+of rank 58 has charge at most 377 except the following eight formal
 forests: one $B_{13}$ or $D_{13}$ together with any multiset of three
  $A_{15}$ or $D_{15}$ components. Each of those eight has charge $378$.
 All ideal weights admit the envelope of the ideal-vertex discussion below.
 \end{proposition}
-\begin{proof}[Computed interface FV2]
-The complete context cover and residual recurrence in FV2 dominate
-every actual finite vertex. Reconstructing each full contextual
-cost, including interactions, leaves only the stated eight formal
-forests above 377; each has cost $78+3\cdot100=378$.
-The local geometric coverage and triangle proof are supplied by
-FV1. No realization of these extremal formal forests is asserted.
+\begin{proof}[Finite calculation; FV2]
+FV2 considers every spherical forest that can occur at a finite
+vertex, including all interactions and the contributions depending on
+other components. Only the eight stated forests have charge above 377;
+each has charge $78+3\cdot100=378$. The face inequalities, including
+the triangular case, are proved in FV1. The calculation does not
+assert that any extremal formal forest is realized by a polytope.
 \end{proof}
 
 Number $A_r$ by its path $0,\ldots,r-1$ and $B_r$ by the same
 path with its last bond doubled. Number $D_r$ by the spine
 $0,\ldots,r-3$ with leaves $r-2,r-1$ at $r-3$; its long endpoint
-is $0$. These conventions describe actual whole components. The
+is $0$. These labels refer to connected components of the full
+finite vertex diagram. The
 intrinsic weight tables are invariant under their automorphisms.
 
-The separate $B_{13}$ endpoint theorem removes pair $(0,12)$.
-Two older affine-$B_{13}$ singleton routes genuinely used that
-unit; their whole cores instead give distinct already-unit
-$A_1/D_{12}$ short-leaf contributions. Pair $(1,12)$, needed
-by the $D_{12}$ theorem, is retained. This repair, proved in FV1,
-lowers the four $B_{13}$ extremal forests to 377.
+The $B_{13}$ endpoint argument sets the weight of $(0,12)$ to zero.
+Two earlier affine-$B_{13}$ cases used that unit, but their full
+core diagrams give distinct $A_1/D_{12}$ short-leaf pairs of weight
+one instead. Pair $(1,12)$, needed in the $D_{12}$ proof, keeps
+its weight. This argument, proved in FV1, lowers the charge of
+the four $B_{13}$ extremal forests to 377.
 
-\subsection{The dimension-specific final local rule}
-\begin{theorem}[Three-rank 15 transfer]\label{fv:thm:local}
+\subsection{The modified weights in dimension 58}
+\begin{theorem}[Transfer with three rank-15 components]\label{fv:thm:local}
 In ambient dimension 58, make these changes to the simultaneous rule:
 \begin{enumerate}
-\item In a whole finite $D_{13}$, give pairs $(0,11),(0,12)$ weight $1/2$
-instead of 1 only if its actual corner has three distinct whole unmarked
- $A_{15}$ or $D_{15}$ components.
-\item Add $1/2$ to whole $D_{28}$ pair $(0,12)$ only if its corner has two
-such whole unmarked rank 15 components.
-\item Add $1/2$ between an endpoint of whole $A_{12}$ and the long endpoint
-of whole $D_{16}$ under the same two-component presence guard.
+\item In a finite component of type $D_{13}$, give pairs $(0,11),(0,12)$
+weight $1/2$ instead of 1 only if the vertex diagram has three
+additional connected components, each of type $A_{15}$ or $D_{15}$.
+\item Add $1/2$ to pair $(0,12)$ in a component of type $D_{28}$ only
+if the vertex diagram has two additional components of type
+$A_{15}$ or $D_{15}$.
+\item Add $1/2$ between an endpoint of a component of type $A_{12}$
+and the long endpoint of a component of type $D_{16}$ under the same
+condition on two additional components.
 \end{enumerate}
 All ideal weights and other finite weights remain. Every triangle still
 pays at least 2 and every quadrilateral at least 1.
 \end{theorem}
-Witnesses are not counted with multiplicity. The negative guard uses
- $13+3\cdot15=58$ ranks, so the corner has exactly those four components.
-The two positive guards similarly force exactly $D_{28}+2\cdot15$ or
- $A_{12}+D_{16}+2\cdot15$. The theorem is not asserted in larger ambient
-dimensions.
+Each additional component is distinct and contains neither marked
+node of the corner. The change in weight is made once, rather than
+once for each choice of additional components. The decrease requires
+ $13+3\cdot15=58$ ranks, so these are exactly the four corner components.
+The increases likewise force exactly $D_{28}+2\cdot15$ or
+ $A_{12}+D_{16}+2\cdot15$. This theorem concerns dimension 58 only.
 
-\paragraph{Why the guard survives additional walls.}
-FV1 classifies every affected core and route after restoring all
-supporting whites. A new white either supplies an already paid
-short path, violates a projection bound, or is restricted by a
-zero root relation as in Lemma~\ref{fv:lem:seals}. Pairing such
-a relation with every further wall either supplies a shortcut
-or seals a small factor incompatible with three rank-15 witnesses.
+\paragraph{Additional supporting walls.}
+FV1 classifies all cases affected by the change, allowing every
+additional supporting white root. Such a root either gives a short
+path with a known payment, contradicts a projection bound, or is
+restricted by a zero root relation as in Lemma~\ref{fv:lem:seals}.
+Pairing that relation with further walls either gives a shorter
+path or proves that a displayed small diagram is a connected component
+of the full vertex diagram. Such an additional small component cannot
+coexist with the $D_{13}$ and the three required rank-15 components:
+these already account for all 58 ranks.
 
 The remaining growing-factor cases illustrate why a bound on
 immediate neighbors is insufficient. Their old small factor $K$
 has rank $s=1,2,3$, and all additional contacts, after excluding
-paid shortcuts, meet one old position with inverse square
+paths whose weights already supply the required face payment, meet
+one core position whose inverse Gram diagonal entry is
 $r=4/3,3/2,2$, respectively. Include \emph{all} added whites in
 a forest $Y$, of total rank $M$, with contact column $u$. The
 Lorentz condition gives
@@ -409,53 +490,89 @@ Lorentz condition gives
  G_Y-r uu^t\succeq0,\qquad
  \frac{M}{M+1}\le u^tG_Y^{-1}u\le\frac1r.
 \]
-Thus $M\le3,2,1$ and the whole component has rank at most four.
-This proves the guard impossible in each such case, however long
-an indirect extension was initially allowed to be. FV1 supplies
-the finite classification placing every affected route in one of
+Thus $M\le3,2,1$ and the connected component containing $K$ has rank
+at most $s+M\le4$.
+Thus none of these cases satisfies the condition of three rank-15
+components, even when indirect extensions of arbitrary length are allowed. FV1 supplies
+the finite classification placing every affected configuration in one of
 these cases, including the proper completions and all contact signs.
 
-\paragraph{Why an affine route needs a new payment.}
-An older affine-$D_{12}$ route really uses the lowered $D_{13}$
-unit, so it requires a repair rather than a retention argument.
+\paragraph{Compensating for the affine-$D_{12}$ corner.}
+The earlier proof for an affine-$D_{12}$ corner uses the
+$D_{13}$ unit that has just been halved. We must therefore find a compensating payment at another corner.
 This case explains the two new half-payments. Number the affine
 factor by spine $0,\ldots,8$, leaves $9,10$ at 0 and $11,12$ at 8.
 Take opposite-end marks $a=9,b=11$, with the other two black
-roots $c,d$. Let $Z$ be the orthogonal elliptic spectator forest,
-and $x,y$ their nonnegative contact rows on $Z$.
+roots $c,d$. Let $Z$ consist of the remaining white roots, which
+form a positive-definite diagram orthogonal to the affine factor,
+and let $G_Z$ be their Gram matrix. Define
+$x_j=-(c,e_j)$ and $y_j=-(d,e_j)$ for $e_j\in Z$.
 
-An adjacent-black bond or shared spectator neighbor is an
-independently paid short path. Otherwise $x,y$ have disjoint
-supports. The all-label end-profile reduction in FV1 gives costs
-$g_c,g_d\le8$, with a nonextreme end costing at most four, and
-the exact Schur identity
+If two consecutive black roots are joined, or if $c,d$ have a common
+neighbor in $Z$, there is a path with one or two edges at a corner;
+its weight already gives the required unit. Otherwise $x,y$ have
+disjoint supports. The possible contacts of $c$ with the affine
+factor, other than its contact with $a$, are listed below. Put
+$t=-(a,c)$. The corresponding list for $d$ is obtained by reflection.
+Here a bond labelled 3 has magnitude 1, and one labelled 4 has
+magnitude $\sqrt2$.
+\[
+\begin{array}{c|c|c|c}
+\text{additional contact of }c&\rho&\ell&h\\\hline
+\text{none}&2&0&t/2\\
+\text{node }10\text{ with label }3&1&1&(t+1)/2\\
+\text{node }10\text{ with label }4&0&\sqrt2&(t+\sqrt2)/2\\
+\text{node }0\text{ with label }3&0&2&1+t/2
+\end{array}
+\]
+Let $\nu=\sum_i\delta_i e_i$, where the affine kernel coefficients
+$\delta_i$ are 1 on the spine and $1/2$ on the four leaves.
+Then $h=-(c,\nu)>0$; put $k=-(d,\nu)>0$. The auxiliary entries
+$\rho,\ell$ describe elimination of the unmarked affine roots:
+the remaining square of $c$ is $\rho+\ell^2/12$, and its product
+with the residual root $b/2$ is $-\ell/12$.
+Define $g_c=2\ell/h+\rho/h^2$, and define $g_d$ by the reflected
+formula. The finite and affine extension classification in FV1
+proves that this table is exhaustive, including every Coxeter label
+at the opposite contact. It gives $g_c,g_d\le8$. Equality occurs
+exactly for a single unit contact with one of the two leaves at that
+end; we call these profiles extreme. Every other profile has cost
+at most four.
+
+Let $S$ be the $4\times4$ Schur complement obtained by eliminating
+all white roots from the Gram matrix with remaining roots
+$a/2,b/2,c,d$. The entries in the table give the exact identity
 \[
  \frac{\det S}{h^2k^2}
  =1-\frac{g_c+g_d}{12}
-  +\frac1{12}(x/h-y/k)^tG_Z^{-1}(x/h-y/k),
+  +\frac1{12}(x/h-y/k)^tG_Z^{-1}(x/h-y/k).
 \]
-where $h,k>0$ are its height scales. The actual four-black star
-has determinant zero. If an end is nonextreme, equality forces
+The four residual roots lie in the three-dimensional Lorentz
+complement of the white roots, so $\det S=0$. If an end is nonextreme, equality forces
 costs eight and four and $x=y=0$. The complete equality cases
-give a retained short-leaf unit, an independent affine-$B_{13}$
-priority, or a second guarded $D_{13}$ half at another corner.
-Those cases, including the earlier $B_{13}$ endpoint repair, are
-proved separately in FV1; the latter does not depend on the
-newly financed $D_{13}$ route.
+give a retained short-leaf unit, a case covered by the independent
+affine-$B_{13}$ face inequality, or a second conditional $D_{13}$
+half-payment at another corner. FV1 proves these cases separately.
+Its earlier argument for the $B_{13}$ endpoint uses the $D_{12}$
+cross-component unit and does not depend on the present $D_{13}$
+compensation argument.
 
 When both ends are extreme, $h=k=1/2$ and the identity becomes
 \begin{equation}\label{fv:eq:energyone}
  (x-y)^tG_Z^{-1}(x-y)=1.
 \end{equation}
-The affected output lies in the one-sided branch, say $y=0$;
-the two-sided branch keeps its short paths or sealed alternatives.
-If the quiet corner has the new guard, $Z$ consists of exactly
-three whole $A_{15}/D_{15}$ factors. The following local consequence
+The changed contribution occurs when only one contact row is
+nonzero, say $y=0$. When both rows are nonzero, the earlier argument
+still gives a short path or a small connected component of its full
+diagram. If the corner
+not containing $c$ satisfies the new condition, $Z$ consists of exactly
+three connected components, each of type $A_{15}$ or $D_{15}$.
+The following local consequence
 makes the compensation transparent.
 
 \begin{lemma}\label{fv:lem:rank 15}
 Under the strict edge conditions and disjoint-support hypothesis,
-energy one on three whole $A_{15}/D_{15}$ factors forces a single
+equation~\eqref{fv:eq:energyone} on three such components forces a single
 unit contact at the long endpoint of one $D_{15}$, by one black
 root. Both black roots are orthogonal to the other two factors.
 \end{lemma}
@@ -463,7 +580,7 @@ root. Both black roots are orthogonal to the other two factors.
 The inverse diagonals of $A_{15}$ below two are
 $15/16,\allowbreak 7/4,\allowbreak 7/4,\allowbreak 15/16$ at nodes $0,1,13,14$. In $D_{15}$ only
 the long endpoint has inverse diagonal below two, namely one.
-Strict edge positivity and the native contact gap leave the
+Strict edge positivity and the gap between permitted Coxeter contact magnitudes leave the
 simple contacts at those $A_{15}$ nodes, doubled contacts at its
 endpoints, and the single unit $D_{15}$ contact. The complete
 inverse-profile check in FV1 also treats disjoint two-sided
@@ -473,45 +590,48 @@ would cost at least $15/8>1$. Equation~\eqref{fv:eq:energyone}
 therefore leaves just the stated contact.
 \end{proof}
 
-The two inactive factors remain whole: they are orthogonal to
-the entire star and its active factor. Attaching $c$ to the
-selected leaf yields, at the opposite corner, whole $A_{12}$
-at an endpoint and whole $D_{16}$ at its long endpoint.
-Attaching it to the mate yields whole $D_{28}$ at $(0,12)$.
-The new half in either case is guarded by the two inactive
-rank-15 factors and lies at a different corner from the quiet
-$D_{13}$ half. The required unit is therefore restored.
+The two components with zero contact remain connected components
+at the other corners: every root outside them lies in the affine
+factor, the third component, or $\{c,d\}$, and is orthogonal to them.
+Attaching $c$ to the selected leaf yields, at the opposite corner,
+components of types $A_{12}$ and $D_{16}$, marked at an endpoint
+and the long endpoint, respectively. Attaching it to the other
+leaf at the same end yields a component of type $D_{28}$ marked
+at $(0,12)$.
+In either case the two inactive rank-15 factors satisfy the condition
+for the new half-payment. This payment occurs at a different corner
+from the remaining $D_{13}$ half-payment. Their sum is the required unit.
 
-\paragraph{Retention is part of the simultaneous rule.}
-FV1 proves that every older selected output is retained or receives
-one of these replacements. In particular the changed distance is
-eleven, while the triangle proof uses distinct short paths of
-length at most five, paths of length at most seven, or protected
-$E_8$ outputs. Those protections and the affine triangle exclusions
-are part of the complete actual-face proof. Pairwise tests in an
-abstract corner diagram would not suffice. This finite retention
-classification, the whole-component seals, and the repaired
-affine-$D_{12}$ route together prove Theorem~\ref{fv:thm:local}.
+\paragraph{The remaining face inequalities.}
+FV1 checks that each earlier face inequality either uses unchanged
+weights or has the compensating contributions just described.
+The modified pairs have distance eleven, whereas the triangle
+proof uses distinct paths of length at most five, paths of length
+at most seven, or specified $E_8$ pairs. It also proves that the
+features ensuring these payments persist when further roots are
+added. Together with the affine triangle exclusions, this proves
+the inequality on every triangular face; three pairwise tests in
+an abstract corner diagram would not suffice. These arguments and
+the affine-$D_{12}$ calculation prove Theorem~\ref{fv:thm:local}.
 
-\subsection{The finite maximum after the transfer}
-\begin{proposition}\label{prop:local}Every actual finite rank 58 forest under the final simultaneous rule has
-charge at most 377. The exact formal maximum is 377.
+\subsection{The finite maximum for the modified weights}
+\begin{proposition}\label{prop:local}The modified weights have total charge at most 377 at every finite
+vertex in dimension 58. The exact formal maximum is 377.
 \end{proposition}
 \begin{proof}
 The $B_{13}$ theorem lowers four forests in Proposition~\ref{fv:prop:oldcount}
-from $378$ to $377$. The new $D_{13}$ guard lowers the other four by 1. Every
-other forest was already at most 377, except that the two new positive
-coupon families must be checked.
+from $378$ to $377$. The conditional $D_{13}$ change lowers the other four by 1. Every
+other forest was already at most 377. It remains to check the two
+families in which the new half-payments increase the weights.
 
 Rank capacity makes those families exact. They have respectively
  \[
  170+2(100)+\tfrac12=370.5,
  \qquad66+108.5+2(100)+1=375.5.
 \]
-The second total counts both $A_{12}$ endpoint coupons. The previous
+The second total counts both $A_{12}$ endpoint contributions. The previous
  $A_{12}/D_{16}$ cross cost is zero. Each family has three possible
-multisets of two $A_{15}/D_{15}$ factors, so all six actual forests are
-covered. No additional context witness can fit. Outside them the change
+multisets of two $A_{15}/D_{15}$ factors, so the six possible forests are all included. The rank leaves room for no further component affecting the weight. Outside them the change
 is pointwise nonincreasing. Thus the bound 377 holds everywhere, and the
 eight changed forests attain it formally. A geometric realization of an
 attainer is neither required nor asserted.
@@ -527,17 +647,17 @@ For affine ranks $r_i$ summing to 57 set
  G=\sum_jh_j\min(j,57-j),\qquad\kappa=\frac{5G-57V}{2}.
  \end{gathered}
 \]
-The geometric all-family envelope is unchanged by the finite
-transfer. Its function $c$ is fixed in FV3 (Addendum FV,
-``Positive ideal surplus,'' \texttt{fv:sec:ideal}); in particular
+The changes at finite vertices leave the affine weights unchanged.
+Their upper bound uses the function $c$ in Supplement FV,
+FV3 (``Positive ideal surplus,'' \texttt{fv:sec:ideal}); in particular
 \[
  c(r)=r/2\quad(1\le r\le8),\qquad
  c(r)=\frac{5r+56}{r+1}\quad(24\le r\le57).
 \]
-The remaining fifteen rational entries and their factor-charge
-proofs are supplied there. We need the linear part for a
-concentration argument, and the full table for one finite
-calculation. The geometric premise is
+The other fifteen rational values and the proofs of their bounds
+are given there. The linear part permits concentration of the small
+ranks, while the full table is used in the finite calculation below.
+The corner multiplicity argument gives
 $C_{\rm act}\le V\sum_i c(r_i)$ from~\eqref{eq:envelope};
 evaluating a polynomial alone would not establish it.
 
@@ -564,10 +684,11 @@ Sorted-partition recursion lowers the remaining rank at each step;
 the unique first part and its sorted tail establish completeness
 and absence of duplicates. Repeated convolution with
 $1+t+\cdots+t^r$ gives every coefficient of $H$, and hence $V,G$
-and each rational margin. The certificate and its checker cover
-every profile and coefficient list before taking the two minima.
-The full algorithms, correctness proofs and recorded outputs are
-in Addendum FV, \texttt{fv:prop:terminal}, identified by FV3.
+and each rational margin. The exact computation checks
+every profile and every polynomial coefficient before taking the
+two minima. The algorithms, their correctness proofs and the
+complete results are in Supplement FV, FV3,
+\texttt{fv:prop:terminal}.
 The normalized and absolute minima are distinct assertions;
 they need not have the same attainer.
 \end{proof}
@@ -611,7 +732,7 @@ nonnegative sum of these stop-loss functions, proving convex order. Conditioning
 on a common independent summand proves the last assertion.
 \end{proof}
 
-\begin{lemma}[Concentration below rank eight]\label{prop:surplus}Every actual ideal vertex has $\kappa-C_{\mathrm{act}}\ge36$.
+\begin{lemma}[Concentration below rank eight]\label{prop:surplus}Every ideal vertex of the polytope has $\kappa-C_{\mathrm{act}}\ge36$.
 \end{lemma}
 \begin{proof}
 For $1\le a\le b\le7$, replacing $(a,b)$ by $(a-1,b+1)$ preserves
@@ -634,7 +755,7 @@ Proposition~\ref{fv:prop:terminal} gives positive normalized terminal
 margin and absolute envelope surplus at least 36. If the original and terminal quantities
 are $(V,m)$ and $(V',m')$, then $V\ge V'$ and $m\ge m'>0$. Thus
  $Vm\ge V'm'\ge36$. This multiplication uses positivity. Finally
-\eqref{eq:envelope} transfers the same lower bound to actual cusp charge.
+\eqref{eq:envelope} transfers the same lower bound to the corner weights at the cusp.
 \end{proof}
 
 
@@ -692,7 +813,7 @@ arguments used for that purpose.
 \subsection{Independent rules in dimensions 59--163}
 
 The same comparison applies at other ranks, but the rule and its
-finite maximum must be established in that actual dimension. Put
+finite maximum must be established in each dimension separately. Put
 $d=n-1$ and
 \[
  \beta_n=\begin{cases}n(n-6)/8&n\text{ even},\\
@@ -713,24 +834,25 @@ $c$ gives the normalized margin
 A simultaneous rule with finite maximum $U_n\le\beta_n$ and
 $m_c>0$ at every cusp therefore excludes that dimension.
 
-\begin{proposition}[The bounded-range interfaces; FV4]
+\begin{proposition}[Dimension-specific weight inequalities; FV4]
 For each $59\le n\le163$, the dimension-specific rules in
-Addendum FV pay two on every triangle and one on every
-quadrilateral, with whole-component guards valid against all
-additional supporting walls. Their finite forest maxima satisfy
+Supplement FV pay two on every triangle and one on every
+quadrilateral. Every condition on a connected component is proved
+for the complete corner diagram, allowing all additional supporting
+walls. Their finite forest maxima satisfy
 $U_n\le\beta_n$, and their affine-factor envelopes have positive
 margin~\eqref{fv:eq:tail-margin} on every terminal profile.
 The families cover $59$--$65$, $66$--$97$ and $98$--$163$.
 Their stated concentration moves carry the positive margin to
-every actual product-of-simplices cusp.
+every cusp whose link is a product of simplices.
 \end{proposition}
 
-The refined rules for the first two ranges, their exact forest
-domains and complete terminal profiles are supplied under
+The weights for the first two ranges, the spherical forests used
+in their maximization, and all terminal cusp profiles are given under
 ``The complete ambient 59--65 layer table'' and ``Labelled rules
-for dimensions 66--97'' in Addendum FV. This is a finite
-conjunction of results at the specified dimensions, not an
-extrapolation from dimension 58 or from a range endpoint.
+for dimensions 66--97'' in Supplement FV. The calculation treats each stated
+dimension separately; no conclusion is extrapolated from
+dimension 58 or from an endpoint of one of the ranges.
 
 The higher ranges illustrate the same mechanism more simply:
 \[
@@ -746,11 +868,12 @@ The higher ranges illustrate the same mechanism more simply:
 \end{array}
 \]
 For $k=9,\ldots,13$ these rules pay a unit at distance at most
-$k$ or in a whole component of order at most 17; at $k=14$
+$k$ or in a connected component of the full corner diagram of order
+at most 17; at $k=14$
 distance alone suffices. The first range instead uses finite
 distance nine and affine distance eight, retaining certain
 distance-nine pairs near branches or nonsimple bonds. FV4 proves
-local routing and the affine pair counts for these choices;
+the required face inequalities and the affine pair counts for these choices;
 the latter acquire the product-link multiplicities above.
 
 For $c(r)=\min(r/2,L/2)$, concentration leaves arbitrary copies
@@ -763,24 +886,26 @@ in FV4 give strictly positive minima for every row; moreover
 $\beta_n>U_n$ in these seven ranges. Together with the two refined
 families this proves the exclusion of every $59\le n\le163$.
 
-\subsection{The unbounded tail: actual framing walls and two budgets}
+\subsection{The narrow-facet argument in all remaining dimensions}
 \label{fv:app:narrow-tail}
 
-The range $n\ge164$ requires a proof at all ranks, not a finite list
-of partitions. We use Nikulin's narrow-facet theorem
+For $n\ge164$ we need an argument that applies in every dimension,
+rather than a finite enumeration of partitions. We use Nikulin's narrow-facet theorem
 \cite[pp.~654--655]{Nikulin}; its unrestricted statement is also given
 in \cite[Section~4, p.~10]{NikulinNarrow}. A finite-volume chamber has a facet $F$
-whose actual framing hyperplanes have pairwise distance strictly
-less than $\operatorname{arccosh}7$. With outward normals of square 2
+whose framing hyperplanes have pairwise distance strictly
+less than $\operatorname{arccosh}7$. A framing hyperplane is the wall
+of a facet meeting $F$ along a ridge. With outward normals of square 2
 this implies
  \begin{equation}\label{fv:eq:narrow}
  -(x,y)<14
 \end{equation}
-for any two framing walls. This is the external narrowness input.
-We prove the incidence, endpoint and scale statements needed to
-apply it; they are not additional hypotheses on the cusp.
+for any two framing walls. This is the consequence of the narrow-facet theorem that we need.
+We will construct framing walls from cusp edges, derive bounds
+at their endpoints, and relate their normalizations through the
+common cusp vector.
 
-\subsubsection{Outgoing edges give actual framing walls}
+\subsubsection{Framing walls from the outgoing edges}
 
 Suppose first that $F$ contains a cusp $v$. Its horospherical link is
 a product of affine Coxeter simplices. Write their ranks $r_a$,
@@ -791,7 +916,7 @@ The two choices need not be distinct. If that factor has affine rank
 one, use its other node twice; its modified target $2(r_a-1)/9$ is zero.
 Deleting one node per factor gives a positive-definite support $S$
 of $N$ roots and a vertex of the horospherical link. It therefore
-defines an actual outgoing edge in $F$. Finite volume gives a
+defines an edge of $F$ issuing from the cusp. Finite volume gives a
 finite or ideal second endpoint.
 
 At a finite endpoint choose any new wall $x$ terminating that edge.
@@ -806,14 +931,16 @@ If it is affine $A_1$, choose the missing node of another factor,
 which is orthogonal to $\alpha_s$. Another factor exists in the
 range at issue. Thus again the pair is positive definite.
 
-To see that this is an actual ridge, start with a strict interior
-timelike point $z$. Project it off the span of $x,\alpha_s$.
+To show that these walls meet along a ridge of the polytope,
+take an interior timelike point $z$ and project it onto the
+orthogonal complement of the span of $x,\alpha_s$.
 The projection correction is a nonnegative combination of those
 normals, because their Gram is a positive-definite matrix with
 nonpositive off-diagonal entries and nonnegative inverse.
-Every other wall inequality stays strict, and the projected square
-is even more negative. It gives a point of precisely their common
-face. Hence $x$ is in the framing set controlled by
+Every other wall inequality remains strict, and the projected
+vector has smaller, hence negative, square. It gives a point
+on precisely these two walls. Thus $x$ is a framing wall
+to which we can apply
 \eqref{fv:eq:narrow}. Apply the same construction to the second
 omission tuple and call its terminating wall $y$.
 
@@ -836,11 +963,16 @@ proportionality of the $c_a$ would force every factor height and
 every old contact to vanish. A square-two normal would then lie
 in the null orthogonal complement of the full cusp span, impossible.
 
-For each endpoint the principal Gram $S+x$ or $S+y$ is positive
-semidefinite. Its Schur complement gives the separate budgets
+For $\ell=0,1$, let $S_{\ell a}$ be the roots retained in factor $a$
+by the omission tuple defining the edge ending on $x$ or $y$,
+respectively. Put $p_0=p$, $p_1=q$, and let $G(S_{\ell a})$ denote
+their Gram matrix. At each endpoint, the retained roots together
+with its terminating wall have positive-semidefinite Gram matrix.
+Their Schur complement gives
  \begin{equation}\label{fv:eq:two-budgets}
  \sum_aC_{0a}\le2,\qquad\sum_aC_{1a}\le2,\qquad
- C_{\ell a}=p_{\ell,S_a}^{\,t}G(S_a)^{-1}p_{\ell,S_a}.
+ C_{\ell a}=p_{\ell,S_{\ell a}}^{\,t}
+ G(S_{\ell a})^{-1}p_{\ell,S_{\ell a}}.
 \end{equation}
 The inverse is entrywise nonnegative. No bound on a deleted-node
 contact or on its Coxeter label has been used.
@@ -869,7 +1001,7 @@ Let $M=\max(q_0,q_0^{-1})$ and
  $W_a=\min(\sigma_a,\tau_a)^2E_a$. Then
  $\sigma_a\tau_aE_a=MW_a$ and $q_0+q_0^{-1}\le2M$.
 
-The prescribed omission choices have targets
+For the prescribed omissions, define the comparison values
  \[
  T_a=2r_a/9\quad\hbox{ordinarily},\qquad
  T_a=2(r_a-1)/9\quad\hbox{in the sole avoid-node factor}.
@@ -888,12 +1020,18 @@ least $14+t/9$ and $14+7t/60$, respectively. They contradict
 \eqref{fv:eq:narrow} for every $t\ge0$.
 
 
-\subsubsection{Local distances and the original endpoint budgets}
+\subsubsection{Local distances and the two endpoint bounds}
 
-Each affine diagram has Euclidean point potentials $v_j$:
-their squared distances $R(i,j)$ are the corresponding grounded
-inverse-Gram quantities. Normalizing a contact row by its affine
-height gives nonnegative weights of sum one on these potentials.
+Each affine diagram has a Euclidean realization by points $v_j$
+whose squared distances $R(i,j)=\norm{v_i-v_j}^2$ are computed as
+follows. Delete node $i$ from its Gram matrix, obtaining the
+positive-definite matrix $G_i$. For $j\ne i$ put
+$R(i,j)=(G_i^{-1})_{jj}/\delta_j^2$, and put $R(i,i)=0$.
+The affine kernel coefficients $\delta_j$ have the normalization
+used above. Explicit coordinates for these points are given in FV4.
+For a contact row $p$, the numbers
+$\delta_jp_j/(\sum_k\delta_kp_k)$ are nonnegative and sum to one.
+They give a convex combination of the points $v_j$.
 Thus the local energy $E$ is the squared distance between two
 convex means. An omitted-node contact is included in the mean;
 there is no bound on its magnitude.
@@ -907,17 +1045,17 @@ The ordinary omissions are $0,\lfloor m/2\rfloor$. Rotation
 avoids a prescribed node without weakening the estimate; at
 $m=2$ the repeated allowed omission has modified target zero.
 For $B,C,D$, partial sums of orthonormal coordinates give the
-potentials and all-rank inequalities. Their complete formulas,
+potentials and inequalities valid in every rank. Their complete formulas,
 the exceptional grounded matrices, and the prescribed ordinary
-and avoid-node choices are fixed in Addendum FV, ``Point potentials
+and avoid-node choices are fixed in Supplement FV, ``Point potentials
 and the complete local domain.'' Those specific choices are used
-throughout the following interfaces.
+in the following local inequalities.
 
-\begin{lemma}[Full-budget classical unit charge]
+\begin{lemma}[The classical estimate with both endpoint costs at most two]
 \label{fv:lem:full-budget-classical-unit}
 For the prescribed ordinary or avoid-node omissions of a classical
-affine factor, let $C_0,C_1\le2$ be its actual retained costs and
-$W=\min(\sigma,\tau)^2E$. If the common height ratio is at most
+affine factor, let $C_0,C_1\le2$ be its retained projection costs and
+$W=\min(\sigma,\tau)^2E$. If both ratios $\sigma/\tau$ and $\tau/\sigma$ are at most
 $21/20$, then
 \[
  W+C_0+C_1\ge T,
@@ -947,14 +1085,14 @@ without a bound on the full contact magnitudes. For $B,C,D$ the
 coordinate proof partitions contacts into those whose cost already
 exceeds $T$, and those whose linear loss is at most their unit cost.
 The complete partition, including the modified $B_2$ case, is in
-the full-budget lemma of FV4.
+the lemma for the original endpoint bounds in FV4.
 
-Here is the all-rank part for the $A$ cycles. If $m\ge18$, a
+For the $A$ cycles of sufficiently large order, the estimate follows directly. If $m\ge18$, a
 retained contact at cyclic distance at least three costs more than
 two, since $3(m-3)/m>2$ and resistance increases to the antipode.
 The remaining distances one and two have linear-loss to cost ratio
 at most $(m+\varepsilon)/(m-2)$, where $\varepsilon=m\bmod2$.
-Using the two original budgets in the polarization identity leaves
+Using the original bound of two at each endpoint in the polarization identity gives
 \[
  W+C_0+C_1-T\ge
  R(0,\lfloor m/2\rfloor)-T-\frac{4(2+\varepsilon)}{m-2}.
@@ -965,47 +1103,48 @@ $(360+1708u+252u^2+8u^3)/(36m(m-2))$. Both are positive
 for every $u\ge0$. The remaining orders $2\le m\le17$
 are the finite convex-quadratic domain of FV4. Its certificates
 cover every retained support, both omitted-node states and the
-common-height ratio constraint. In particular this interface holds
-at the original budgets two, before selecting any failing factor.
+common-height ratio constraint. The lemma therefore holds when each
+endpoint cost is at most two, before any exceptional factor is selected.
 \end{proof}
 
-\paragraph{Why two ordered budgets must remain separate.}
-A factor can fail the coefficient-one estimate only in a small
-exceptional domain. Removing it changes the two endpoint budgets
-by different amounts. Replacing them by their sum would lose the
-restriction that makes the remaining loss affordable. The exact
-local support classification and residual calculation used here
-are the following two finite interfaces from FV4.
+\paragraph{Keeping the two endpoint bounds separate.}
+Only certain exceptional factors can fail the estimate with coefficient
+one. Removing such a factor reduces the two available endpoint bounds
+by different amounts. The remaining loss can be bounded only if these
+two restrictions are kept separately. The classification of contact
+supports and the calculation for the remaining factors give the
+following result, proved in FV4.
 
-\begin{proposition}[Exceptional losses at the original budgets]
+\begin{proposition}[Exceptional factors under the original endpoint bounds]
 For the prescribed omissions and $1\le M\le21/20$, a factor with
-$T-W>C_0+C_1$ is either an ordinary $E_8$, with cost floors
+$T-W>C_0+C_1$ is either an ordinary $E_8$, with lower bounds on the costs
 $(8/9,2/3)$ and target $16/9$, or an ordinary $E_7$/modified
-$E_8$, with floors $(1/2,1)$ or $(1,1/2)$ and target $14/9$.
+$E_8$, with cost lower bounds $(1/2,1)$ or $(1,1/2)$ and target $14/9$.
 After such a factor is removed, the maximum residual loss is at
-most $20/9$ under ordered budgets $(10/9,4/3)$, and at most
+most $20/9$ under ordered endpoint bounds $(10/9,4/3)$, and at most
 $22/9$ under $(1,3/2)$ or $(3/2,1)$. The residual bounds permit
 at most one modified factor.
 \end{proposition}
 
-The classification is applied at the original budgets two:
-Lemma~\ref{fv:lem:full-budget-classical-unit} first excludes
-classical failures, and the exceptional proof checks every cheap
-grounded support, with all inverse cross terms and both
-omitted-node states. In particular its ordinary $E_7$ two-contact
-case requires four distinct ordered full-support keys. Only after
-this classification may the smaller residual budgets be used.
+The classification starts with the original upper bound of two at
+each endpoint. Lemma~\ref{fv:lem:full-budget-classical-unit} excludes
+classical factors. For exceptional factors, the calculation considers
+every support of sufficiently small cost, including all inverse-Gram
+cross terms and both choices for the omitted-node contact. The ordinary
+$E_7$ two-contact case requires four distinct ordered pairs of full
+supports. The smaller bounds for the remaining factors are used only
+after this classification.
 
-The residual proof is an ordered packing calculation. Every local
-domain is dominated by one of 28 records with no larger ordered
-cost floors, no smaller loss bound and the same modified flag.
-A recurrence maximizes the sum of recorded losses subject to
-each remaining endpoint budget and at most one modified record.
-Each record consumes at least $1/2$ of total budget, so this
-recursion has finite depth. FV4 supplies the domination proof,
-continuous support certificates and every recurrence inequality
-giving the stated maxima. The records are necessary envelopes,
-not asserted simultaneous geometric realizations.
+The remaining calculation uses 28 triples, each consisting of two
+lower bounds for the endpoint costs and an upper bound for the loss.
+Every permitted contact configuration is bounded by one of these
+triples, with its ordinary or modified status unchanged. A recurrence
+maximizes the sum of the losses subject to the two remaining cost
+bounds and the allowance of at most one modified factor. Each triple
+has total cost at least $1/2$, so the recurrence has finite depth.
+FV4 proves the local bounds for continuous contact parameters and
+every inequality in the recurrence. The triples give an upper bound;
+they need not be simultaneously realized by cusp factors.
 
 If no factor fails, summing its coefficient-one inequalities
 bounds the total loss by four. Otherwise an $E_8$ failure leaves
@@ -1014,19 +1153,19 @@ most $20/9$ again sum to four. The other failures give
 $14/9+22/9=4$. All further failures belong to the residual
 calculation. Even if the removed factor was modified, permitting
 one modified residual factor only increases the bound. This proves
-the first line of~\eqref{fv:eq:two-range} without assuming a
-residual budget before the first failure.
+the first line of~\eqref{fv:eq:two-range}. The reduced endpoint
+bounds have been used only after selecting a failing factor.
 
 \paragraph{The other height range.}
-FV4 also proves, for the same omissions and the full actual
-contact domain,
+For the same omissions and every allowed contact configuration,
+FV4 proves
 \[
  W+\frac43(C_0+C_1)\ge T.
 \]
 For $B,C,D$ the coordinate coefficient-one proof already uses
 only that both heights are at least one. For $A$, write
 $C=C_0+C_1$. If $C\ge3T/4$, nonnegativity of $W$ suffices.
-Below that threshold the contact gap and original budgets
+Below that threshold the contact gap and the original endpoint bounds
 restrict the relevant cyclic distances to one and two; in the
 remaining range polarization leaves the nonnegative margin
 $d(m-4d-3\varepsilon)/(3m)$. The small orders and exceptional
@@ -1039,15 +1178,15 @@ using~\eqref{fv:eq:two-budgets} proves the second line of
 
 \subsubsection{A narrow facet without a cusp}
 
-The alternative is a compact facet. We use its actual ambient
-faces, without assuming its induced angles are Coxeter. A compact
+If the facet has no cusp, it is compact. Its faces are faces
+of the original polytope, but its induced angles need not be Coxeter. A compact
 two-face has positive-definite corner diagrams. For a triangle,
 a minimal indefinite star contains all three black nodes and at
 most seven whites. A spanning tree joining the marks supplies
 two distinct corner paths of length at most eight. For a
 quadrilateral, the whites with either opposite pair are indefinite:
-a positive or affine block would give an actual finite or ideal
-intersection of the opposite sides. Minimal opposite cores each
+a positive-definite or affine block would force the opposite sides
+to meet at a finite or ideal point. Minimal opposite cores each
 have at most eight whites and cannot be orthogonal. A shortest
 path in their overlapping or adjacent union therefore joins
 consecutive black sides through at most 17 edges. The complete
@@ -1088,7 +1227,7 @@ $n\ge59$.
 \end{proposition}
 \begin{proof}
 The dimension-specific families exclude $59\le n\le163$. For
-$n\ge164$, the framing-wall and two-budget argument gives
+$n\ge164$, the framing-wall argument with the two endpoint bounds gives
 $-(x,y)\ge14$, contradicting narrowness, if the narrow facet has a cusp.
 If it has none, the compact-facet comparison already excludes $n\ge144$.
 These alternatives exhaust the facet supplied by the narrow-facet theorem.
@@ -1098,20 +1237,19 @@ Theorem~\ref{thm:main}(i).
 
 
 \section{The compact bound}\label{sec:compact}
-The compact argument turns the geometry at a farthest vertex into a
-Euclidean budget. Each whole irreducible component consumes part of one
-vector of squared norm less than one. The main difficulty is obtaining
-simultaneous lower bounds: pressures from several actual walls may share
-coordinates, and their best separate estimates cannot simply be added.
-We first prove the projection and reference-vector principles that handle
-this dependence, then explain the component reduction and the final
-whole-$D_{18}$ mechanism.
+The compact argument uses the orthogonal projections of one vector,
+associated with a farthest vertex, whose squared norm is less than one.
+We obtain lower bounds for the projections onto the irreducible components
+of the incident diagram. The main difficulty is to combine inequalities
+coming from different walls: they may involve the same coordinates, so
+their separately optimized estimates cannot simply be added. We prove
+the projection and reference-vector lemmas first, then reduce the possible
+component diagrams and treat the remaining vertex diagram $D_{18}$.
 
-Catalogue C1 supplies the complete component inventories and proper-row
-proofs, and C2 supplies the terminal whole-component and higher-rank cases.
-References with a prefix $B$ below denote exact numbered proofs in Part V
-of the pinned complete edition, called Addendum C. We retain these
-references at the points where their full cases enter the argument.
+The complete lists of component diagrams and the proofs for proper
+components are in C1 of Supplement C. The cases with a connected vertex diagram
+and the higher-dimensional exclusions are in C2. References beginning
+with $B$ below refer to Part V of Supplement C.
 
 \begin{theorem}[Compact dimension bound]\label{compact:thm:main}
 Every compact hyperbolic Coxeter polytope has dimension at most $17$.
@@ -1121,22 +1259,53 @@ Every compact hyperbolic Coxeter polytope has dimension at most $17$.
 \label{compact:sec:geometry}
 Use the hyperboloid model with Lorentz signature \((-+\cdots+)\).
 Every wall has an outward unit spacelike normal \(n\), and the polytope
-is given by \(\ip{r}{n}\leq0\). Distinct actual wall normals have
-nonpositive products. Fix a strict interior point \(z\), choose an
-actual vertex \(p\) farthest from \(z\), and write
+is given by \(\ip{r}{n}\leq0\). Distinct wall normals have
+nonpositive products. Fix a strict interior point \(z\), choose a vertex \(p\) farthest from \(z\), and write
  \begin{equation}
 \label{eq:original}z=E(p-x),\qquad E=-\ip{z}{p}>0,\qquad
  x\in p^\perp,\qquad \norm{x}^{2}=1-E^{-2}<1.
 \end{equation}
-The space \(p^\perp\) is Euclidean. The incident normals at \(p\) form
-a positive definite spherical diagram; compact acute simplicity
-implies that there are exactly \(n\) of them in dimension \(n\).
-The whole irreducible components $T$ have orthogonal projections with
+The space \(p^\perp\) is Euclidean. The incident normals at \(p\) form a positive definite spherical
+diagram. Since a compact Coxeter polytope is simple, exactly \(n\)
+facets meet at \(p\) in dimension \(n\).
+For each connected component $T$ of this diagram, let $x_T$ be the
+orthogonal projection of $x$ onto the span of its normals. Distinct
+components span orthogonal subspaces, so
 \begin{equation}\label{eq:energy}
  \sum_T e_T=\norm{x}^2<1,\qquad e_T=\norm{x_T}^2.
 \end{equation}
-We retain these original normals and this original choice of
- \(p,z,x,E\) throughout an energy argument.
+The normals and the choice of \(p,z,x,E\) remain fixed throughout
+each energy argument.
+
+\paragraph{Combining local inequalities.}
+In a given configuration we may group components and let $e_j$ denote
+the sum of their squared projection norms, using the same partition for
+all its inequalities. A local estimate gives
+$\sum_{j\in S_\ell}e_j\ge c_\ell$ under the geometric hypotheses of
+that configuration. Form the intersection graph with one vertex per
+estimate and an edge whenever two distinct supports meet. For an
+independent set $J$, nonnegativity and~\eqref{eq:energy} give
+\begin{equation}\label{eq:disjoint-certificate}
+ \sum_{\ell\in J}c_\ell
+ \le \sum_{\ell\in J}\sum_{j\in S_\ell}e_j
+ \le \sum_j e_j=\norm{x}^2<1 .
+\end{equation}
+Thus a selection of weight at least one excludes the configuration.
+A local theorem that rules out a configuration outright applies with
+all its wall and diagram hypotheses.
+
+The incident roots $n_1,\ldots,n_n$ will be called the original
+roots. The edge indexed by $i$ lies in all their walls except the
+$i$th. Its other endpoint lies on one further facet; we call that
+facet's wall the \emph{opposite wall of edge $i$}. The diagram there
+is obtained by replacing $n_i$ by its opposite wall normal.
+For any wall normal $c$ not incident to $p$, its contacts are
+$\beta_j=-\ip{c}{n_j}\ge0$. A contact is zero for orthogonal walls,
+$\cos(\pi/m)$ for Coxeter label $m$, 1 for parallel walls, and
+greater than 1 for ultraparallel walls. The last case is drawn as
+a dotted edge. We call a wall isolated if exactly one of its
+contacts with the original roots is nonzero. Isolation within a
+specified component allows contacts with other components.
 
 The function \(r\mapsto-\ip{z}{r}\) takes its maximum on a compact
 hyperbolic polytope at a vertex. Its restriction to a unit speed
@@ -1147,23 +1316,23 @@ passing to proper faces proves the assertion. Consequently
 \label{eq:allpoint}-\ip{z}{r}\leq E\quad\text{for every actual point }r\in P.
 \end{equation}
 At an adjacent vertex \(q\), write \(z=E_q(q-y)\).
-Equation~\eqref{eq:allpoint} gives a comparison factor \(E/E_q\),
-not a claim that \(q\) is farthest.
+The comparison at \(q\) therefore uses the factor \(E/E_q\) in
+\eqref{eq:allpoint}; \(q\) need not be farthest from \(z\).
 
 \subsubsection{Positive inverse matrices and feasible projections}
 Inverse positivity is Lemma~\ref{lem:positive}. We record its explicit
 projection formula in the coordinates used below.
 
-\begin{lemma}[An actual positive projection]
+\begin{lemma}[Projection to an intersection of walls]
 \label{compact:lem:projection}
-Let \(n_j\), \(j\in J\), be actual wall normals with positive
-definite Gram matrix \(B_J\), and let \(z\) be strict interior.
+Let \(n_j\), \(j\in J\), be wall normals with positive
+definite Gram matrix \(B_J\), and let \(z\) be a strict interior point.
 Put
  \[
  q_0=z-\sum_{i,j\in J}(B_J^{-1})_{ij}\ip{z}{n_j}n_i.
 \]
 Then \(q_0\) is future timelike, orthogonal to all selected walls,
-and has negative product with every unselected actual wall.
+and has negative product with every unselected wall.
 Its normalization is a point of the original polytope.
 \end{lemma}
 \begin{proof}
@@ -1177,36 +1346,35 @@ Moreover
    (\ip{z}{n_i})_{i\in J}<0.
 \]
 Since \(\ip{z}{q_0}=q_0^2<0\), it has future orientation.
-All original wall inequalities survive normalization.
-If fewer than \(n\) walls are selected this is a point on a face,
-not an asserted full-dimensional vertex.
+Normalization preserves all the wall inequalities of the original polytope.
+If fewer than \(n\) walls are selected, the resulting point lies on
+a face and need not be a vertex.
 \end{proof}
 The same sign check applies to positive combinations of actual
-normals below: selected products are calculated explicitly; every
-unknown original wall has nonpositive product with every summand.
+normals below: selected products are calculated explicitly; every remaining wall of the original polytope has nonpositive product with every summand.
 A nonzero feasible future null vector would give a point of the
 ideal boundary of \(P\), contradicting compactness. A positive
-affine Coxeter kernel on actual walls is an obstruction after its
+affine Coxeter kernel on walls is an obstruction after its
 future sign and all remaining wall products have been checked.
 
-\begin{lemma}[Future-point pressure]
+\begin{lemma}[Inequality from a feasible future point]
 \label{lem:pointpressure}Suppose \(U\in p^\perp\), \(\xi=A p-U\) is future timelike
 with \(\xi^2=-k<0\),
-and its normalization is feasible against every actual wall.
+and its normalization is feasible against every wall.
 Then the same original vector satisfies
  \[
  \ip{x}{U}\geq A-\sqrt{k}.
 \]
-At a different actual vertex \(q\), use the decomposition
- \(\xi=Aq-U\) with \(U\in q^\perp\). With all-point comparison
-factor \(\kappa\), the corresponding inequality is
+At a different vertex \(q\), use the decomposition
+\(z=E_q(q-y)\), \(\xi=Aq-U\), with \(U\in q^\perp\).
+If \(-\ip{z}{r}\le\kappa E_q\) for every \(r\in P\), the corresponding inequality is
  \(\ip{y}{U}\geq A-\kappa\sqrt{k}\).
 \end{lemma}
 \begin{proof}
-The spatial hypothesis gives \(A=-\ip{p}{\xi}>0\).
+Since the spatial part is orthogonal to the vertex, \(A=-\ip{p}{\xi}>0\).
 Apply \eqref{eq:allpoint} to \(\xi/\sqrt{k}\):
 \(-\ip{z}{\xi/\sqrt{k}}=E(A-\ip{x}{U})/\sqrt{k}\leq E\).
-The modified comparison is the identical calculation.
+The same calculation at the adjacent vertex gives the second inequality.
 \end{proof}
 For any Euclidean subspace $S\subset p^\perp$ containing $U$, let $x_S$
 be the orthogonal projection of $x$ onto $S$. If $U\ne0$, then
@@ -1215,28 +1383,29 @@ $\norm U^2=A^2-k$; Cauchy therefore gives
  \geq\frac{A-\sqrt{k}}{A+\sqrt{k}}.
 \end{equation}
 The case $U=0$ gives the same nonnegative bound directly.
-Normalize a future vector, not a spacelike correction.
-For a cap \(c=A p-v\), clear a positive definite old block \(J\):
+In applying this argument, the vector to be normalized must be future timelike.
+For a wall normal \(c=A p-v\), project orthogonally off a
+positive-definite block \(J\) of original roots:
 \[
  w=\sum_{i,j\in J}(B_J^{-1})_{ij}\beta_j n_i,\quad
  \beta_j=-\ip{c}{n_j}\geq0,\quad
  \eta=c+w,\quad \delta=\eta^2=1-\beta^TB_J^{-1}\beta.
 \]
 If \(\delta<0\), \(\eta\) is the future vector to normalize.
-If \(\delta>0\), the actual finite projection instead uses
+If \(\delta>0\), the finite projection instead uses
  \[
  p+\frac{A}{\delta}\eta,\qquad
  \left(p+\frac{A}{\delta}\eta\right)^2=-1-\frac{A^2}{\delta}.
 \]
 When its selected products are nonpositive, its positive
-coefficients check all unselected walls. The pressures are
+coefficients check all unselected walls. The resulting inequalities are
  \begin{equation}
 \label{eq:corepressure}\ip{x}{v-w}\geq A-\sqrt{-\delta},\qquad
  \ip{x}{v-w}\geq
  \frac{A}{1+\sqrt{\delta/(A^2+\delta)}}.
 \end{equation}
-Old normals lie in \(p^\perp\), so \(v-w\) denotes the spatial
-part of the corresponding displayed Lorentz vector.
+The original normals lie in \(p^\perp\), so \(v-w\) is the spatial
+part of the corresponding Lorentz vector.
 
 \subsubsection{Opposite walls and common components}
 Let \(B\) be the original incident Gram matrix, \(C=B^{-1}\), and
@@ -1244,7 +1413,7 @@ Let \(B\) be the original incident Gram matrix, \(C=B^{-1}\), and
  \omega_i=\sum_j C_{ij}n_j,\qquad
  d_i=C_{ii},\qquad u_i=\omega_i/\sqrt{d_i}.
 \]
-An actual opposite wall has normal
+An opposite wall has normal
  \[
  c=A p-v,\quad A>0,\quad
  v=\sum_i\beta_i\omega_i,\quad \beta_i=-\ip{c}{n_i}\geq0,\quad
@@ -1258,14 +1427,14 @@ the original farthest comparison gives
  \begin{equation}
 \label{eq:edge}\ip{x}{u_i}\geq\tanh(L_i/2).
 \end{equation}
-Whole-component projection energies sum to \(\norm{x}^2\).
+The projection energies of the connected components sum to \(\norm{x}^2\).
 
-\begin{proposition}[Reciprocal shadows; internal geometric interface]
-\label{prop:shadows}For an actual cap put \(T_i=(C\beta)_i/(A\sqrt{d_i})\).
+\begin{proposition}[Comparisons along adjacent edges]
+\label{prop:shadows}For a wall not incident to \(p\), put \(T_i=(C\beta)_i/(A\sqrt{d_i})\).
 If \(T_i>1\), it is the opposite wall of edge \(i\), and
  \(\tanh L_i=1/T_i\). If it is not that opposite wall, then
  \(\tanh L_i\geq T_i\). The value \(T_i=1\) is incompatible
-with a finite endpoint. For distinct actual opposite walls,
+with a finite endpoint. For distinct opposite walls,
 \begin{equation}\label{eq:shadow}\tanh L_i\,\tanh L_j\geq
  K_{ij},\qquad K_{ij}=C_{ij}/\sqrt{d_i d_j}.
 \end{equation}
@@ -1276,13 +1445,13 @@ The Schur identity says that
  \(C-C_{\cdot i}C_{i\cdot}/d_i\) vanishes on row and column \(i\);
 elsewhere it is the inverse of the retained old Gram matrix.
 It is entrywise nonnegative. Let \(d=Dp-\sum_j\gamma_j\omega_j\)
-be the actual opposite of edge \(i\), distinct from \(c\).
+be the opposite wall of edge \(i\), distinct from \(c\).
 Acuteness and the Schur identity give
  \[
  AD\geq\beta^TC\gamma
  \geq(C\beta)_i(C\gamma)_i/d_i.
 \]
-The actual endpoint equation is
+The endpoint equation is
  \(\tanh L_i=D\sqrt{d_i}/(C\gamma)_i\), so
  \(\tanh L_i\geq T_i\). If \(T_i>1\) this alternative is
 impossible, forcing \(c=d\); its endpoint equation gives
@@ -1290,8 +1459,7 @@ impossible, forcing \(c=d\); its endpoint equation gives
 If \(T_i=1\), the distinct alternative is impossible and the
 same-wall equation would give an ideal endpoint. This is
 excluded by compactness.
-For the pair inequality, first use the contacts of the actual
-opposite of \(i\) to get \(T_j\geq K_{ij}/\tanh L_i\);
+For the pair inequality, first use the contacts of the opposite wall of \(i\) to get \(T_j\geq K_{ij}/\tanh L_i\);
 the distinct alternative at edge \(j\) yields the assertion.
 
 Finally suppose the same wall closes orthogonal directions
@@ -1308,18 +1476,18 @@ But \eqref{eq:edge} makes this sum at least
 where \(\tau_i=\tanh(L_i/2)\). This contradiction proves
 the orthogonal assertion.
 \end{proof}
-The displayed pair inequality concerns full tangents, not
-half tangents.
-For an opposite wall, its retained foreign component can have
-at most one contact: two would make a cycle in its actual
-finite replacement. A positive foreign cost is
+The pair inequality is stated for the full tangents of the edge lengths.
+Consider an opposite wall of edge $i$ and a component not containing
+$n_i$. That component has at most one nonzero contact with the wall:
+two would make a cycle in the replacement diagram at the adjacent
+vertex. Its positive contribution to the squared spatial norm is
  \(q=\beta_j^2C_{jj}\geq1/4\). In a nontrivial component
  \(C_{jj}\geq4/3\), so the only cost below \(1/3\) is a
 simple \(3\)-contact on an \(A_1\), of cost \(1/4\).
 Moreover
  \begin{equation}\label{eq:foreigncost}q<A^2.
 \end{equation}
-Otherwise the actual reciprocal test would close that foreign
+Otherwise the reciprocal test would close that foreign
 direction too, violating the orthogonal assertion, with the
 equality case giving a null endpoint.
 Set \(F(t)=2t/(1+t^2)\). For unit directions of correlation \(k\)
@@ -1330,41 +1498,43 @@ in a component of energy at most \(e\), positive heights satisfy
 \end{equation}
 The second inequality follows from concavity of \(\log F\) on
  \((0,1)\). If its upper bound is smaller than \(K_{ij}\),
-Proposition~\ref{prop:shadows} forces a common actual opposite.
-Its finite-white extension or positive affine kernel then gives
-additional actual pressures.
+Proposition~\ref{prop:shadows} forces a common opposite wall.
+The positive definite extension or positive affine kernel associated
+with this wall then gives further inequalities.
 
 \subsection{Quadratic estimates from reference vectors}
 \label{compact:sec:references}
-The elementary estimate behind every certificate is
+The reference-vector method starts from the elementary inequality
  \begin{equation}
 \label{eq:square}\norm{x}^2\geq2\ip{x}{W}-\norm{W}^2.
 \end{equation}
-Every term in \(\ip{x}{W}\) must be justified.
-Write \(w=\sum_i b_iP_i\), \(b_i\geq0\), with actual pressures
- \(\ip{x}{P_i}>a_i\), and demand \(A_w=\sum_i b_i a_i\).
-For a new actual pressure \(\ip{x}{Z}\geq h\), choose
+To use this inequality, we need a lower bound for each term in \(\ip{x}{W}\).
+Write \(w=\sum_i b_iP_i\), \(b_i\geq0\), and suppose that
+ \(\ip{x}{P_i}>a_i\). Set \(A_w=\sum_i b_i a_i\).
+To incorporate a further inequality \(\ip{x}{Z}\geq h\), choose
  \[
  Q=Z-\sum_i t_iP_i,\qquad W=w+\mu Q.
 \]
-Before using pressures require \(\mu\geq0\) and check every
- \(b_i-\mu t_i\geq0\).
+We require \(\mu\geq0\) and
+ \(b_i-\mu t_i\geq0\) for every index. These conditions allow us to
+multiply the known inequalities by the coefficients of the new reference vector.
 Then
  \begin{equation}
 \label{eq:payment}\ip{x}{W}\geq A_w+\mu(h-\sum_i t_i a_i),\quad
  \norm{W}^2=\norm{w}^2+2\mu\ip{w}{Q}+\mu^2\norm{Q}^2.
 \end{equation}
-The available price \(b_i\) is individual to anchor \(i\).
-The first inequality is strict if some strictly constrained old
-anchor retains a positive coefficient, or if \(\mu>0\) and the
-new pressure is strict. For multiple corrections every new weight
-must be nonnegative; their combined debit at each anchor and all
-mutual cross terms must be retained.
+The coefficient subtracted at each index \(i\) must not exceed \(b_i\).
+The first inequality is strict if some old strict inequality retains
+a positive coefficient, or if \(\mu>0\) and the
+new inequality is strict. If several corrections are used, each new
+weight must be nonnegative. At each index, we subtract the sum of their
+coefficients, and in the norm we retain every cross term between corrections.
 
-For $P_i=e_1+\cdots+e_i$, increasing concave interpolation through
-$(0,0)$ and actual floors $\ip x{P_i}>f_i$ gives a reference with
+For an orthonormal basis $e_1,\ldots,e_r$, put
+$P_i=e_1+\cdots+e_i$. Increasing concave interpolation through
+$(0,0)$ and established lower bounds $\ip x{P_i}>f_i$ gives a reference with
 successive slopes as its coordinates. Its coefficients in the $P_i$ are nonnegative slope
-decreases, and its demand equals its square. Deleting a knot between intervals of lengths $a,b$ and slopes
+decreases, and the weighted lower bound equals its squared norm. Deleting a knot between intervals of lengths $a,b$ and slopes
 $s_1,s_2$ loses $ab(s_1-s_2)^2/(a+b)$. For unit adjacent
 spacings this is half the squared slope difference. For the
 $\sqrt i-\mathrm{constant}$ floors at $i\ge5$, such a unit-neighbor
@@ -1372,13 +1542,17 @@ loss is $<1/3200$; nonadjacent omissions have disjoint intervals
 and their losses add. End omissions use their exact chord costs.
 An omitted floor has coefficient zero.
 
-References are Euclidean vectors: actual feasible points prove the pressures, and nonnegative coefficients combine them in \eqref{eq:square}.
+References are Euclidean vectors: feasible points give the inequalities, which are combined with nonnegative coefficients in \eqref{eq:square}.
 
 \subsection{Component estimates}
 \label{compact:sec:components}
-\subsubsection{Ordinary components and exceptional actual defects}
+\subsubsection{Small components and their exceptional configurations}
 All bounds below concern the same original projection, with
-arbitrary finite spectators.
+arbitrary finite components outside the selected component.
+Call an $A_1$ edge of length $L$ short when $\tanh^2L<1/3$.
+The exceptional configurations $I,J,N_7,O_7$ are described just
+after the table; \emph{ordinary} means that the component is not
+part of one of these configurations.
 \begin{center}\small
 \begin{tabular}{ll@{\qquad}ll}
 \toprule
@@ -1393,17 +1567,17 @@ ordinary \(I_2(m),m\geq4\)&\(1/7\)&\(A_3\)&\(1/4\)\\
 \(E_6,E_7,E_8\)&\(9/20,\ 5/9,\ 2/3\)&&\\ \bottomrule
 \end{tabular}
 \end{center}
-An actual isolated dotted short \(A_1\) is denoted \(I\).
+An isolated dotted short \(A_1\) is denoted \(I\).
 A second short-wall profile \(J\) uses two old \(A_1\) factors
 whose joint energy exceeds \(.34\).
-The two typed rank-two exceptions, each of energy \(>.09\), are
+The two exceptional rank-two configurations, each of energy \(>.09\), are
  \[
- N_7=(\text{old }A_2,\ \text{new isolated native }7),\qquad
- O_7=(\text{old }I_2(7),\ \text{new isolated native }3).
+ N_7=(\text{old }A_2,\ \text{new isolated label }7),\qquad
+ O_7=(\text{old }I_2(7),\ \text{new isolated label }3).
 \]
 A bare \(I_2(7)\) is not automatically \(O_7\).
-There is at most one short \(I/J\) profile or one typed exception;
-they do not coexist. Acuteness of their actual isolated walls
+There is at most one short \(I/J\) profile or one exceptional rank-two configuration;
+they do not coexist. Acuteness of their isolated walls
 is essential: two on orthogonal supports would have product
  \(-\sqrt{h_1h_2}\) strictly between \(-1/2\) and \(0\).
 Appendix~B.1 proves the endpoint estimates,
@@ -1416,31 +1590,31 @@ Useful joint bounds, counting \(I\) only once, are
  I+T_2>21/100,\quad I+T_3>2/7.
 \end{equation}
 Here \(T_j\) is ordinary irreducible of rank \(j\).
-Both typed exceptions force another \(T_2\) to cost \(>1/5\).
+Both exceptional rank-two configurations force another \(T_2\) to cost \(>1/5\).
 Another \(A_1\) costs \(>1/5\) beside \(N_7\) and \(>2/15\)
 beside \(O_7\). For the latter, isolated height
  \(h=\tfrac14\csc^2(\pi/7)-1<1/3\) gives squared full tangent
 greater than \(3/7\). Squared half tangent exceeds \(2/15\),
 since \(4(2/15)/(1+2/15)^2=120/289<3/7\).
-The complete contact and defect proofs, including the actual-wall
+The complete contact and defect proofs, including the wall
 height constraints behind \eqref{compact:eq:joint}, are given in
 Appendix~B.1. The uniform actual \(B/D\) floor
 is proved in Appendix~B.2.
 
 \subsubsection{Common-wall forcing and the short defects}
-For the following small-component calculations, let $T$ be the actual
-whole component, $C_T=B_T^{-1}$ its inverse Gram matrix, and $\beta_T$
-the cap's contact vector on $T$. Write
+For the following small-component calculations, let $T$ be a connected
+component of the original vertex diagram, $C_T=B_T^{-1}$ its inverse
+Gram matrix, and $\beta_T$ the opposite wall's contact vector on $T$. Write
 \[
  q=\beta_T^TC_T\beta_T,\qquad Q=\sum_{U\ne T}\beta_U^TC_U\beta_U,
  \qquad h=A^2=q+Q-1>0.
 \]
-Thus $q$ denotes the own-component cost and $Q$ the full foreign cost.
+Thus $q$ denotes the contribution from the selected component and $Q$ the full foreign cost.
 
 \begin{lemma}[Common-wall forcing and isolation]\label{compact:app:lem:ordinaryforcing}
 Suppose the energy of a component is at most $e$, with $0\le e<1$. A pair for which
 the right side of \eqref{eq:pairupper} is below $K_{ij}$ has one
-actual opposite. If one wall closes every direction of the component,
+opposite wall. If one wall closes every direction of the component,
 then, with $v_i=(C\beta)_i/\sqrt{d_i}$ and
  $R_e^2=4e/(1+e)^2$,
 \begin{equation}\label{compact:app:eq:commoncost}
@@ -1451,19 +1625,18 @@ every direction can have multiple contacts only at the two endpoints;
 in a $D_4$ star it has at most one.
 \end{lemma}
 \begin{proof}
-The first assertion is \eqref{eq:pairupper}. For a closed direction,
+The first assertion follows from \eqref{eq:pairupper}. For a closed direction,
 $\tanh L_i=A/v_i$ and $\tau_i^2\le e$, which gives
 \eqref{compact:app:eq:commoncost}. Every nonzero foreign cost is at least $1/4$
 and is strictly below $h$ by \eqref{eq:foreigncost}; hence the isolation
 assertion. If the old path between two contacts omits a direction
-closed by the wall, deleting that direction leaves a cycle in an
-actual finite replacement. This is impossible. The same argument
+closed by the wall, deleting that direction leaves a cycle in a replacement diagram at the adjacent vertex. This is impossible. The same argument
 applies to every two contacts in a $D_4$ star. Finally, a single-contact
-own cost $q=1$ gives an affine principal set, impossible even in the
-presence of further spectators.
+contribution from the selected component $q=1$ gives an affine principal set, impossible even in the
+presence of other connected components of the vertex diagram.
 \end{proof}
 
-\subsubsection{The short directions and their exact debits}
+\subsubsection{Short directions and their energy bounds}
 
 Call an $A_1$ direction short when $\tanh^2L<1/3$.
 For a short $A_1$ opposite put $b=\beta^2$, $h=A^2$, and let $Q$
@@ -1485,18 +1658,18 @@ For $J$, the heavy edge contributes more than $A/2$ to
  $x\cdot v$. The light shadow contributes at least
  $A(1-\sqrt{1-1/(4h)})$; this is at least $A/2$ if $h\le1/3$.
 Strict \eqref{eq:actualinterior} therefore gives the asserted lower bound.
-Native acuteness excludes two short walls. Indeed their height
+The restrictions on Coxeter inner products exclude two short walls. Indeed their height
 product is below $1/2$, so their product must be zero. Disjoint
 supports give a negative product, heavy overlaps give a spatial
 product above $1/2$, and a sole light/light overlap of two $J$ walls
 gives $1/4$, below their height product. None is zero. A $J$ heavy
 direction has $\tanh^2L>4/13$, hence energy $>9/100$; its light
 direction has $\tanh^2L>2/3>16/25$, hence energy $>1/4$.
-Thus $J$ funds both $A_1$ factors above their combined ordinary
-baseline $2/10$. Every nonshort direction pays at least
+Thus the two $A_1$ factors in $J$ contribute more than their combined
+ordinary lower bound $2/10$. Every nonshort direction contributes at least
  $5-2\sqrt6>1/10$, since $\sqrt6<49/20$. We may conservatively
-discard the one short direction, but only the isolated type $I$
-can create an unfunded debit.
+omit the contribution of the one short direction. Only the isolated
+type $I$ can reduce the total below the ordinary lower bound.
 
 The rank-two exceptions are
  \begin{equation}\label{compact:app:eq:defects}
@@ -1507,8 +1680,10 @@ I_2(7)/3 & (1/4)\csc^2(\pi/7)-1\in(0,1/3) & >9/100.
 \end{array}
 \end{equation}
 Their spatial supports lie entirely in their own blocks.
-Two defects in different blocks, or a defect and a short $A_1$,
-would have actual wall product $-\sqrt{h_1h_2}\in(-1/2,0)$.
+For each of two such wall normals, write $h_j=A_j^2$ for the
+square of its time coefficient. Two defects in different blocks,
+or a defect and a short $A_1$,
+would have wall product $-\sqrt{h_1h_2}\in(-1/2,0)$.
 That interval is forbidden: distinct acute unit walls have product
  $0$ or at most $-1/2$. Therefore
  \begin{equation}\label{compact:app:eq:debits}
@@ -1523,12 +1698,14 @@ For \(A_r\), use the zero-sum subspace of \(\R^{r+1}\) with roots
  \[
  C_{ij}=\frac{2\min(i,j)(r+1-\max(i,j))}{r+1}.
 \]
-A finite-white classification of actual opposite walls gives
-strong dual floors except for a short list of literal helper caps.
-Adjacent weak helpers are excluded using their actual mutual
-product and a positive two-cap projection. Concave interpolation
-uses only strong floors; helper pressures are paid at surviving
-anchors. The small end variance yields stronger component bounds:
+A classification of positive definite replacement diagrams of opposite walls gives
+lower bounds for $\ip{x}{\omega_i}$ except for a short list of
+opposite walls with an additional contact to a retained original root.
+The case analysis excludes exceptions at adjacent indices by using
+the product of their wall normals and a feasible projection involving
+both walls. Concave interpolation combines the resulting inequalities
+with nonnegative coefficients. Further inequalities at the ends of
+the chain give the component bounds
 \[
 \begin{array}{c|ccccc}
 r&r\geq7&r\geq8&r\geq13&16&17\\ \hline
@@ -1537,52 +1714,53 @@ e(A_r)>&1/2&4/7&5/7&199/250&6/7
 \qquad e(A_{18})>91/100.
 \]
 Later local refinements give \(e(A_{12})>13/20\) and
- \(e(A_{15})>413/500\), uniformly with arbitrary spectators.
-The shared actual feet, common-pair inventories, uniform
+ \(e(A_{15})>413/500\), uniformly with arbitrary other components.
+The feasible projections, classifications of common opposite walls, uniform
  \(1/2,4/7,5/7\) bounds, and the \(N=17,18,19\) central-window
-and paid-reference arguments are proved in Appendix~B.3.
-The newer \(A_{16}>.86\) proof in particular implies the older
- \(.796\) bound without requiring its separate historical reference.
-The fresh smaller-rank proofs are in Sections~B.4.5
-and~B.4.4. Their full native-cosine inventories and
-individual actual-helper payments are given there.
+and reference-vector arguments with nonnegative coefficients are proved in Appendix~B.3.
+The bound $e(A_{16})>.86$ in that appendix also implies the
+$199/250=.796$ bound displayed above.
+The proofs at the smaller ranks are in Sections~B.4.5
+and~B.4.4. Their full lists of Coxeter angles and
+individual coefficients used for the helper inequalities are given there.
 
-\subsubsection[The common B/D prefix branch]{The common \(B/D\) prefix branch}
+\subsubsection[The common initial coordinates of B/D]{The common initial coordinates of \(B/D\)}
 For \(B_r\), use long roots \((e_i-e_{i+1})/\sqrt2\), \(i<r\),
 and short root \(e_r\). For \(D_r\), use the long chain and the
 fork root \((e_{r-1}+e_r)/\sqrt2\). On a long initial segment,
 \(\omega_i=\sqrt2P_i\), \(C_{ij}=2\min(i,j)\).
 In type \(D\), \(x_1>\cdots>x_{r-1}>|x_r|\); the last
 coordinate is signed and the forks are distinct actual duals.
-\begin{proposition}[Generic prefix theorem]
+\begin{proposition}[Partial-sum estimates]
 \label{compact:prop:prefix}
-Let \(6\leq M\leq16\). Suppose an actual component is \(B_r\),
+Let \(6\leq M\leq16\). Suppose a component is \(B_r\),
 \(r\geq M+5\), or \(D_r\), \(r\geq M+6\). Put
  \[
  f_i=\sqrt i-\frac{61}{100\sqrt2},\quad
  E_M=\frac{f_5^2}{5}+\sum_{i=5}^{M-1}(\sqrt{i+1}-\sqrt i)^2,
  \quad H_M=\left\lfloor\frac{M-5}{2}\right\rfloor.
 \]
-With arbitrary finite spectators,
+With arbitrary finite components outside the selected component,
 \(\sum_{j=1}^{M+1}x_j^2>E_M-H_M/3200\).
 \end{proposition}
 \begin{proof}
-Appendix~B.5 proves that a weak site
- \(5\leq i\leq M+1\) has a pure cap
+Put $S_i=\ip{x}{P_i}$. In this proof, call $i$ strong if
+$S_i>f_i$ and weak otherwise. Appendix~B.5 proves that the opposite
+wall at a weak index $5\leq i\leq M+1$ has spatial part
  \[
  v=\gamma\omega_i+\omega_1/2,\quad
  A^2=2i\gamma^2+2\gamma-\tfrac12,\quad
  101/125<\gamma<6/5,
 \]
-with own label \(5\), finite label at least \(7\), or dotted own
-contact, and no spectator contact. Actual weak sites are
-nonadjacent. This is proved at these ranks, not transferred from
-a whole-component exclusion.
+with label 5 or a finite label at least 7 at the removed node, or
+a dotted contact there, and no contact with any other component.
+Weak indices are nonadjacent. Appendix~B.5 proves this for the
+stated component ranks with arbitrary other components present.
 If \(5\) is strong, choose a strong \(K=M\) or \(M+1\).
-Interpolate through actual strong knots. Each missing internal
+Interpolate through strong knots. Each missing internal
 floor loses \(<1/3200\); at \(K=M+1\) the extra increment
  \((\sqrt{M+1}-\sqrt M)^2>1/(4M+2)\geq1/66\)
-pays the possible extra omission.
+is greater than the loss from the possible extra omission.
 
 If \(5\) is weak, the first-six-root point table in
 Appendix~B.5 gives \(x_1>.5965\), and \(6\) is strong, with
@@ -1600,20 +1778,20 @@ in \((1/8,1/5)\), so their variance is at most
 Thus \(L_M-E_M>.76-.7-9/640>0\), directly also at \(M=6\).
 This proves the weak-\(5\) branch without first assuming strong \(5\).
 \end{proof}
-Appendix~B.5 supplies the complete
-finite-white inventory, zero-own repair, actual two-cap
-nonadjacency, all four weak-\(5\) pressures and continuous
-seals, with every spectator retained. Its original rank
-inequalities are part of the theorem. A short-tail continuation
-at an excluded rank still requires its own new local proof.
+Appendix~B.5 classifies the positive definite replacement diagrams,
+treats zero contact at the removed node separately, proves nonadjacency
+using the two caps, and establishes the four weak-\(5\) inequalities
+throughout their parameter intervals. All other components are retained
+throughout. The theorem applies only under its stated rank inequalities;
+shorter terminal diagrams require separate local proofs.
 
 \subsection{The remaining spherical diagrams}
 \label{compact:sec:forests}
-\begin{proposition}[Compact rank cover and its consumers]
+\begin{proposition}[Possible rank-eighteen diagrams and their exclusions]
 \label{prop:compactcover}
 At an original farthest vertex of a compact Coxeter polytope of dimension
-$18$, the complete necessary cover is the one displayed below. Its
-proper-component rows and its whole $A_{18}$ and $B_{18}$ rows are
+$18$, its incident diagram is one of those displayed below. The rows
+with several components, and the single-component rows $A_{18}$ and $B_{18}$, are
 excluded by the indicated case proofs. The higher-dimensional exclusions
 are separate statements at their actual ranks.
 \end{proposition}
@@ -1621,12 +1799,12 @@ The accounting leading to the cover is given below, followed by exact
 locations of the longer row proofs. None of the retained rows asserts a
 realized polytope.
 
-\subsubsection[A fresh cover in exact dimension 18]{A fresh cover in exact dimension \(18\)}
+\subsubsection[A classification in exact dimension 18]{A classification in exact dimension \(18\)}
 Call \(A_r\), \(r\geq7\), or \(B_r,D_r\), \(r\geq9\),
 dominant. Each costs \(>1/2\), so at most one is possible.
 With none the ordinary rank-over-\(14\) baseline, even allowing
 the unique defect, exceeds \(1\). Exactly one is therefore present.
-The fresh total-rank-\(18\) necessary cover is:
+The total-rank-\(18\) necessary cover is:
 \begin{center}\small
 \begin{tabular}{p{.14\linewidth}p{.75\linewidth}}
 \toprule
@@ -1646,16 +1824,16 @@ Dominant&All retained spectator alternatives\\ \midrule
 \end{center}
 Here ordinary \(T_2=I_2(m)\), \(m\geq3\), and
  \(T_4\in\{A_4,B_4,D_4,F_4,H_4\}\).
-\(H_4\) and native \(5\) are not discarded by field arguments.
+\(H_4\) and label \(5\) are not discarded by field arguments.
 
 
 The reduction uses a finite rank-partition argument, with each energy
-bound valid at its actual component rank and with arbitrary spectators.
+bound valid at its component rank and with arbitrary spectators.
 For example, $A_8,\ldots,A_{11}$ cost more than $4/7$ and leave enough
-ordinary spectator ranks to exceed the common budget. A single short or
-typed defect is counted once through the joint bounds, rather than being
+ordinary spectator ranks to exceed the common bound. A single short or
+exceptional configuration is counted once through the joint bounds, rather than being
 repeated in overlapping sums. The $B/D$ ranks require their own short-tail
-inventories before a generic prefix estimate can be extended to them.
+inventories before a generic partial-sum estimate can be extended to them.
 These are the distinctions enforced by the full C1 forest proof.
 
 The first retained rows illustrate how a strengthened component theorem
@@ -1668,9 +1846,9 @@ is used without changing the forest domain:
 The $413/500$ bound likewise closes every $A_{15}$ row: ordinary total
 rank three costs $>17/70$, $I+T_2>.21$, and the $O_7+A_1$ row exceeds
 $787/750$. The remaining $A_{16},A_{17},B_{16},B_{17},D_{16},D_{17}$
-rows have the complete spectator-specific consumers in Addendum C,
-Sections B.3.5 and B.10.1--B.10.6. Whole $A_{18}$ and whole $B_{18}$
-are treated in B.7 and B.8. Those proofs include the zero-own, finite,
+rows have the complete arguments for each spectator configuration in Supplement C,
+Sections B.3.5 and B.10.1--B.10.6. The diagrams $A_{18}$ and $B_{18}$
+are treated in B.7 and B.8. Those proofs include the zero contact at the removed node, finite,
 parallel and continuous dotted alternatives and all additional walls;
 the finite cover itself does not exclude a retained row.
 
@@ -1678,24 +1856,24 @@ the finite cover itself does not exclude a retained row.
 \label{compact:thm:tail}
 No compact hyperbolic Coxeter polytope has dimension at least $19$.
 \end{theorem}
-Theorem~\ref{compact:thm:tail} is the conjunction of the actual-rank
-exclusions $19,\ldots,29$ in Addendum C, B.11--B.14, and Vinberg's
-published ceiling $29$ above that range. In rank $19$ the whole
-$A_{19},B_{19},D_{19}$ cases have distinct endpoint and head proofs.
-C2 identifies their complete composition in B.14.22. This is independent
+Theorem~\ref{compact:thm:tail} is the conjunction of the exclusions proved at each stated rank $19,\ldots,29$ in Supplement C, B.11--B.14, and Vinberg's
+published ceiling $29$ above that range. In rank $19$, incident
+diagrams of type $A_{19},B_{19},D_{19}$ have distinct endpoint and head proofs.
+C2 identifies the conclusion of these cases in B.14.22. This is independent
 of the exclusion of rank $18$; it does not infer a Coxeter structure on
 an arbitrary face or delete a root from another rank's cover.
 
-\subsection[The final whole-D18 geometry]{The final whole-$D_{18}$ geometry}
+\subsection[The final D18 diagram]{The final $D_{18}$ diagram}
 \label{compact:sec:d18-setup}
 \begin{proposition}\label{prop:d18}
-An original farthest vertex cannot have whole incident diagram $D_{18}$.
+An original farthest vertex cannot have incident diagram $D_{18}$.
 \end{proposition}
-The component cover and C1's complete row consumers leave this case.
-We give the continuous dotted-head and near/far mechanism, stating the
-remaining local inventory and pair exclusions from C2 exactly where used.
-We treat the final dotted-head case using the complete inventory
-proved in Appendix~B.9.
+The component cover and C1's complete case arguments leave this case.
+We treat the remaining continuous family of dotted contacts at the
+long endpoint using the complete classification in Appendix~B.9.
+The argument below bounds the two fork edges and excludes the
+near-three/far-three pair. We identify the proofs in C2 for the
+remaining endpoint configurations where they are used.
 Keep the original \(p,z,x\) and use actual old roots
  \[
  n_i=(e_i-e_{i+1})/\sqrt2\quad(1\leq i\leq17),\qquad
@@ -1714,27 +1892,39 @@ In particular \(x_{18}\) is signed and
 \label{compact:eq:d18floors}
  S_i=\ip{x}{P_i},\qquad f_i=\sqrt i-\frac{.58}{\sqrt2}.
 \end{equation}
-All terminating decimals in this paper denote exact rational numbers.
-
-The head is the actual opposite wall of the long-end edge \(1\).
+The head is the opposite wall of the long-end edge \(1\).
 Section~B.9.1 proves that its normal is
  \[
  H=A_Hp-\eta\Omega_1,\qquad A_H^2=2\eta^2-1>0.
 \]
-The same section gives the complete own-contact list.
-Sections~B.9.8 and~B.9.9 prove
-the strong terminal floor \(S_{16}>f_{16}\), its funded reference
-append and the complete fork-role list. The finite-head cases close
+The same section gives the complete list of contacts at the removed node.
+For the bounds $f_i$ in~\eqref{compact:eq:d18floors}, call $i$ strong
+when $S_i>f_i$ and weak otherwise. Sections~B.9.8 and~B.9.9 prove
+the strong terminal floor \(S_{16}>f_{16}\), extend the reference vector to this terminal index with nonnegative coefficients, and list all fork configurations. The finite-head cases close
 in Section~B.9.22.
 We treat every dotted head \(\eta>1\) without a parameter cutoff.
+The names for the remaining fork configurations specify the spatial
+part $v$ of a normal $c=Ap-v$. If $f$ is the removed fork and $o$
+is the other fork, they are
+\[
+\begin{array}{c|c}
+\text{isolated}&\gamma\Omega_f\\
+\text{near-three}&\gamma\Omega_f+\Omega_o/2\\
+\text{far-three}&\gamma\Omega_f+\Omega_1/2\\
+\text{far-next-three}&\gamma\Omega_f+\Omega_2/2.
+\end{array}
+\]
+Thus ``three'' denotes the additional Coxeter label 3; ``near''
+and ``far'' distinguish the ends of the path remaining after $f$
+is removed. All contacts not displayed are zero. The classification
+in B.9.9 derives this list from the full list of spherical extensions.
 
 Appendix~B.9 proves these earlier inputs in
-geometric dependency order: actual head isolation, the fresh threshold
+geometric dependency order: head isolation, the revised threshold
 window, strong \(16\), finite-head closure and the every-head pair
-exclusions. In particular it proves the changed-threshold strong-site
-statements afresh rather than inheriting them unconditionally.
+exclusions. In particular it proves the changed-threshold strong-site statements directly rather than inheriting them unconditionally.
 
-\subsubsection{A future point valid for every dotted head}
+\subsubsection{A feasible point for every dotted head}
 
 Put \(u=\eta^{-2}\in(0,1)\), and consider
  \[
@@ -1743,7 +1933,7 @@ Put \(u=\eta^{-2}\in(0,1)\), and consider
 This is a positive combination of two actual normals.
 Its products with \(H,n_1\) are respectively \(0\) and
  \(-\eta+1/\eta<0\), and \(\Xi^2=-(1-u)<0\).
-Its time is \(A_H>0\). Every other actual wall has nonpositive
+Its time coordinate is \(A_H>0\). Every other wall has nonpositive
 product with each summand. Hence its normalization is an actual
 future point of the original polytope, with no unknown wall
 omitted. Lemma~\ref{lem:pointpressure} gives
@@ -1758,7 +1948,7 @@ is \(Z_u\). We will use
  \[
  \sum_j(Z_u)_j=1,\qquad R(u)=\norm{Z_u}^2=1-u+u^2/2.
 \]
-Equation~\eqref{compact:eq:headpoint} is a point pressure, not an
+Equation~\eqref{compact:eq:headpoint} is a point inequality, not an
 energy lower bound, and is valid on the entire open interval.
 
 
@@ -1766,23 +1956,23 @@ energy lower bound, and is valid on the entire open interval.
 The complete changed-threshold inventory (C2, B.9.2) leaves four initial
 rows: strong $5$; an isolated dotted weak $5$ followed by strong $J=6$
 or $7$; or a pure far-left-three helper at $5$. All other initial roles
-are strong or already excluded by actual positive cores. The reference
+are strong or already excluded by positive combinations of wall normals. The reference
 lemmas B.9.4, B.9.8 and B.9.20 give the following quantified data.
 
-Their common conclusion is the following reference contract: after
-incorporating the actual head pressure, each initial row has one positive
-pressure decomposition $x\cdot W>A_W$ such that
+In each case, the inequality from the head can be combined with the
+partial-sum inequalities using nonnegative coefficients. This gives a reference
+vector satisfying $x\cdot W>A_W$ and
 \begin{equation}\label{compact:eq:uniformcontract}
  2A_W-\norm W^2>.992,\quad
  \operatorname{supp}W\subset\{1,\ldots,16\},\quad
  W\cdot P_{16}=f_{16},\quad \beta_{16}>.127\ \hbox{unused}.
 \end{equation}
-Here $A_W$ is the sum of its funded lower pressures; $\beta_{16}$ is the
-retained individual coefficient of $P_{16}$. In particular the contract
-retains the available endpoint price, not merely a norm bound. The
-missing knots have coefficient zero, and all their chord losses are
-included before any price is asserted. This is C2's uniform reference
-lemma, using B.9.4, B.9.8 and B.9.20 together with Part II,
+Here $A_W$ is the weighted sum of the lower bounds used in the
+construction, and $\beta_{16}$ is the remaining coefficient of $P_{16}$.
+We will need this coefficient as well as the norm estimate. Omitted knots
+have coefficient zero, and the estimates include the corresponding chord
+losses. These assertions are proved in C2, B.9.4, B.9.8 and B.9.20,
+together with Part II,
 ``Bounds for the head and fork edges''.
 
 In the strong-five row its unheaded reference $w$ is flat on the first
@@ -1795,9 +1985,10 @@ It already has the endpoint sum and unused endpoint coefficient in
 \eqref{compact:eq:uniformcontract}. Put $Q_H=Z_u-P_5/5$.
 Then $w\cdot Q_H=0$ and $\norm{Q_H}^2=R(u)-1/5$.
 
-Here is a complete example of the subsequent funding calculation.
+We give the coefficient calculation explicitly in this case.
 In the strong-five row choose weight $\mu=.33$ on $Q_H$.
-The debit $.33/5=.066$ fits the individual price $.151$, and
+The coefficient subtracted at $P_5$ is $.33/5=.066$, less than its
+available coefficient $.151$, and
 $w\cdot Q_H=0$. Hence one reference gives
 \[
  2A_{w+.33Q_H}-\norm{w+.33Q_H}^2>F(u):=.7372668+.66h(u)-.1089R(u).
@@ -1821,22 +2012,23 @@ square therefore give
  F(u)>.9956502-\frac{.0008^2}{1.4}>.99564
  \qquad(0<u<1).
 \]
-This seals the entire dotted-head interval, without a sampled minimum.
+Thus the bound holds throughout the dotted-head interval.
 
-The other three rows use the same funding principle. The isolated-five
-rows spend the combined head and isolated-foot debit at their surviving
-$P_J$ anchor and retain the mutual cross term. The helper row pays two
-separate anchors; replacing them by one pooled price would be invalid.
-Their exact coefficients, raw reference losses and continuous scalar
-seals are the remaining parts of the uniform reference lemma in C2.
+The other three cases use the same coefficient calculation. In the
+isolated-five cases, both the head correction and the isolated-foot
+correction subtract from the coefficient of $P_J$, and their mutual cross
+term is retained. The helper case uses two different anchors, whose
+coefficients must be checked separately. The exact coefficients, losses
+from the initial reference vector and scalar bounds on the full intervals
+are proved in the remaining parts of the uniform reference-vector lemma in C2.
 All corrections have sum zero and support at most $7$, so the terminal
 coefficient in~\eqref{compact:eq:uniformcontract} is still available for
-either genuine fork. We now use the quantified contract in all four rows.
+either fork. We now apply these estimates in all four cases.
 
 \subsubsection{Both signed fork directions}
 \label{compact:subsec:forkheight}
-Let \(\Delta=S_{16}-f_{16}\geq0\). The pressure decomposition
-of \(W\) keeps its original terminal coefficient. Therefore
+Let \(\Delta=S_{16}-f_{16}\geq0\). The expression for \(W\) as a nonnegative linear combination retains
+its original terminal coefficient. Therefore
  \(\ip{x}{W}>A_W+\beta_{16}\Delta\), and the same norm identity
 gives
  \begin{equation}
@@ -1850,7 +2042,7 @@ The two true unit fork duals are
    =\frac{P_{17}\pm e_{18}}{\sqrt{18}},
  \qquad f=17,18.
 \]
-For either actual fork height,
+For either fork height,
 \begin{align}
 \label{compact:eq:truefork}
  t_f:=\ip{x}{\Omega_f/3}
@@ -1859,13 +2051,13 @@ For either actual fork height,
 \end{align}
 The numerator decreases with \(\Delta\): its derivative is
  \(1-.254/\sqrt{.016-.508\Delta}<0\) on its nonempty domain.
-The endpoint is handled by continuity. The seals are
+The endpoint follows by continuity. For the numerical bounds we use
  \(f_{16}<3.59\), \(\sqrt{.016}<.1265\),
 \(\sqrt{18}>4.2426\), and
  \(.876\cdot4.2426=3.7165176>3.7165\).
 No absolute value has replaced the signed last coordinate.
 
-For an actual fork edge with distance cosine \(C\),
+For a fork edge with distance cosine \(C\),
 \eqref{eq:edge} gives
  \(t_f\geq\sqrt{(C-1)/(C+1)}\). Hence
  \begin{equation}
@@ -1875,68 +2067,74 @@ For an actual fork edge with distance cosine \(C\),
 since \(.876^2=.767376\) and
  \(7.6\cdot.232624=1.7679424>1.767376\).
 In Section~B.9.9, every far-next-three
-role has \(g\geq\cos(\pi/5)>.809\) and exact cosine
- \(C=9g+1>8.281\). Equation~\eqref{compact:eq:forkcosh} removes that
-entire role, including all its previously classified native/null
-own alternatives.
+role has \(\gamma\geq\cos(\pi/5)>.809\) and exact cosine
+ \(C=9\gamma+1>8.281\). Equation~\eqref{compact:eq:forkcosh} removes that
+entire case, including the finite and parallel alternatives for its
+contact at the removed node.
 
 
 \subsection[An adjacent A18 vertex]{An adjacent $A_{18}$ vertex}
 \label{compact:sec:localA18}
 \begin{lemma}\label{compact:lem:localA18}
-Let $q$ be an actual vertex of a compact Coxeter $18$-polytope with whole
-incident diagram $A_{18}$. Write $z=E_q(q-y)$, $\norm y<1$. Suppose
+Let $q$ be a vertex of a compact Coxeter $18$-polytope with incident
+diagram $A_{18}$. Write $z=E_q(q-y)$, $\norm y<1$. Suppose
 $-\ip zr\le\kappa E_q$ for every actual $r\in P$, where $\kappa<11/8$.
 Then the height in its positive normalized endpoint-dual direction
 cannot exceed $.78$.
 \end{lemma}
 Here $q$ is not assumed farthest. The all-point comparison is an explicit
-hypothesis; the original $x$ budget is never added to the local $y$ budget.
+hypothesis. The norm estimates for the original $x$ and the local $y$
+are used separately.
 
-The exact local inventory at this comparison is C2, Addendum C, B.4.
-It is proved before using any endpoint height. In the zero-sum model in
-$\R^{19}$ it leaves the following weak sites $5\le i\le14$ for the
-floors $y\cdot\omega_i>\sqrt{2i(19-i)/19}-.87$:
-near-four at the four literal side-order-five/six positions, or pure
-far-end-three helpers of own coefficient $\varphi/2\le\gamma<17/16$.
-The latter are nonadjacent, and all isolated caps are strong. The full
-inventory includes zero, every finite, parallel and unbounded dotted own,
-and proves all-wall feasibility of the auxiliary points. These are
+The exact local inventory at this comparison is C2, Supplement C, B.4.
+It is proved without assuming a bound for the endpoint height. In the
+zero-sum model in $\R^{19}$, call $5\le i\le14$ weak when
+$y\cdot\omega_i\le\sqrt{2i(19-i)/19}-.87$. The list permits only
+two forms of opposite wall. A near-four wall has contact
+$1/\sqrt2$ at the removed node and contact $1/2$ at an adjacent
+retained node lying in a component of type $A_4$ or $A_5$ after
+the removed node is deleted. A far-end-three wall has spatial part
+$\gamma\omega_i+\omega_e/2$, where $e\in\{1,18\}$ and
+$\varphi/2\le\gamma<17/16$, with
+$\varphi=(1+\sqrt5)/2$. All other contacts in these forms are zero.
+The latter occur only at nonadjacent indices, and every isolated
+opposite wall gives a strong inequality. The full
+inventory includes zero, every finite, parallel and unbounded dotted contact at the removed node,
+and verifies the inequalities of every original wall for each auxiliary point. These are
 necessary geometric premises of the local argument.
 
 The proof has two geometric stages. If the endpoint height exceeded
-$.78$, each weak near-four would supply a genuine mate vertex, obtained
-by positive finite Gram inversion while retaining its actual cap.
+$.78$, each weak near-four wall would give another vertex of the
+polytope, obtained by inverting a positive-definite Gram matrix
+while retaining that wall.
 The selected products are checked explicitly and inverse positivity
 preserves every unselected original wall, including the reverse wall at
-$q$. The mate has a high normalized height and a small correlation with
+$q$. The new vertex has a high normalized height and a small correlation with
 the endpoint direction. A Cauchy estimate excludes left near-fours; one
-positive combination of the endpoint, the right mate and an independent
+positive combination of the endpoint, the new vertex on the right and an independent
 strong direction excludes right near-fours. These comparisons all use
 the stated factor $\kappa<11/8$.
 
-Only nonadjacent pure helpers then remain weak. Concave interpolation
-through the genuine strong floors builds a zero-sum reference in
+Only the far-end-three walls at nonadjacent indices then remain weak.
+Concave interpolation through the established strong inequalities builds a zero-sum reference in
 $\R^{19}$. An omitted weak knot is replaced by a chord, has coefficient
-zero, and contributes its exact loss. The two endpoint patterns have
-separate surviving individual anchor prices. Finally the presumed
-endpoint height pays a positive correction whose negative part debits
-only the appropriate available anchor; its cross term with the base
-reference is zero. The same local-$y$ square exceeds one in both
-patterns. Catalogue C2 supplies both parts of the complete proof: Addendum C,
+zero, and contributes its exact loss. For each endpoint pattern, we retain the coefficient at its anchor.
+The presumed endpoint height gives a correction with positive weight.
+Its negative part subtracts only from that anchor, by less than the
+available coefficient, and its cross term with the base reference vector
+is zero. In both patterns, the resulting lower bound for the squared norm of
+the same local vector $y$ exceeds one. Catalogue C2 supplies both parts of the complete proof: Supplement C,
 Appendix B.4 proves the local inventory and helper nonadjacency; Part II,
-``A local $A_{18}$ lemma at an adjacent actual vertex'', gives the decisive
+``A local $A_{18}$ lemma at an adjacent vertex'', gives the decisive
 $.78$ endpoint calculation, mate correlations, rational interpolation
-heights, chord losses and individual coefficient prices. Those technical
+heights, chord losses and individual coefficients. Those technical
 calculations are essential to the lemma and are retained there.
 
-\subsection{The near/far pair and the final composition}
+\subsection{The near/far pair and the conclusion}
 \label{compact:sec:composition}
-\subsubsection{Every actual near/far fork edge is short}
-For a near-three or far-three fork role, the complete finite-white
-classification in Section~B.9.9 gives an
-actual other endpoint \(q\)
-with whole diagram \(A_{18}\). The positive reverse direction
+\subsubsection{Every near/far fork edge is short}
+For a near-three or far-three fork role, the complete classification of positive definite replacement diagrams in Section~B.9.9 gives the other endpoint \(q\)
+with incident diagram \(A_{18}\). The positive reverse direction
 at \(q\) is exactly its normalized new endpoint dual: \(p\)
 has nonzero product with only that new incident root.
 Let \(C\) be the original edge cosine,
@@ -1962,10 +2160,10 @@ Its denominator is positive and its limiting gap is
 \]
 The original maximum supplies all-point comparison at \(q\).
 Lemma~\ref{compact:lem:localA18} excludes \(C\geq5.6\).
-Every actual near/far fork edge therefore has \(C<5.6\).
+Every near/far fork edge therefore has \(C<5.6\).
 
 \subsubsection{The entire near/far family}
-Suppose the actual fork opposites are near and far:
+Suppose the fork opposites are near and far:
 \[
  c_N=Np-\gamma\Omega_f-\Omega_o/2,\qquad
  c_F=Fp-\delta\Omega_o-\Omega_1/2,
@@ -1985,7 +2183,7 @@ Then \(N^2=U^2-a^2,F^2=V^2-a^2\), and
  \[
  (UV-a^2)^2-N^2F^2=a^2(U-V)^2\geq0,\qquad UV-a^2>0.
 \]
-The actual mutual magnitude consequently satisfies
+The mutual magnitude consequently satisfies
  \begin{align*}
  \lambda=-\ip{c_N}{c_F}
  &=NF-8\gamma\delta-\gamma/2-(9/2)\delta-1/4\\
@@ -1993,12 +2191,12 @@ The actual mutual magnitude consequently satisfies
  &<1.301(.412)-5/9=.536012-5/9<0.
 \end{align*}
 This contradicts all-wall acuteness. If \(\gamma\leq1/2\)
-the upper bound is already negative; the accepted own list
+the upper bound is already negative; the established list of contacts at the removed node
 in fact has \(\gamma\geq\cos(\pi/4)>1/2\).
 Zero, every finite, parallel and unbounded dotted mutual
-are excluded at once, for all finite or dotted near/far owns.
+are excluded at once, for all finite or dotted near/far contacts at the removed nodes.
 
-\subsubsection{Exhausting the actual head and fork covers}
+\subsubsection{Exhausting the head and fork covers}
 For a dotted head, \eqref{compact:eq:forkcosh} removes every
 far-next-three role from Section~B.9.9.
 What remains is isolated, near-three, or far-three.
@@ -2018,68 +2216,83 @@ far/far&Section~B.9.18\\ \bottomrule
 Both assignments of the genuine signed forks are included.
 Every pair is impossible, so no dotted head remains.
 
-The head cover also includes own zero, finite and parallel
-cases. Section~B.9.1 removes own
- \(0,3,4\) by time constraints and own \(6\) by a positive
-affine \([6,3]\) kernel. At own \(6\) an actual null is
- \(\sqrt3H+2n_1+n_2\); at parallel own it is \(H+n_1\).
+The classification of heads also includes zero, finite and parallel
+contacts at the removed node. Section~B.9.1 removes contact \(0,3,4\) at the removed node by the time-coordinate conditions, and label \(6\) by a positive
+affine \([6,3]\) kernel. For label \(6\), a feasible null vector is
+ \(\sqrt3H+2n_1+n_2\); for a parallel contact it is \(H+n_1\).
 The remaining finite labels \(5,7,8,9\) and every integer
-label at least \(10\) are excluded by the complete conjunction in
-Section~B.9.22. Every dotted own has just been excluded.
-Thus the whole-\(D_{18}\) diagram is impossible.
+label at least \(10\) are excluded by the complete case analysis in
+Section~B.9.22. Every dotted contact at the removed node has just been excluded.
+Thus the incident diagram \(D_{18}\) is impossible.
 
-Theorem~\ref{compact:thm:tail} excludes every dimension at least \(19\).
-At exact dimension \(18\), the fresh complete cover and its
-row consumers, including the whole-$B_{18}$ proof in Addendum C, B.8, leave only
-whole \(D_{18}\) at the same original farthest vertex.
-The head/fork argument excludes it. Hence dimension \(18\)
-is impossible, proving Theorem~\ref{compact:thm:main}. Each step uses its
-own actual-rank cover and the same original vector within a case;
-no dimension heredity is used.
+To conclude Theorem~\ref{compact:thm:main}, apply the component
+inequalities and local exclusions at their stated ranks. The compact
+catalogue of~\cite[\S5]{GraphCertificates} covers every farthest
+vertex in dimensions $18$ through $29$. It separates diagrams
+according to the number of large components. With one large component
+it either bounds all the other components together, or lists their
+spherical types and possible exceptional configurations. The ordinary
+dihedral components retain their full range of labels. Of the $829$
+classes so obtained, the local theorems exclude $151$, including the
+whole $D_{18}$ case just proved. For each of the other $678$ the
+certificate in~\cite[\S8]{GraphCertificates} gives an independent set
+of weight at least one, contradicting~\eqref{eq:disjoint-certificate}.
+Vinberg's theorem covers $n\ge30$~\cite{Vin84}. The rank-eighteen
+classification in Proposition~\ref{prop:compactcover} and the
+higher-rank arguments in Theorem~\ref{compact:thm:tail} give the
+geometric case analysis in Supplement C.
 
 
 \section{The compact arithmetic bound}\label{sec:arithmetic}
-The compact theorem gives $n\le17$. Arithmeticity supplies two further
-restrictions on the same actual walls: integral cyclic products, and
-positive definite conjugate forms at every nonphysical embedding of the
-actual ground field. The proof uses those restrictions first to strengthen
-component bounds, then to reduce the remaining endpoint parameters to
-finite algebraic domains or a short list of dyadic possibilities.
+The compact theorem gives $n\le17$. For an arithmetic reflection group,
+the cyclic products of the wall roots are algebraic integers, and the
+quadratic form is positive definite at every real embedding other than
+the distinguished embedding of its
+defining field. These conditions strengthen the component estimates and
+restrict the endpoint parameters. We exclude the remaining possibilities
+by calculations in rings of integers and by valuations at primes above two.
 
-The main ideas are the common-vector absorption of isolated constraints,
-actual-field descent, invariant-lattice recognition in the golden field,
-and the interaction of dyadic divisibility with geometric pressure. The
-complete component and field-case inventories remain in the pinned
-Addendum A, catalogue A0--A6. We state their precise interfaces before
-using them and work out the decisive algebraic and geometric mechanisms.
+The proof combines inequalities for one fixed vector, identifies the
+defining field from indefinite Gram submatrices, and uses an invariant
+lattice argument over the golden field. Finally, divisibility at primes
+above two restricts the wall parameters enough for the geometric inequalities
+to give a contradiction. The detailed component and field calculations are
+in Supplement A, items A0--A6. We state the results
+needed here and explain the principal arguments.
 
-\subsection{The actual arithmetic field}\label{arith:sec:scope}
+\subsection{The defining field}\label{arith:sec:scope}
 An arithmetic reflection lattice has an admissible quadratic-form
-model over its actual totally real field $K$; the structural reflection
+model over its totally real defining field $K$. We identify $K$ with
+its image under the distinguished real embedding, where the form has
+Lorentz signature. At each other real embedding it is positive definite.
+Write $\mathcal O_K$ for the ring of integers of $K$ and
+$Y^\sigma=\sigma(Y)$ for a conjugate; in a quadratic field $Y'$ denotes
+the conjugate under the other embedding. The structural reflection
 theorem is recorded as Lemma~5.2 of~\cite{ABSW}. It supplies $K$-valued
-root lines and positive definite nonphysical forms. For roots $r_i$ on
+root lines and these signatures. For roots $r_i$ on
 those lines put
  \[
  a_{ij}=2(r_i,r_j)/(r_i,r_i).
 \]
-Invariant cyclic products are algebraic integers and generate the
-actual ground field. Individual physical unit roots need not be
+The cyclic products $a_{i_1i_2}a_{i_2i_3}\cdots a_{i_ki_1}$ are
+algebraic integers and generate the defining field. Individual unit roots
+at the distinguished embedding need not be
  $K$-valued. Disconnected roots need not have equal raw norm squareclasses.
 
 If an actual principal Gram matrix, after its specified permitted
- $K$-rescaling, is defined over $k\subset K$ and indefinite physically,
+ $K$-rescaling, is defined over $k\subset K$ and indefinite at the distinguished embedding,
 then $K=k$: an additional real embedding fixing $k$ would preserve
 indefiniteness and contradict positive definiteness.
 A nonzero algebraic integer also has nonzero integral norm, so bounds
-at \emph{every} nonphysical embedding can force a degree bound.
-Neither argument assumes a convenient overfield or an integer power basis.
+at \emph{every other} real embedding can force a degree bound.
+Both arguments concern the defining field and its ring of integers.
 
 The rational field is excluded in the dimensions used here: compactness
 requires anisotropy, while Meyer's theorem makes an indefinite rational
-form in at least five variables isotropic. These arithmetic inputs are
-reviewed in~\cite{Belolipetsky}. Finite/affine classification and acute
-wall geometry are external foundations; component estimates, forest
-reductions and computed propositions below are internal results.
+form in at least five variables isotropic. These arithmetic facts are reviewed in~\cite{Belolipetsky}. We also use the
+classification of finite and affine Coxeter diagrams and the geometry of
+acute-angled polytopes. The component estimates and reductions required
+here are proved below and in the GitHub supplement.
 
 
 For reference, the original adjacent-edge and completed-square inequalities are
@@ -2088,13 +2301,12 @@ For reference, the original adjacent-edge and completed-square inequalities are
  \norm{x}^2\ge2x\cdot w-\norm{w}^2.
 \end{equation}
 The first concerns a genuine edge and the second any one reference $w$.
-Every change of reference below records its individual available
-coefficients before these inequalities are applied.
+When changing the reference vector, we check that the coefficient of each
+inequality remains nonnegative before applying these estimates.
 
-\subsection{Paying all isolated constraints together}
-The arithmetic component estimates use a common analytic step. It
-explains why overlapping local pressures can be combined without
-optimizing different vectors independently.
+\subsection{Combining inequalities from isolated walls}
+Several wall inequalities may involve the same coordinates of the fixed
+vector. The following lemma combines them in one completed-square estimate.
 \begin{lemma}[Simultaneous absorption]\label{lem:absorption}
 Let $n_i$ be incident unit normals, $\omega_i$ their duals, and
 $w=\sum_i\beta_i\omega_i$ with $\beta_i=\ip{w}{n_i}\ge0$.
@@ -2106,11 +2318,11 @@ $\beta_i>0$, $0<u_i<1$, and
  2\delta_i<\beta_i(2u_i-u_i^2).
 \]
 Then $\norm{x}^2\ge E_w$, strictly if $J$ is nonempty or some
-positively weighted retained pressure is strict.
+inequality used with positive coefficient is strict.
 \end{lemma}
 \begin{proof}
 Use the single vector $Z=w-\sum_{i\in J}\beta_i u_i n_i$.
-The pressures and $\ip{n_i}{n_j}\le0$ for $i\ne j$ give
+The assumed inequalities and $\ip{n_i}{n_j}\le0$ for $i\ne j$ give
 \[
  \ip{x}{Z}\ge E_w-\sum_{i\in J}\beta_i \delta_i,\qquad
  \norm{Z}^2\le E_w-\sum_{i\in J}\beta_i^2(2u_i-u_i^2).
@@ -2119,13 +2331,14 @@ Substitution in~\eqref{eq:square} proves the assertion, including
 its strictness. In particular adjacent isolated sites are allowed.
 \end{proof}
 
-For an actual cap isolated within its component in the retained
-range $0<u<1$, retain its full foreign projection and write
+For an actual cap isolated within its component, in the range
+$0<u<1$, write its full projection onto the other components as $v_{\rm for}$:
 \[
  c=Ap-\gamma\omega_i-v_{\rm for},\quad Q=\norm{v_{\rm for}}^2,
  \quad u=(1-Q)/\gamma^2\in(0,1),\quad D_i=\norm{\omega_i}^2.
 \]
-Positive clearing gives the actual vector
+Add the foreign projection and the indicated positive multiple of the
+incident normal to obtain
 \[
 \begin{gathered}
  \eta=c+v_{\rm for}+\gamma u n_i
@@ -2133,41 +2346,43 @@ Positive clearing gives the actual vector
  \eta^2=-\gamma^2u(1-u).
 \end{gathered}
 \]
-It is future pointing, zero against the contacted foreign block
-and $c$, negative against $n_i$, and nonpositive against every
-other wall. Lemma~\ref{lem:pointpressure} therefore gives
+It is future pointing and orthogonal to $c$ and the contacted roots
+outside the component. Its product with $n_i$ is negative, and its product
+with every other wall root is nonpositive. Lemma~\ref{lem:pointpressure} therefore gives
 \[
  \ip{x}{\omega_i-un_i}\ge\sqrt{D_i-u}-\sqrt{u(1-u)}.
 \]
 The loss from $\sqrt{D_i}$ is at most
 $a_i u+\sqrt{u(1-u)}$, where
 $a_i=(\sqrt{D_i}+\sqrt{D_i-1})^{-1}$ in the chain ranges used.
-Thus a reference with $H_i+\ell<\sqrt{D_i}$, positive prices
-$\beta_i\ge b$, and $a_i\le a$ absorbs every such foot whenever
+Thus a reference vector with $H_i+\ell<\sqrt{D_i}$, positive coefficients
+$\beta_i\ge b$, and $a_i\le a$ accommodates every such isolated wall whenever
 \[
  au+\sqrt{u(1-u)}-\frac b2(2u-u^2)<\ell
  \qquad(0<u<1).
 \]
-The actual cap inventories, golden-helper exclusions and numerical
-reference coefficients are catalogue item A0. Their complete
-proofs are in Addendum A; the lemma proves the shared analytic
-combination used by those component estimates.
+Item A0 lists the possible cap configurations, excludes the relevant
+golden-field helper configurations, and computes the reference coefficients.
+Their proofs are in Supplement A. The lemma above explains how these
+inequalities are combined in the component estimates.
 
 
 \subsection{Why the golden field requires a lattice argument}
 \label{arith:app:arithgoldenlongstar}
-Put $\varphi=(1+\sqrt5)/2$. Bugaenko's theorem applies to the literal
-lattice $L=\Z[\varphi]^{n+1}$ with form
+Put $\varphi=(1+\sqrt5)/2$. Bugaenko's theorem applies to the specified lattice $L=\Z[\varphi]^{n+1}$ with form
 \[
  f=-\varphi t^2+x_1^2+\cdots+x_n^2:
 \]
 its full integral reflection group has an infinite-volume fundamental
 chamber for $n\ge8$~\cite{BugaenkoGolden1984}. Identifying the field
 alone does not place a chamber's reflection group in that integral group.
-The missing step is to show that every compatible invariant lattice gives
-reflections preserving $L$.
+We therefore show that the reflections preserving any compatible invariant
+lattice also preserve $L$.
 
-An actual whole-$D_n$ long-end-five star supplies this information.
+Consider a vertex with incident diagram $D_n$ whose opposite wall
+at the long endpoint has Coxeter label 5 with the removed wall and
+is orthogonal to every retained wall. This configuration supplies
+the required lattice information.
 Use the unit-equivalent form $f=-(\varphi-1)t^2+\sum x_i^2$, old
 raw roots $-e_i+e_{i+1}$ and $-e_{n-1}-e_n$, and the cap
 $r=e_0+\varphi e_1$, all of square two. Its full indefinite Gram
@@ -2177,24 +2392,30 @@ cap reflection gives maps $R_i$ with block
 \[
  \begin{pmatrix}\varphi&-\varphi\\1&-\varphi\end{pmatrix}
 \]
-on coordinates $0,i$. The same configuration occurs in the whole-$B_n$
-head-five case. Arithmeticity supplies a full invariant
+on coordinates $0,i$. The same configuration occurs for an incident
+diagram $B_n$ with the analogous isolated label-5 contact at its
+long endpoint. Arithmeticity supplies a full invariant
 $\mathcal O_K$-lattice $\Lambda$ for the actual reflection group.
 
-For distinct spatial indices $i,j,k$, even sign changes satisfy
+Let $d_{ij}$ change the signs of spatial coordinates $i,j$, and
+let $E_{ab}$ denote the matrix unit with its only nonzero entry,
+equal to 1, in row $a$, column $b$. For distinct spatial indices
+$i,j,k$, these even sign changes satisfy
 $(1-d_{ij})(1-d_{ik})=4E_{ii}$. Permutations and the displayed
 $R_i$ then give every $4E_{ab}$ in their generated algebra; for example
 $4E_{ii}R_i=4E_{i0}-4\varphi E_{ii}$. The golden ring is a PID
-(its Minkowski bound is $\sqrt5/2<2$), so scaling the coordinate-content
-ideal to the unit ideal gives the sandwich
+(its Minkowski bound is $\sqrt5/2<2$). The fractional ideal generated
+by all coordinates of vectors in $\Lambda$ is therefore principal.
+Scale $\Lambda$ so that this ideal is $\mathcal O_K$; the matrix
+units then give the inclusions
 \[
  4L\subset\Lambda\subset L.
 \]
 This is a statement about the actual invariant lattice, not just its
 rational span.
 
-Here is the precise finite lattice-classification input from A0,
-Addendum A's ``The actual golden long-end star and invariant lattices''.
+We use the following lattice classification, proved in Supplement A,
+item A0, in the discussion of the golden long-end star.
 Modulo two put
 \[
  \ell(t,x)=\varphi t+\sum x_i,\qquad H=\ker\ell,
@@ -2212,8 +2433,8 @@ lift, gives the complete list
 The supplement proves the residue classification and the lift step;
 classifying only subspaces modulo two would not suffice.
 
-The passage from this list to the literal lattice is intrinsic and
-illustrates the argument. We have
+To prove that the isometries of each listed lattice preserve the standard
+lattice, observe that
 \[
  E=\{x\in L:f(x)\in2\mathcal O_K\},\qquad
  E^*=L+\mathcal O_K(v/2),\qquad f(v)=n-1-2\varphi.
@@ -2226,84 +2447,93 @@ Writing $x=y+av/2$ shows
 if $a$ is not divisible by two, its final norm term has negative
 valuation while the other terms are integral. Thus any isometry of
 $E$, and by duality of $\mathcal O_Kv+2L=2E^*$, preserves $L$.
-For a deep odd lattice, put $\lambda=v+2z$. Its norm still has
+For a lattice in the last family, where the spatial dimension is odd,
+put $\lambda=v+2z$. Its norm still has
 valuation one; the same calculation gives
 \[
  \{x\in\Lambda/2:f(x)\in\mathcal O_K\}=E.
 \]
 Its isometries therefore preserve $E$ and then $L$. Every lattice in the
 complete list has $O(f,\Lambda)\subset O(f,L)$.
-The actual reflection group consequently lies in the literal integral
-reflection group. Its full arrangement chamber refines the assumed
-compact chamber, contradicting the cited infinite-volume theorem.
-This excludes the actual whole-$B/D$ isolated long-end-five stars.
+The actual reflection group consequently lies in the specified integral
+reflection group. A fundamental chamber for this larger reflection group
+is contained in the assumed compact chamber and therefore has finite volume,
+contradicting the cited infinite-volume theorem.
+This excludes both incident diagrams with an isolated label-5
+opposite wall at their long endpoint.
 
 
-\subsection{From component bounds to actual endpoint parameters}
+\subsection{From component bounds to endpoint parameters}
 \label{arith:sec:seventeen}
 The geometric counting starts afresh at total rank $17$. As in the
-compact proof there is exactly one dominant component: two each cost
-more than $1/2$, while without one even discarding the single allowed
-rank-one defect leaves cost $>16/14$. Typed defects give the stronger
-bound $>.09+15/14$. Exceptional types and all ordinary dihedrals are
+compact proof there is exactly one dominant component. Two such
+components would each contribute more than $1/2$. Without a dominant
+component, discarding even the single allowed rank-one exception leaves
+a contribution greater than $16/14$. The exceptional component diagrams
+give the stronger bound $>.09+15/14$. Exceptional types and all ordinary dihedrals are
 included in the component bounds; a field restriction is used only
 after it has been proved for the actual configuration.
 
-Catalogue A0 supplies the strengthened, spectator-uniform arithmetic
-component estimates. In particular simultaneous absorption and the
-complete helper inventory give
+Item A0 supplies strengthened arithmetic estimates for each component,
+valid in the presence of all allowed other components. In particular,
+simultaneous absorption and the complete classification of the wall configurations give
 \[
  e(A_{15})>.8348,\qquad e(A_{16})>.8703,
  \qquad e(A_{17})>.9032.
 \]
-Smaller chains, typed defects and short $B/D$ tails have their separate
-actual-rank estimates. Those estimates feed the complete fourteen-group
-forest partition and its geometric consumers in A5. The following is the
-geometric interface needed for the algebraic part of the proof.
+Smaller chains, the exceptional component diagrams and short $B/D$ tails have estimates proved
+at their respective ranks. Item A5 uses them to divide the possible forests
+into fourteen groups and to exclude the proper-component cases. The result
+needed for the arithmetic calculation is the following.
 
-\begin{proposition}[Rank-seventeen interface]\label{arith:prop:f17}
+\begin{proposition}[Reduction in rank seventeen]\label{arith:prop:f17}
 At an original farthest vertex of a compact arithmetic Coxeter
-$17$-polytope, all proper-component rows of the complete cover are
-impossible. The remaining whole diagrams are $A_{17},B_{17},D_{17}$.
+$17$-polytope, every case with a proper component is excluded by the
+complete classification. The remaining incident diagrams are $A_{17},B_{17},D_{17}$.
 The $A_{17}$ endpoint parameters obey Proposition~\ref{arith:prop:a17reduce}
 below. Each of the other two diagrams gives a pair in the quadratic
 domain of Proposition~\ref{arith:prop:pair-output}(iii).
 The two pairs stated there are geometrically impossible in each diagram.
 \end{proposition}
-The proof is A5's ``Complete rank-seventeen reduction'' and ``Every
-rank-seventeen row has a complete consumer''. The whole-$B_{17}$ and
-whole-$D_{17}$ inclusions and consumers are distinct, even though their
-last algebraic domain is shared. The statement includes every finite,
-zero-own, parallel and dotted role in those actual-wall classifications;
-it is not an assertion that a bare abstract forest is realized.
+The proof is in the rank-seventeen sections of Supplement A, item A5.
+The $B_{17}$ and $D_{17}$ arguments separately derive the same algebraic
+conditions from their respective wall configurations and then exclude the
+resulting pairs. The contact with the removed wall may have a finite
+Coxeter label, be zero, or correspond to parallel or ultraparallel walls.
+The classification considers all these possibilities; its diagrams give
+necessary conditions at an actual vertex.
 
 Write $K_7=\Q(2\cos(2\pi/7))$ and $K_9=\Q(2\cos(2\pi/9))$
 for the two real cubic cyclotomic fields used below.
 \begin{proposition}[Actual chain endpoints]\label{arith:prop:a17reduce}
-If the whole incident diagram is $A_{17}$, both actual endpoint
-opposites are isolated within that component. Their integral parameters $U,V$ generate the same actual
+If the incident diagram is $A_{17}$, the opposite walls of the two
+endpoint edges are isolated. If their contact magnitudes with the
+removed unit roots are $\gamma,\delta$, put $U=4\gamma^2$ and
+$V=4\delta^2$. These algebraic integers generate the same defining
 field and satisfy
  \begin{equation}\label{eq:a17strip}
  36/17<U,V<3969/425,\qquad
  0<U^\sigma,V^\sigma<36/17\quad(\sigma\ne\mathrm{id}).
 \end{equation}
-The field is nongolden, has degree at most five, and at least one
-endpoint is finite. In fact
+The field is different from $\Q(\sqrt5)$ and has degree at most five.
+At least one of the two opposite walls meets its removed wall at
+a finite Coxeter angle. In fact
  \[
  K\in\{\Q(\sqrt2),\Q(\sqrt3),K_7,K_9\};
 \]
-in the cubic fields a finite endpoint has label seven or eighteen,
+in the cubic fields that finite contact has label seven or eighteen,
 respectively.
 \end{proposition}
-The whole-$A_{17}$ proof in Addendum A (catalogue A5) gives the complete
+The proof for the incident diagram $A_{17}$ in Supplement A (catalogue A5) gives the complete
 endpoint inventory, golden-end cases, degree bound and finite-anchor
 reduction, before the algebraic computations are applied.
-It retains every finite-white and own case, including the golden
-time-compatible exception.
-One decisive step explains the simultaneous accounting.
-The common body has squared norm $.9037838$. Both dotted cores
-are paid at weight $.3$; the outer coefficients change from
- $.1382$ to $.0782$ and still fund every central foot.
+It considers every positive-definite Gram matrix of the retained walls
+and every permitted contact with the removed wall, including the golden
+case with positive time coordinate.
+The following estimate excludes the case of two dotted endpoints.
+The common reference vector has squared norm $.9037838$. Add both dotted
+core corrections with coefficient $.3$; the outer coefficients change from
+ $.1382$ to $.0782$ and remain large enough for every central isolated wall.
 On the entire $0<u<1$ interval the extra contribution is
  \[
  .6\{\sqrt{17/9-u}-\sqrt{u(1-u)}-.4174\}
@@ -2311,33 +2541,35 @@ On the entire $0<u<1$ interval the extra contribution is
 \]
 The complete circle bounds in that finite-anchor proof give
  $.9037838+2(.04969)>1$ if both ends are dotted.
-No unavailable strong-five floor is used.
-The complete finite alphabet, including label $30$ before its conjugate
-test, then gives the stated fields, rather than a prescribed field list.
+No unavailable strong-five lower bound is used.
+Considering every permitted finite Coxeter label, including label $30$
+before its conjugates are tested, gives precisely the stated fields.
 
-In raw old-root normalization of square two, a cap has square $2U$
-and time square $F(U)/18$, where $F(X)=X(17X-36)$.
+Normalize the incident roots to square two. Then a cap has square $2U$
+and squared time coordinate $F(U)/18$, where $F(X)=X(17X-36)$.
 The inverse endpoint entry is $1/18$. Every actual pair consequently
 satisfies
  \begin{equation}\label{eq:a17cycles}
  R=F(U)F(V)\in K^2,\qquad
  g=(UV-\sqrt R)/18\in\OK,\qquad L=g^2/(UV)\in\OK.
 \end{equation}
-The root is physically positive. Acuteness gives $g\le0$.
-If $g\ne0$, nonphysical positive definiteness gives $0<L^\sigma<4$.
-The branch $g=L=0$ is retained. Physical owns and mutual parameters
-must be native or dotted; four would be a compactness-forbidden
-parallel pair. The endpoints need not be equal.
+Choose the square root positive at the physical embedding. Acuteness gives
+$g\le0$. If $g\ne0$, positive definiteness at the other embeddings gives
+$0<L^\sigma<4$. We also include $g=L=0$. The parameters for contacts with
+the removed walls and for the contact between the two new walls must have
+permitted finite-angle values or values greater than four at the physical
+embedding. A value of four would describe parallel walls, which compactness excludes.
+The two endpoint parameters may differ.
 
 
 \subsection{The four finite algebraic propositions}\label{arith:sec:algorithms}
 
-The computations check necessary algebraic domains. An empty domain
-excludes an actual configuration after geometric inclusion has been
-proved. A nonempty domain supplies necessary pairs, followed by a
-separate geometric contradiction, not examples.
+Each calculation lists the algebraic parameters satisfying conditions
+already proved for the relevant wall configuration. An empty list excludes
+that configuration. When a pair remains, we substitute it into the geometric
+inequalities and derive a contradiction.
 
-\subsubsection{Full quadratic integer rings}
+\subsubsection{Rings of integers in quadratic fields}
 For squarefree $d>1$ use $\omega=(1+\sqrt d)/2$ if
  $d\equiv1\pmod4$, otherwise $\omega=\sqrt d$.
 Let $\Delta$ be the fundamental discriminant.
@@ -2345,13 +2577,14 @@ If $Y=a+b\omega$ generates $K$, $Y>Y'>0$, $Y<B$, then
  \[
  0<b\sqrt\Delta=Y-Y'<B.
 \]
-Thus $\Delta<B^2$, and $b$ and the strip-permitted integers $a$
-have explicit finite bounds. Squarefree trial division and these
-integer intervals cover the full maximal order.
+Thus $\Delta<B^2$, and the bounds on both embeddings give finite integer
+intervals for the coefficients. Enumerating squarefree radicands and these
+intervals includes every element of the ring of integers satisfying the
+stated inequalities.
 
-Use rational pairs $a+b\sqrt d$. Integrality in the half basis means
+Write elements as $a+b\sqrt d$ with rational $a,b$. Integrality in the half basis means
  $2b,a-b\in\Z$; otherwise both coefficients are integral.
-Signs use exact rational square comparisons.
+Their signs are determined by exact comparisons of rational squares.
 For $b\ne0$, a field square requires norm $n^2$ with rational
  $n\ge0$ and one of
  \[
@@ -2360,33 +2593,35 @@ For $b\ne0$, a field square requires norm $n^2$ with rational
 a nonzero rational square. Set $y=b/(2x)$ and verify the full
 square identity. Both signed norm branches are necessary and
 sufficient. For $b=0$ test rational squares and $d$ times rational
-squares, including zero. A square norm alone is insufficient.
+squares, including zero. The element must be a square in the field itself.
 
-The complete positive quadratic finite native alphabet is
+The complete set of positive values $4\cos^2(\pi/m)$ of degree at
+most two is
  \[
  1,2,3,(3+\sqrt5)/2,(5+\sqrt5)/2,2+\sqrt2,2+\sqrt3.
 \]
-Indeed $\phi(m)\le4$ leaves $m=3,4,5,6,8,10,12$.
+Indeed Euler's totient bound $\phi(m)\le4$ leaves
+$m=3,4,5,6,8,10,12$.
 Zero is orthogonality, values above four are dotted, and each
 radical value is retained only in its actual field.
 
-\begin{proposition}[Recorded finite outputs]\label{arith:prop:pair-output}
+\begin{proposition}[Finite arithmetic calculations]\label{arith:prop:pair-output}
 In each quadratic domain below the parameters are algebraic integers
-generating the same actual quadratic field. At the indicated complete
-domains the exact outputs are as follows.
+generating the same quadratic field. The complete calculations in the
+stated domains give the following results.
 \begin{enumerate}
 \item The quadratic $A_{17}$ domain
-\eqref{eq:a17strip}--\eqref{eq:a17cycles} has no survivor.
+\eqref{eq:a17strip}--\eqref{eq:a17cycles} has no solution.
 The strips imply $\Delta<88$. Its full enumeration and exact rejection
 certificates are catalogue A1.
-\item The two cubic $A_{17}$ finite-anchor domains are empty after the necessary tests. Their full integer rings are $\Z[U]$,
+\item The two cubic $A_{17}$ finite-anchor domains are empty after the necessary tests. Their rings of integers are $\Z[U]$,
 where $U$ is the largest root of $X^3-5X^2+6X-1$ or
 $X^3-6X^2+9X-3$, respectively. The complete coefficient boxes
 for $V=a+bU+cU^2$ are
 $[-4,4]\times[-9,9]\times[-3,3]$ and
 $[-6,6]\times[-9,9]\times[-2,2]$.
 The strips and cycles are those of the preceding actual endpoint
-reduction, with the full native alphabet at the physical embedding.
+reduction, with the full set of permitted angle parameters at the physical embedding.
 \item The quadratic domain
  \[
  4<U<11,\ 0<U'<2,\quad2<W<676/17,\ 0<W'<4/17,
@@ -2397,7 +2632,8 @@ $K=\Q(U)=\Q(W)$,
  g,\ L=g^2/(2UW)\in\OK,\quad0<L'<4,
 \]
 with the physically positive square root lying in $K$ and the physical
-mutual parameter native or dotted, has $\Delta<121$. Its only survivors are
+mutual parameter corresponding to a permitted finite Coxeter angle or to
+ultraparallel walls, has $\Delta<121$. The only pairs satisfying all these conditions are
  \[
  \begin{array}{c|cc}
  K&U&W\\\hline
@@ -2405,7 +2641,7 @@ mutual parameter native or dotted, has $\Delta<121$. Its only survivors are
  \Q(\sqrt{17})&(7+\sqrt{17})/2&(21+5\sqrt{17})/2 .
  \end{array}
 \]
-\item The quadratic whole-$B_{16}$ domain
+\item The quadratic domain for the incident diagram $B_{16}$,
  \[
  2<U<12,\ 0<U'<2,\quad4<V<64,\ 0<V'<1/4,\quad UV/2\in\OK,
 \]
@@ -2416,49 +2652,49 @@ mutual parameter native or dotted, has $\Delta<121$. Its only survivors are
 with $k\in K$, integral $G,L$, actual acuteness and
 the following exact predicates, has $\Delta<144$:
 $G\ge0$; if $G=0$ then $L=L'=0$, whereas otherwise
- $0<L'<4$; and $U$ and every nonzero $L$ must belong to the native finite alphabet
-of their actual field or be greater than four. In particular $L=4$
-is excluded, and no continuous nonnative value below four is allowed.
+ $0<L'<4$; and $U$ and every nonzero $L$ must correspond to a finite Coxeter
+angle defined over their field or be greater than four. In particular $L=4$
+is excluded, and values below four are restricted to the permitted Coxeter angles.
 The identity
  \[
  L+G=((15U-32)/2)V-2U+4
 \]
 is checked for the physical positive square root $k$.
-The sole survivor is $U=5+2\sqrt6$, $V=10+4\sqrt6$.
+The only pair satisfying all these conditions is $U=5+2\sqrt6$, $V=10+4\sqrt6$.
 \end{enumerate}
 \end{proposition}
 
 
-These outputs are catalogue items A1--A4. The complete ring arguments,
-coefficient bounds, exact sign and field-square tests, termination proofs
-and computation records are given there. In particular both rational norm
-branches are retained; a square norm alone is never sufficient.
-The actual inclusions for whole $B_{17}$ and $D_{17}$ are distinct,
-even though their last algebraic domains coincide. Their two surviving
-pairs, and the one $B_{16}$ pair, are excluded by the separate geometric
-consumers in catalogue A5. Proposition~\ref{arith:prop:f17}, the two empty $A_{17}$ domains and
-the separate geometric consumers therefore exclude dimension seventeen.
+Items A1--A4 give the proofs about the rings of integers, the coefficient
+bounds and the exact arithmetic tests, together with the calculation records.
+When testing whether an element is a square in the field, both signs of
+the square root's norm are considered.
+The wall configurations for incident diagrams $B_{17}$ and $D_{17}$ give the same
+algebraic conditions by different geometric arguments. Item A5 excludes
+the two resulting pairs in each case, and also the single $B_{16}$ pair.
+Together with Proposition~\ref{arith:prop:f17} and the two empty $A_{17}$
+domains, these exclusions rule out dimension seventeen.
 
 
 
-\subsection[The final whole-D16 configuration]{The final whole-$D_{16}$ configuration}
+\subsection[The final D16 configuration]{The final $D_{16}$ configuration}
 \label{arith:sec:sixteen}\label{arith:sec:d16}
-\begin{proposition}[Rank-sixteen interface]\label{arith:prop:f16}
+\begin{proposition}[Reduction in rank sixteen]\label{arith:prop:f16}
 At an original farthest vertex of a compact arithmetic Coxeter
 $16$-polytope, the complete nineteen-group cover and its geometric
-consumers leave only whole $D_{16}$, once the finite output
-Proposition~\ref{arith:prop:pair-output}(iv) is used for whole $B_{16}$.
+exclusion arguments leave only the incident diagram $D_{16}$, once the finite output
+Proposition~\ref{arith:prop:pair-output}(iv) is used for $B_{16}$.
 \end{proposition}
-This is A5's ``Complete rank-sixteen reduction'' and its complete case
-dispatch. The proof uses a fresh total-rank-sixteen cover, including
-actual $D_{11}$ and short-tail boundaries. Its conditioned $A_{11}$
-estimate is proved independently before the partition; the uniform
-$13/20$ estimate would not imply it. Nothing is deduced by deleting a
-root from the rank-seventeen list.
+This reduction is proved in Supplement A, item A5. The proof classifies
+forests of total rank sixteen, including the $D_{11}$ and short-tail
+boundary cases. It uses a separate estimate for $A_{11}$ under the stated
+additional hypothesis; the uniform $13/20$ estimate does not imply that
+estimate. The rank-sixteen classification is proved directly.
 
-\begin{proposition}[Whole-$D_{16}$ reduction]\label{prop:d16reduce}
-For this whole-$D_{16}$ configuration, the actual field is quadratic. The actual long
-head and both genuine signed forks are isolated and dotted. There
+\begin{proposition}[$D_{16}$ reduction]\label{prop:d16reduce}
+For this incident diagram $D_{16}$, the defining field is quadratic.
+The opposite walls at the long endpoint and the two fork leaves
+are isolated, with dotted contacts at the removed roots. There
 are integral generators $U,F,G\in\OK$ satisfying
  \begin{equation}\label{eq:d16strips}
  4<U<98/9,\quad0<U'<2,\qquad
@@ -2474,10 +2710,9 @@ Their raw time squares are
 and every pair of time products is a square in $K$.
 \end{proposition}
 
-Its complete proof is A5's actual-rank wall, field and endpoint reduction.
-We state the geometric data on which its last steps depend, and explain
-their use below. A higher-rank head theorem or an algebraic search alone
-would not supply this inventory.
+Item A5 proves this by classifying the walls at the rank-sixteen vertex
+and then restricting their defining field and endpoint parameters.
+The geometric estimates used in the final steps are as follows.
 
 The original coordinates satisfy
  \[
@@ -2491,8 +2726,8 @@ reference $w$ with $x\cdot w>E_{14}=\norm{w}^2$ and
  \beta_5>.14,\quad\beta_{14}>.13,\quad f_{14}<3.311,
  \qquad S_6>2.01815.
 \end{equation}
-Here $b$ is the reference's first-five mean. These coefficients are spent
-individually below. The head raw root has square $2U$, spatial
+Here $b$ is the mean of the first five coordinates of the reference vector.
+Each correction below is bounded by the coefficient at the corresponding index. The head raw root has square $2U$, spatial
 part $Ue_1$; the fork raw roots have squares $2F,2G$ and spatial
 parts $(F/2)(P_{15}+e_{16})$, $(G/2)(P_{15}-e_{16})$.
 They remain two distinct directions even if $F=G$.
@@ -2501,34 +2736,37 @@ Every original cycle remains mandatory even when only its necessary
 consequences are used below. The full field and endpoint case proofs
 are retained in A5.
 
-\begin{lemma}[Initial whole-$D_{16}$ inventory]\label{arith:lem:D16initial}
-At the same original whole-$D_{16}$ vertex, $S_j>f_j$ for $5\le j\le14$,
+\begin{lemma}[Initial $D_{16}$ inventory]\label{arith:lem:D16initial}
+At the same original vertex with incident diagram $D_{16}$,
+$S_j>f_j$ for $5\le j\le14$,
 and the positive reference has
-\eqref{arith:eq:reference}. The actual long head is isolated, with finite
-own label at least seven or dotted own. Every actual fork has edge
-cosh less than twelve and is either isolated dotted or has exactly
-one simple-three contact at an endpoint of its retained $A_{15}$ path,
-with positive own contact. Own zero and parallel fork roles are excluded.
+\eqref{arith:eq:reference}. The actual long-head opposite is isolated.
+Its contact with the removed wall has a finite label at least seven or
+corresponds to ultraparallel walls. Every actual fork edge has cosh less
+than twelve. Its opposite either is isolated and ultraparallel to the
+removed wall, or has exactly one label-three contact at an endpoint of
+the retained $A_{15}$ path and positive contact with the removed wall.
+Zero contact with the removed wall and parallel fork walls are excluded.
 If both forks are isolated, the actual field has degree two or three.
 \end{lemma}
 
 
 \begin{proof}[Proof location for the initial inventory]
-The initial inventory is catalogue A5's actual-rank geometric input.
-Its complete proof in Addendum A, ``The last actual diagram,'' checks
-all original walls, closes the late spine and both signed fork inventories,
-and records coefficients before use. It is not a specialization of a
-higher-rank theorem. Starting from this inventory, A5 proves the necessary quadratic triple.
-The ideas behind its strengthened geometric bounds are illustrated next.
+The proof is in Supplement A, item A5, in the analysis of the final diagram.
+It checks every original wall, classifies the late-spine and both signed-fork
+configurations, and computes the reference coefficients. These rank-sixteen
+estimates imply the quadratic reduction above. We explain the principal
+geometric estimates next.
 \end{proof}
 
 
 
-\subsubsection{Using a prefix reference without spending it twice}
+\subsubsection{Two corrections to a prefix reference}
 If $x_1\ge.632$, replace only the first-five flat block of the reference
 in~\eqref{arith:eq:reference}, preserving its sum. Its new coordinates are
 $.632,(f_5-.632)/4$ four times. The next slope remains smaller, so all
-prefix coefficients remain nonnegative. The single-reference gain is
+prefix coefficients remain nonnegative. The resulting lower bound for the
+squared norm is
 \[
  E_{14}+\frac54(.632-.361)^2>1.00020125,
 \]
@@ -2545,28 +2783,30 @@ in the compact proof yields
 where $H(u)=(\sqrt{2-u}-\sqrt{u(1-u)})/\sqrt2$ and
 $R(u)=1-u+u^2/2$. The complete scalar estimate in A5 is
 $.8H(u)-.16R(u)>.295$ for $0<u<1$.
-The weight $.4$ on $Z-P_5/5$ spends $.08<.14$ at $P_5$,
-with zero cross term against the flat block, and gains more than
-$.295-.8(.361)+.032=.0382$. One reference therefore exceeds $.9466$.
+Adding $.4$ times $Z-P_5/5$ reduces the coefficient of $P_5$ by
+$.08<.14$. The correction is orthogonal to the flat block and increases
+the norm bound by more than
+$.295-.8(.361)+.032=.0382$. The resulting lower bound is greater than $.9466$.
 
-The $P_{14}$ coefficient is still unused. If a genuine signed fork had
-cosh at least eleven, its pressure on $P_{15}+s e_{16}$ would exceed
-$3.65$. A weight $.13$ on $P_{15}+s e_{16}-P_{14}$ has residual
-square two and zero cross with the head correction. It would give
+This correction leaves the coefficient of $P_{14}$ unchanged. If a genuine
+fork edge had $\cosh L\ge11$, its edge inequality would give
+$x\cdot(P_{15}+s e_{16})>3.65$. The correction with coefficient $.13$ in direction $P_{15}+s e_{16}-P_{14}$
+has residual square two and is orthogonal to the head correction. It would give
 \[
  \norm{x}^2>.9466+.26(3.65-3.311)-.0338=1.00094.
 \]
-Hence both fork coshes are below eleven, giving the strict fork bound
+Hence the hyperbolic cosines of both fork lengths are below eleven, giving the strict fork bound
 $F,G<121/2$. A5 uses these bounds to exclude cubic fields and every
-nonisolated endpoint role, with full field-square tests and path cycles.
-This is why the reduction produces the actual quadratic, isolated,
-dotted triple of Proposition~\ref{prop:d16reduce}.
+nonisolated endpoint role, with tests for squares in the field and path cycles.
+Thus the defining field is quadratic and all three opposite walls are
+isolated and dotted, as asserted in Proposition~\ref{prop:d16reduce}.
 
 The old connected simple-three system has one raw norm squareclass.
 After its permitted square-two normalization, the isolated head and fork
-raw roots have precisely the spatial parts displayed above. Their
-physically indefinite principal Grams are defined over $\Q(U)$ and
-$\Q(F)$, so actual-field descent proves the asserted field equalities.
+raw roots have precisely the spatial parts displayed above. Their principal
+Gram matrices are indefinite at the distinguished embedding and are defined
+over $\Q(U)$ and $\Q(F)$. Descent therefore proves the asserted equalities
+of defining fields.
 Their original cycles give integral $g,L$ with
 \[
  L_{HF}+g_{HF}=(15UF-32F-8U+16)/4,
@@ -2577,7 +2817,7 @@ quarter-products. The common actual $K$-time line yields the full
 field-square conditions. The geometric meaning of these variables
 is retained through the arithmetic argument.
 
-\subsubsection{Norm bounds, integer orders and valuations}
+\subsubsection{Norms, rings of integers and valuations}
 
 Put
  \[
@@ -2593,10 +2833,10 @@ For a fork put $n=\N F$, $S=\Tr F$ and
  1\le n\le30,\quad5\le S\le60,\qquad
  \N T_H=-N_HA,\quad\N T_F=-4nB.
 \end{equation}
-A nonsquare rational norm disproves a field square; a square norm
-still requires the full square test.
+If an element is a square in the field, its rational norm is a square.
+We use this necessary condition first, and then test squareness in the field.
 
-Use the full integer order of $K=\Q(\sqrt d)$.
+Use the ring of integers of $K=\Q(\sqrt d)$.
 The gap between the embeddings of $U$ is a positive integral
 multiple of $\sqrt\Delta$, so
  \begin{equation}\label{arith:eq:disc118}
@@ -2616,20 +2856,25 @@ the time squares give
  r+s+e+k,\ r+s+e+l\equiv0\pmod2.
 \end{equation}
 Also $s=r$ for $r<e$, $s=e$ for $r>e$, and $s\ge e$ for
- $r=e$. Norm valuations are $\sum f_{\mathfrak p}v_{\mathfrak p}$.
-The quadratic possibilities are inert $(e,f)=(1,2)$, ramified
- $(2,1)$, or two split primes $(1,1)$. No PID or unramifiedness
-assumption enters.
+ $r=e$. For a nonzero $a\in\mathcal O_K$, its norm satisfies
+$v_2(|\N a|)=\sum_{\mathfrak p\mid2}f_{\mathfrak p}v_{\mathfrak p}(a)$,
+where $f_{\mathfrak p}=[\mathcal O_K/\mathfrak p:\mathbb F_2]$ is the
+residue degree.
+If two is inert, the unique prime above it has $(e,f)=(1,2)$.
+If it ramifies, the pair is $(2,1)$; if it splits, both primes have
+$(1,1)$. We use valuations of ideals, so no principal-ideal assumption
+is needed.
 
 
 \subsection{A worked dyadic branch and the final exclusion}
 \label{arith:sec:odd-inert}
-The possible behavior of two is inert, ramified, or split. In each case
-\eqref{eq:valuations} forces divisibility of the fork parameters; their
-strict norm and conjugate bounds then leave short full-integer-ring
-lists. A square rational norm is only a necessary filter. Surviving
-square-norm products still require a square in the actual field, and
-surviving parameters still have to satisfy the original geometry.
+In the quadratic field $K$, the prime two is inert, ramifies, or splits.
+In each case, \eqref{eq:valuations} restricts the valuations of the fork
+parameters $F$ and $G$. Their norm bounds and the bounds at both embeddings
+then leave finitely many possibilities in $\mathcal O_K$. A product of time
+squares must be a square in $K$; having square rational norm is necessary
+but does not suffice. We check whether each product is a square in $K$ and exclude the
+remaining choices by the geometric inequalities for the original vector.
 
 We work out the odd-head-norm branch completely. One elementary strip
 calculation is useful. If $F/4$ is integral, then
@@ -2650,14 +2895,14 @@ K&F\\\hline
 \end{array}
 \]
 Traces $12,13,15$ give discriminants $140,165,221$ and are excluded.
-This uses the full integer order, including half-integral coordinates.
+This uses the ring of integers, including half-integral coordinates.
 
 \subsubsection{Odd norm}
 If $N_H$ is odd, at every dyadic prime $r=s=0$.
 In an inert or split field, \eqref{eq:valuations} makes both fork
 valuations odd and at least three; their norms are divisible by
 64, contrary to $n\le30$.
-Thus two ramifies. Now $k,l$ are even and at least four.
+Thus the prime two ramifies. Now $k,l$ are even and at least four.
 Both fork norms are sixteen and $F/4,G/4$ integral.
 The unit-fork table leaves only $\Q(\sqrt3)$ or $\Q(\sqrt6)$.
 The full head strips with odd norm give
@@ -2679,7 +2924,7 @@ For $U=3+\sqrt6$ the exact time product is
 Its possible rational square parts are 29160 and 29040,
 strictly between $170^2$ and $171^2$, so it is not a field square.
 The remaining triple is $U=5+2\sqrt6$, $F=G=4U$.
-The actual head and two genuine fork edges have coshes
+The hyperbolic cosines of the head and the two fork edge lengths are
  \[
  C_H=(2+\sqrt6)/2>11/5,\qquad
  C_+=C_-=2(2+\sqrt6)>44/5,
@@ -2697,39 +2942,38 @@ One positive reference gives
  \|x\|^2>.61^2+1.40815^2/5+1.54185^2/9
  =1.032821887>1.
 \]
-The last pressure averages the two genuine fork edges, not a virtual
-root. This excludes odd norm.
+The last inequality is obtained by averaging the inequalities from the
+two genuine fork edges. This excludes odd norm.
 
 
 \subsubsection{The remaining dyadic cases}
 Catalogue A6 contains the complete even-norm proof, with its finite strip
 lemmas and all original geometric conditions. Its three branches are:
 \begin{enumerate}[label=(\roman*)]
-\item Inert two: $v_{\mathfrak p}(U)=1$ or $2$, since higher valuation
+\item If the prime two is inert: $v_{\mathfrak p}(U)=1$ or $2$, since higher valuation
 forces $\N U\ge64>21$. At valuation one the exact fork strips and
-full field-square tests exclude every candidate. At valuation two the
+tests for squares in the field exclude every candidate. At valuation two the
 head is $U=4\varphi^2$; a fork would have to be divisible by four,
 contradicting its complete norm-one strip in $\Q(\varphi)$.
-\item Ramified two: the possible head valuations are $1,2,3,4$.
-The first two are excluded by the full strip/square tests. At valuation
+\item If the prime two ramifies: the possible head valuations are $1,2,3,4$.
+The first two are excluded by the bounds on both embeddings and the square conditions. At valuation
 three the head is $4+2\sqrt2$; fork norm and trace congruences exclude
 its remaining possibilities. Valuation four would give the golden head,
 whose dyadic prime is inert.
-\item Split two: the discriminant bound leaves the complete squarefree
+\item If the prime two splits: the discriminant bound leaves the complete squarefree
 list $17,\allowbreak 33,\allowbreak 41,\allowbreak 57,\allowbreak 65,\allowbreak 73,\allowbreak 89,\allowbreak 97,\allowbreak 105,\allowbreak 113$. The head strip is checked in
 $(a+b\sqrt d)/2$, with full parity. Both dyadic primes are retained
 in the valuation argument. The odd-trace cases are separated by
 $v_2(\N U)$, and the sole even-trace head has a separate two-prime
-proof. The final necessary pairs are removed by full field squares or
-by one funded original-vector contradiction.
+proof. Each remaining pair either fails a square condition in the field or
+contradicts a norm inequality for the original vector.
 \end{enumerate}
 The complete field-case and coefficient tables are in A6, with the
-actual strip bounds and excluded endpoints. This proposition is a
-manual finite arithmetic proof using integer traces, norms, valuations
-and exact squares; it is not a new whole-$D_{16}$ census assumption.
+actual strip bounds and excluded endpoints. The proof uses finite lists derived from integer traces, norms, valuations
+and exact squares.
 
-One split-case survivor shows why geometry must remain in the argument.
-The necessary pair is
+One pair in the split case satisfies the arithmetic conditions considered
+so far. We exclude it geometrically. It is
 \[
  K=\Q(\sqrt{57}),\quad U=(9+\sqrt{57})/2,
  \quad F=23+3\sqrt{57}.
@@ -2739,90 +2983,65 @@ first-five reference block with its sum fixed gives
 \[
  E_{14}+\frac54(.577-.361)^2>.96672.
 \]
-A fork of cosh at least nine would have actual signed pressure $>3.577$.
+A fork edge with $\cosh L\ge9$ would give
+$x\cdot(P_{15}+s e_{16})>3.577$ for its sign $s$.
 The separate $.13$ coefficient at $P_{14}$, with residual square two
 and zero cross with the first-block change, would give
 \[
  \norm{x}^2>.96672+.26(3.577-3.311)-.0338=1.00208>1.
 \]
-Thus its cosh is below nine and $F<81/2$, contradicting
-$23+3\sqrt{57}>44$. This illustrates the final geometric consumer
-of a necessary arithmetic survivor, without treating it as a polytope.
+Thus $\cosh L<9$ and $F<81/2$, contradicting
+$23+3\sqrt{57}>44$. Thus this algebraic pair cannot arise from the proposed wall configuration.
 
 \begin{proposition}[Dyadic exclusion]\label{arith:prop:noD16}\label{prop:dyadic}
-The actual whole-$D_{16}$ configuration of Proposition~\ref{prop:d16reduce},
+The $D_{16}$ configuration of Proposition~\ref{prop:d16reduce},
 with its genuine signed walls and original-vector reference data, is
 impossible.
 \end{proposition}
 \begin{proof}
 Odd head norm was excluded above. For even head norm, the complete inert,
-ramified and split cases just specified are proved in A6, Addendum A,
-``Odd head norm and inert two'', ``Even head norm with ramified two''
-and ``The complete split branch''. These exhaust the quadratic fields.
-Every contradiction uses an original cycle, a full field-square condition
-or one funded norm estimate on the same original vector.
+ramified and split cases just specified are proved in A6, Supplement A,
+``Odd head norm and the inert case'', ``Even head norm when the prime two ramifies''
+and ``When the prime two splits''. These exhaust the quadratic fields.
+Each case contradicts an integral cycle condition, a square condition in
+the field, or a norm estimate for the same original vector.
 \end{proof}
 
-The compact theorem first gives $n\le17$. Proposition~\ref{arith:prop:f17}
-and A1--A3 exclude seventeen. Proposition~\ref{arith:prop:f16}, using A4,
-leaves only whole $D_{16}$ in rank sixteen. Its actual-field and wall
-reduction gives Proposition~\ref{prop:d16reduce}, and the exhaustive
-dyadic argument excludes it. Therefore $n\le15$, proving
-Theorem~\ref{thm:main}(iii).
+The compact theorem leaves dimensions $16$ and $17$ to consider.
+The necessary covers in Propositions~\ref{arith:prop:f16}
+and~\ref{arith:prop:f17}, with their field and wall hypotheses,
+give the arithmetic classes of~\cite[\S6]{GraphCertificates}.
+Sixteen classes have local exclusions; the dyadic exclusion above
+is the one for the full diagram $D_{16}$. Each of the other $72$
+has a set of disjoint norm inequalities whose lower bounds sum to
+at least one~\cite[\S8]{GraphCertificates}. For example, in the
+rank-sixteen class $A_{11}+I+T_4$ the joint bound for $A_{11}$ and
+$I$ is $18/25$, while $T_4$ contributes $2/7$. Their sum is
+$176/175$, contradicting~\eqref{eq:disjoint-certificate}.
+The same strict upper bound excludes a class even when the selected
+sum equals one. This proves Theorem~\ref{thm:main}(iii).
 
-\section{Proof catalogue and reproduction}\label{sec:reproduction}
-The complete mathematical supplement is the repository edition fixed in
-\cite{Addenda}. Its Parts I and IV contain the finite-volume proof, Parts II
-and V the compact proof, and Parts III and VI the arithmetic proof. The
-technical propositions invoked here retain their full hypotheses and
-complete proofs there. In particular, the online geometric case analyses
-are as much a part of the argument as the finite computations.
+\section{Supplementary proofs and computations}\label{sec:reproduction}
+The \href{https://github.com/sashakolpakov/CoxeterPolytopes/tree/main/manuscripts/addenda/dimension_bounds_20261030}{GitHub supplement}
+contains the complete case proofs used in this paper. A
+\href{https://github.com/sashakolpakov/CoxeterPolytopes/blob/main/arxiv/hyperbolic_coxeter_dimension_bounds/ADDENDA.md}{guide to the supplementary proofs}
+locates each result: FV1--FV4 concern the finite-volume argument,
+C1--C2 the compact argument, and A0--A6 the arithmetic argument.
 
 The accompanying
-\href{https://github.com/sashakolpakov/CoxeterPolytopes/blob/main/arxiv/hyperbolic_coxeter_dimension_bounds/ADDENDA.md}{proof catalogue}
-assigns FV1--FV4 to the finite-volume propositions, C1--C2 to the compact
-case results, and A0--A6 to the arithmetic component, finite-domain and
-terminal results. It gives exact source labels in the fixed supplement,
-so the reader can pass from a proposition in this article to its detailed
-proof without searching the entire collection. The catalogue also explains
-which central arguments are printed here and which technical proofs are
-supplied online.
+\href{https://github.com/sashakolpakov/CoxeterPolytopes/tree/main/repro/dimension_bounds}{reproduction guide}
+provides the programs, required inputs and instructions for checking
+the finite computations. It distinguishes checking the supplied
+certificates from repeating the searches that produced them. The
+inputs for the four arithmetic computations are included in the
+repository; some larger data sets used elsewhere are not distributed.
+The guide identifies these dependencies explicitly.
 
-\paragraph{A current companion for all three bounds.}
-The entry point
-\href{https://github.com/sashakolpakov/CoxeterPolytopes/tree/main/repro/dimension_bounds}{\path{repro/dimension_bounds/}}
-contains a reader's guide and a machine-readable manifest. For each
-catalogue item it connects the statement, complete proof, exact checker,
-input records and recorded execution; where applicable it also identifies
-the Lean source, premise map, compilation and separate axiom audit.
-The manifest binds retained inputs by hashes and records the pinned Python
-and Lean environments. Its metadata check inspects those bindings without
-rerunning the mathematics. The historical manuscript catalogue keeps its
-original edition selections; in particular, its older compact identifiers
-are not presented as checks of the present bounds $17$ and $15$.
-
-\paragraph{What can be checked.}
-The companion separates reading the written proof, checking a retained
-certificate, regenerating a finite computation and checking a conditional
-formal deduction. The finite-volume current-rule conjunction has recorded
-execution for $259$ scoped units, including all $64$ selected application
-shards. This does not constitute a fresh combined replay of its older
-$146$-job inventory or regeneration of every inherited classification.
-The public companion identifies the small-input checks available from a
-Git checkout and the operations whose larger inputs are not distributed.
-No asset from the separately indexed bulk collection is included in the
-arXiv source archive.
-
-The Lean sources check selected conditional deductions. For compact $17$,
-the scalar and composition modules have separate compilation and actual
-axiom-audit records for ten declarations; the dyadic kernel used for
-arithmetic $15$ has corresponding records for fourteen declarations.
-Their ordinary hypotheses include the indicated geometric, analytic,
-field and finite-data propositions. Those hypotheses must be read in the
-source and premise maps: a printed list of foundational axioms does not
-list theorem parameters. The full written proofs supply the mathematics
-outside these kernels. This editorial revision preserves the existing
-execution records and introduces no new mathematical or Lean execution.
+Selected deductions have also been formalized in Lean. These proofs
+take the indicated geometric, analytic and arithmetic statements as
+hypotheses; they do not constitute a formalization of the entire
+argument. The guide lists the Lean statements and their assumptions,
+together with the corresponding written proofs.
 
 \paragraph{Acknowledgments.}
 The author used OpenAI's GPT-6-astra and GPT-6.1-sol as research and
