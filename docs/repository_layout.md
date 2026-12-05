@@ -15,6 +15,7 @@ research history have distinct homes.
 | `release/manifest.json` | Current manuscript and package index |
 | `release/dimension_bounds/` | Concise-edition preparation and typesetting receipts |
 | `release/linear_programming_dimension_bounds/` | LP submission build and local source-package receipts |
+| `release/hexagon/` | [Hexagon submission history](../release/hexagon/README.md) and consolidated public receipts |
 | `repro/` | Reproduction instructions, pinned requirements, input and archive manifests |
 | `repro/dimension_bounds/` | Current 57/17/15 proposition-to-proof, checker, input and conditional Lean companion |
 | [repro/lp_dimension_bounds/](../repro/lp_dimension_bounds/README.md) | Named disjoint-support witnesses, local exclusion identifiers and exact replay instructions for the compact LP proofs |
@@ -24,7 +25,7 @@ research history have distinct homes.
 | `notes/` | Guide to research notes; local exploratory scripts under ignored `notes/experiments/` |
 | `notes/lp/` | Completed 57/17/15 LP [proof index, reading guide and formulations](../notes/lp/README.md), exact certificates and required manuscript inputs |
 | `docs/history/` | Ignored local session history and byte-verified archives of old publication administration |
-| `.publication/` | Protected prepared bulk archives, primary reference inputs, current delivery pointers and live publication work |
+| `.publication/` | Protected prepared bulk archives, primary reference inputs, generated sites and local publication settings |
 
 ## Historical records and fixed input paths
 
@@ -62,6 +63,18 @@ also retained in the ignored `docs/history/cancelled_dimension_expansion_2026110
 with a per-file manifest and verified byte restoration. They are not current
 submission sources. The original complete proof edition remains available
 in `manuscripts/addenda/dimension_bounds_20261030/`.
+
+The retired Hexagon workflows, raw private receipts and superseded unpacked
+LP submission package are in `docs/history/hexagon_submissions_20261204.tar.gz`.
+The owner-only `docs/history/workspace_consolidation_20261204.json` records
+original paths, relocated public records and verified per-file hashes. The API
+credential is stored separately in `.publication/hexagon/api_key.local`.
+
+The December 3 LP documentation build is at `.publication/lp_v2_docs/` in
+this checkout. Its build receipt already used that relative path. The former
+linked worktree pointed to a commit reachable from `main`. The site files
+were the worktree's only distinct local files and were checked byte-for-byte
+before it was removed.
 
 ## Generated products
 

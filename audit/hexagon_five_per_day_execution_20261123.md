@@ -39,7 +39,7 @@ separately and the parser was corrected. No submission was retried.
 The accepted source/metadata bytes were unaffected. The client's preview
 summary also omits private draft and preview identifiers from future stdout.
 
-The [actual completion summary](../release/hexagon_submission_schedule_20261123/completion_five_per_day_20261123.json)
+The [actual completion summary](../release/hexagon/initial_submissions/completion_five_per_day_20261123.json)
 records a fresh remote status check: the sharp paper `2611.00913v1` is
 published; the ideal-volume and LP papers are under review. Acceptance with
 HTTP 202 is not a publication or correctness claim. The held geometric

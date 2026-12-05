@@ -18,6 +18,8 @@ ignored `dist/`; each current PDF is beside its source in `arxiv/`.
 
 The [v2 submission receipt](linear_programming_dimension_bounds/hexagon_v2_20261203.json)
 binds the 35-page LP manuscript to Hexagon 2611.01157v2.
+The [Hexagon submission history](hexagon/README.md) links the earlier
+submission and correction receipts.
 The [v2 proof data and replay commands](../repro/lp_dimension_bounds/README.md)
 and the [LP proof index](../notes/lp/README.md) identify the computations
 used for the three bounds. The November build and package receipts remain
