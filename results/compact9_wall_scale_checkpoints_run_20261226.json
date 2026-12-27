@@ -1,0 +1,54 @@
+{
+  "status": "PASS_BOUNDED_RESEARCH_CHECK",
+  "command": [
+    "scripts/check_compact_wall_scale_checkpoints.py"
+  ],
+  "elapsed_seconds": 35.466,
+  "peak_process_tree_rss_bytes": 1043464192,
+  "initial_resources": {
+    "free_disk_gib": 23.78,
+    "available_memory_gib": 7.43,
+    "disk_free_bytes": 25533313024,
+    "disk_total_bytes": 994610155520,
+    "available_memory_bytes": 7982694400,
+    "physical_memory_bytes": 25769803776,
+    "free_disk_percent": 2.567168,
+    "available_memory_percent": 30.976931,
+    "resource_policy": {
+      "id": "percentage-v1-20261025",
+      "admission_disk_percent": 2,
+      "admission_memory_percent": 15,
+      "abort_disk_percent": 1,
+      "abort_memory_percent": 6,
+      "cleanup_disk_percent": 2,
+      "rounding_digits": 6,
+      "source_sha256": "51ff53ece114b805c50a79f1e69a72ba4f275296b4239679232fda2c3430114f"
+    }
+  },
+  "wall_limit_seconds": 300,
+  "rss_limit_bytes": 5000000000,
+  "threads": 1,
+  "wall_time_policy": {
+    "source": "User instruction, 22 November 2026",
+    "request": "we need probably 5 minutes or so.",
+    "wall_limit_seconds": 300,
+    "supersedes_scientific_default_seconds": 59,
+    "thread_lock_and_resource_gates_unchanged": true,
+    "memory_policy": "separate explicit 5GB user authorization"
+  },
+  "memory_policy": {
+    "source": "User instruction, 22 November 2026",
+    "request": "you can use up to 5Gb memory",
+    "rss_limit_bytes": 5000000000,
+    "units": "decimal GB; 5,000,000,000 bytes",
+    "supersedes_scientific_default_rss_bytes": 1073741824,
+    "wall_time_thread_lock_and_resource_gates_unchanged": true
+  },
+  "historical_runner_sha256": "4d8a2a74fa9fddcac796ca60f59505e633eb1f9912d4418a4e563debf4594132",
+  "previous_runner_sha256": "dae352803a8834bb892c47d2413de87d67f13996335ef4c437e344cf112e27a8",
+  "stdout_bytes": 987,
+  "stdout": "pureE8Full1 {'D9_1': 0.0, 'E8_0': -0.15874188124890745, 'E8_1': -0.2096574911005874, 'E8_2': -0.21337782470792283, 'E8_3': -0.2094016097847186, 'E8_4': -0.18594121294945815, 'E8_5': -0.21422920426415992, 'E8_6': -0.21702181585233982, 'E8_7': -0.2378603074142851, 'S': -0.18594121294945815, 'long_refined': -0.2265207677149125}\npureE8Polish1 {'D9_1': 0.0, 'E8_0': -0.15874188124890745, 'E8_1': -0.2096574911005874, 'E8_2': -0.21337782470792283, 'E8_3': -0.2094016097847186, 'E8_4': -0.18594121294945815, 'E8_5': -0.21422920426415992, 'E8_6': -0.21702181585233982, 'E8_7': -0.2378603074142851, 'S': -0.18594121294945815, 'long_refined': -0.2265207677149125}\npureE8Local1 {'D9_1': 0.0, 'E8_0': -0.15874097877538057, 'E8_1': -0.20965656189321003, 'E8_2': -0.21337690502830328, 'E8_3': -0.20940087894159298, 'E8_4': -0.18594466177810445, 'E8_5': -0.21422825981941435, 'E8_6': -0.21702069977025965, 'E8_7': -0.23785934044793644, 'S': -0.18594466177810445, 'long_refined': -0.2265244066500713}\n",
+  "runner_sha256": "7dff95917bb7cf6eb84f772e7a26aed4b936439b6a5fb1a7107eba444aede386",
+  "checker_sha256": "7ee7de035a6d1347dc0a6522bea06a770f5c7379c6fefd149597b793daaae2fb",
+  "lock_owner": "wrapper"
+}

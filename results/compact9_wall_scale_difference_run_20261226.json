@@ -1,0 +1,54 @@
+{
+  "status": "PASS_BOUNDED_RESEARCH_CHECK",
+  "command": [
+    "scripts/check_compact_wall_scale_difference.py"
+  ],
+  "elapsed_seconds": 7.367,
+  "peak_process_tree_rss_bytes": 65273856,
+  "initial_resources": {
+    "free_disk_gib": 23.78,
+    "available_memory_gib": 7.77,
+    "disk_free_bytes": 25532399616,
+    "disk_total_bytes": 994610155520,
+    "available_memory_bytes": 8343158784,
+    "physical_memory_bytes": 25769803776,
+    "free_disk_percent": 2.567076,
+    "available_memory_percent": 32.375717,
+    "resource_policy": {
+      "id": "percentage-v1-20261025",
+      "admission_disk_percent": 2,
+      "admission_memory_percent": 15,
+      "abort_disk_percent": 1,
+      "abort_memory_percent": 6,
+      "cleanup_disk_percent": 2,
+      "rounding_digits": 6,
+      "source_sha256": "51ff53ece114b805c50a79f1e69a72ba4f275296b4239679232fda2c3430114f"
+    }
+  },
+  "wall_limit_seconds": 300,
+  "rss_limit_bytes": 5000000000,
+  "threads": 1,
+  "wall_time_policy": {
+    "source": "User instruction, 22 November 2026",
+    "request": "we need probably 5 minutes or so.",
+    "wall_limit_seconds": 300,
+    "supersedes_scientific_default_seconds": 59,
+    "thread_lock_and_resource_gates_unchanged": true,
+    "memory_policy": "separate explicit 5GB user authorization"
+  },
+  "memory_policy": {
+    "source": "User instruction, 22 November 2026",
+    "request": "you can use up to 5Gb memory",
+    "rss_limit_bytes": 5000000000,
+    "units": "decimal GB; 5,000,000,000 bytes",
+    "supersedes_scientific_default_rss_bytes": 1073741824,
+    "wall_time_thread_lock_and_resource_gates_unchanged": true
+  },
+  "historical_runner_sha256": "4d8a2a74fa9fddcac796ca60f59505e633eb1f9912d4418a4e563debf4594132",
+  "previous_runner_sha256": "dae352803a8834bb892c47d2413de87d67f13996335ef4c437e344cf112e27a8",
+  "stdout_bytes": 1350,
+  "stdout": "pureE8Cap1 {'E8_1': -0.012198618499077812, 'E8_2': -0.020399914283593615, 'E8_3': -0.021877654295977888, 'E8_4': -0.011905381446953031, 'E8_5': -0.029993544035990895, 'E8_6': -0.030624478196528217, 'E8_7': -0.04677740713978324, 'long_refined': -0.05249078752070019, 'S': -0.011905381446953031}\npureE8Limit2 {'E8_1': -0.01208357151269858, 'E8_2': -0.01900423175361171, 'E8_3': -0.022494866262648253, 'E8_4': -0.011020778204182485, 'E8_5': -0.030185152451752545, 'E8_6': -0.02989898236316274, 'E8_7': -0.04606694905916474, 'long_refined': -0.05192785569572665, 'S': -0.011020778204182485}\npureD9Cap1 {'D9_1': -0.010669097934136704, 'S': -0.010669097934136704}\npureD9Limit1 {'D9_1': -0.01374483218005773, 'S': -0.01374483218005773}\npureE8Fit1 {'E8_1': -0.012198618499077812, 'E8_2': -0.020399914283593615, 'E8_3': -0.021877654295977888, 'E8_4': -0.011905381446953031, 'E8_5': -0.029993544035990895, 'E8_6': -0.030624478196528217, 'E8_7': -0.04677740713978324, 'long_refined': -0.05249078752070019, 'S': -0.011905381446953031}\nmixed_sample {'E8_1': -0.006052571411322343, 'E8_2': -0.009632961113991659, 'E8_3': -0.01118956950944878, 'E8_4': -0.005593320656100981, 'E8_5': -0.015074612936898617, 'E8_6': -0.015017506415959383, 'E8_7': -0.023100079974640354, 'D9_1': -0.006685995683596879, 'long_refined': -0.026016702706454595, 'S': -0.01227931633969786}\n",
+  "runner_sha256": "7dff95917bb7cf6eb84f772e7a26aed4b936439b6a5fb1a7107eba444aede386",
+  "checker_sha256": "5b2e47ec271744300f73fbce50e99f4124e4d0597181777ccd1e2906a19c2ee8",
+  "lock_owner": "wrapper"
+}

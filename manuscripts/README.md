@@ -7,8 +7,8 @@ existing three paper families. Each source folder has `main.tex`,
 `references.bib` and a generated `main.bbl`.
 One combined article joins the finite-volume, compact
 and compact arithmetic dimension proofs; the two right-angled articles remain
-separate submissions. An LP companion treats the same three dimension bounds
-through a common certificate framework. Each current PDF is kept beside its
+separate submissions. The LP companion treats a sharp bound of 21 in
+finite volume and the two compact bounds of 17 and 15. Each current PDF is kept beside its
 source in `arxiv/`.
 
 The [concise 57/17/15 submission edition](../arxiv/hyperbolic_coxeter_dimension_bounds/README.md)
@@ -23,7 +23,7 @@ remains the proof addendum, with its [source](addenda/dimension_bounds_20261030/
 | Dimension bounds 57 / 17 / 15 | [45 pages](../arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf) | [main.tex](../arxiv/hyperbolic_coxeter_dimension_bounds/main.tex) |
 | Sharp right-angled dimensions 8 / 4 | [6 pages, 2 figures](../arxiv/sharp_dimension_bounds_8_and_4/main.pdf) | [main.tex](../arxiv/sharp_dimension_bounds_8_and_4/main.tex) |
 | On the second smallest ideal right-angled hyperbolic four-polytope | [18 pages, 5 figures](../arxiv/ideal_four_dimensional_volume_and_structure/main.pdf) | [main.tex](../arxiv/ideal_four_dimensional_volume_and_structure/main.tex) |
-| Linear programming certificates for dimension bounds of hyperbolic Coxeter polytopes | [35 pages](../arxiv/linear_programming_dimension_bounds/main.pdf) | [main.tex](../arxiv/linear_programming_dimension_bounds/main.tex) |
+| Linear programming certificates for dimension bounds of hyperbolic Coxeter polytopes | [74 pages](../arxiv/linear_programming_dimension_bounds/main.pdf) | [main.tex](../arxiv/linear_programming_dimension_bounds/main.tex) |
 
 The complete proof addendum has 76 pages of main exposition, followed by the complete
 case appendices from page 77. The appendices supply necessary proof steps.
@@ -58,26 +58,25 @@ inputs within the same paper families. Use the
 
 ## LP companion manuscript
 
-The prepared [Linear programming certificates for dimension bounds of
-hyperbolic Coxeter polytopes](../arxiv/linear_programming_dimension_bounds/main.pdf)
-is a 35-page companion in the dimension-bound family. It derives 57/17/15
-from local inequalities by linear programming. For each of 678 compact
-classes and 72 additional arithmetic classes, it identifies local
-inequalities with disjoint supports whose lower bounds sum to at least
-one. The other 167 classes have explicit local exclusions.
+The [74-page LP companion](../arxiv/linear_programming_dimension_bounds/main.pdf)
+uses a vertex of maximum height in [§3, pp. 4–55](../arxiv/linear_programming_dimension_bounds/main.pdf#page=4).
+The descent and the symmetric LP for the remaining systems yield the
+sharp bound of **21**. The [proof map](linear_programming_dimension_bounds/README.md)
+distinguishes these inputs from the exact checks in dimensions 22–25.
+
+For **17** and **15**, §§4–6 give disjoint selections of local inequalities
+in 678 compact classes and 72 additional arithmetic classes. Local
+theorems exclude the other 167 classes.
 [Named witnesses](../repro/lp_dimension_bounds/disjoint_supports.json) ·
 [Verification guide](../repro/lp_dimension_bounds/README.md)
 
-The
-[short reading guide](../notes/lp/LP_READING_GUIDE.md) explains the variables,
+The [short reading guide](../notes/lp/LP_READING_GUIDE.md) explains the variables,
 dual certificates and diagram markings. The article states the local
 geometric hypotheses, exhaustive configuration classes and numerical
 inequalities, and gives worked certificates.
 [Submission sources and build instructions](../arxiv/linear_programming_dimension_bounds/README.md)
 are kept with the canonical PDF. The
-[completed LP proof index](../notes/lp/README.md) and
-[exact recovery records](../notes/lp/existing_proof_lp_recovery_results_20261118.md)
+[LP proof index](../notes/lp/README.md) and
+[historical recovery records](../notes/lp/existing_proof_lp_recovery_results_20261118.md)
 identify the retained formulations, certificates and verification scopes.
-The [working reference](linear_programming_dimension_bounds/README.md)
-uses the submission source and identifies the November editions reviewed
-in the historical records.
+The proof map also identifies the archived November editions and Hexagon v2.

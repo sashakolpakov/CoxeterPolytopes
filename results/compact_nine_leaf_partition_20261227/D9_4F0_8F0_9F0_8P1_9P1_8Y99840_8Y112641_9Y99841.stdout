@@ -1,0 +1,81 @@
+dimension 9 energy < 10000/10000 pure side 1 cap 1 face 1 simple 1
+NEAR DIAMETER 9 energy > 9917/10000
+geometric subdomain 1L50,1L80,1F0,2C10,1Y122880,1Y143360,2F1,1Y155640,1Y159091,2C31,2L30,2L41,1Y155960,1Y155971,1P1,4F0,8F0,9F0,8P1,9P1,8Y99840,8Y112641,9Y99841
+INHERITED ENERGY 9917/10000
+TRIAL FACE COSTS 715/1000 800/1000 8500/10000
+TRIAL HEIGHT ONLY 420/1000
+D9 side 0 axis profiles 1006 labels 10+ slices 4
+INCIDENT FACE 5 mask 480 floor 9100/10000
+D9 prism floor 9100 rows 45
+D9 radius rows 19
+individual profiles 386 cells 511 sizes 1/1/0 1/0/1 101/35/1 41/41/0 140/44/1 139/47/2 88/34/1 1/1/0 2/2/0 checks 771 exact 519 seconds 0.05
+conditional 1 1[1=d,]/1@0.951926 rows 281 price? 0.90087167 X 0.61910924,0.82324922,0.85181475,0.85379787,0.83264134,0.81309261,0.80151148,0.7438686,0.7441002
+ axis 2 total 1 dotted 0 2[2=4,3=3,]/6
+ axis 3 total 1 dotted 0 2[2=4,3=3,]/6
+ axis 4 total 33 dotted 33 4[4=d,]/8@0.204234:0.25 4[4=d,]/8@0.25:0.5 4[4=d,]/8@0.5:0.649952
+ axis 5 total 110 dotted 51 5[5=9,]/16 5[5=10,]/16 5[5=11+,]/16
+ axis 6 total 120 dotted 49 5[5=4,6=3,]/48 6[6=5,]/32 6[6=7,]/32
+ axis 7 total 70 dotted 31 6[6=4,7=3,]/96 7[7=11+,]/64 7[7=d,]/64@0.448333:0.5
+ axis 8 total 1 dotted 1 8[8=d,]/128@0.609375:0.6875
+ axis 9 total 2 dotted 2 9[9=d,]/256@0.392557:0.5 9[9=d,]/256@0.5:0.609375
+conditional 2 1[1=d,]/1@0.951926 2[2=4,3=3,]/6 rows 485 price? 0.90337053 X 0.61305734,0.82401426,0.85928412,0.85472654,0.83343227,0.81349756,0.80192596,0.7441002,0.7441002
+ axis 4 total 82 dotted 82 4[4=d,]/8@0.204234:0.25 4[4=d,]/8@0.25:0.5 4[4=d,]/8@0.5:0.583661
+ axis 5 total 123 dotted 64 5[5=9,]/16 5[5=10,]/16 5[5=11+,]/16
+ axis 6 total 120 dotted 49 5[5=4,6=3,]/48 6[6=5,]/32 6[6=7,]/32
+ axis 7 total 70 dotted 31 6[6=4,7=3,]/96 7[7=11+,]/64 7[7=d,]/64@0.448475:0.5
+ axis 8 total 1 dotted 1 8[8=d,]/128@0.609375:0.6875
+ axis 9 total 2 dotted 2 9[9=d,]/256@0.446381:0.5 9[9=d,]/256@0.5:0.609375
+conditional 3 1[1=d,]/1@0.951926 2[2=4,3=3,]/6 8[8=d,]/128@0.609375:0.6875 rows 927 price? 0.93755737 X 0.59070726,0.7999013,0.85693215,0.86744878,0.85742607,0.84686515,0.84343227,0.80990799,0.78251638
+ axis 4 total 42 dotted 42 4[4=d,]/8@0.28516:0.5 4[4=d,]/8@0.5:0.583661 4[4=d,]/8@0.649952
+ axis 5 total 119 dotted 61 5[5=10,]/16 5[5=11+,]/16 5[5=d,]/16@0.27657:0.5
+ axis 6 total 119 dotted 49 5[5=4,6=3,]/48 6[6=5,]/32 6[6=7,]/32
+ axis 7 total 71 dotted 32 6[6=4,7=3,]/96 7[7=11+,]/64 7[7=d,]/64@0.448965:0.5
+ axis 9 total 2 dotted 2 9[9=d,]/256@0.446381:0.5 9[9=d,]/256@0.5:0.609375
+Directed test 8/9 active 4 live 8 of 9 [0.41425742:0.66281187] [0.24203487:0.58382789,1=0.5] [0.25858056:0.32318338,1=0.5,8=0.5] [0.29547968,1=0.70710678] [0.225:0.40149162,2=0.5] [0.24735084:0.28041596,6=0.5] [0.3:0.49143515,7=0.5] [0.22893383:0.36629413,7=0.5,8=0.5] [0.32148895:0.51438232,8=0.5]
+Directed test 8/9 active 4 live 9 of 9 [0.40089512:0.6414322] [0.22717472:0.58382789,1=0.5] [0.22627916:0.32318338,1=0.5,8=0.5] [0.241627:0.29547968,1=0.70710678] [0.225:0.40149162,2=0.5] [0.21428571:0.34654621,6=0.5] [0.225:0.49143515,7=0.5] [0.22893383:0.36629413,7=0.5,8=0.5] [0.32174246:0.45043945,8=0.5]
+Joint family axis 4 band count 3 known 4 vertex 2044 [0.17423553,11=0.5] [0.18920585,3=0.5] [0.10819419,3=0.5,5=0.5]
+conditional 5 1[1=d,]/1@0.951926 2[2=4,3=3,]/6 8[8=d,]/128@0.609375:0.6875 9[9=d,]/256@0.5:0.609375 rows 1238 price? 0.99233467 X 0.59321063,0.77977934,0.86752976,0.92771022,0.90217496,0.88528722,0.8767564,0.81003597,0.83720191
+ axis 4 total 26 dotted 26 4[4=d,]/8@0.358413:0.5 4[4=d,]/8@0.5:0.583661 4[4=d,]/8@0.828427
+ axis 5 total 60 dotted 29 5[5=11+,]/16 5[5=d,]/16@0.414385:0.5 5[5=d,]/16@0.5:0.75
+ axis 6 total 54 dotted 19 5[5=4,6=3,]/48 6[6=11+,]/32 6[6=d,]/32@0.544289:0.75
+ axis 7 total 25 dotted 13 7[7=11+,]/64 7[7=d,]/64@0.651419:0.75 7[7=d,]/64@0.75:1
+Directed test 8/9 active 4 live 8 of 8 [0.46044679:0.61392905] [0.30289963:0.58382789,1=0.5] [0.25349283:0.32318338,1=0.5,8=0.5] [0.29547968,1=0.70710678] [0.225:0.40149162,2=0.5] [0.3:0.49143515,7=0.5] [0.3363474:0.36629413,7=0.5,8=0.5] [0.3494751:0.4659668,8=0.5]
+Joint family axis 4 band count 3 known 4 vertex 2044 [0.17423553,11=0.5] [0.18920585,3=0.5] [0.10819419,3=0.5,5=0.5]
+conditional 6 1[1=d,]/1@0.951926 2[2=4,3=3,]/6 8[8=d,]/128@0.609375:0.6875 9[9=d,]/256@0.554688:0.609375 rows 1277 price? 0.99233467 X 0.59321063,0.77977934,0.86752976,0.92771022,0.90217496,0.88528722,0.8767564,0.81003597,0.83720191
+ axis 4 total 26 dotted 26 4[4=d,]/8@0.358413:0.5 4[4=d,]/8@0.5:0.583661 4[4=d,]/8@0.828427
+ axis 5 total 60 dotted 29 5[5=11+,]/16 5[5=d,]/16@0.414385:0.5 5[5=d,]/16@0.5:0.75
+ axis 6 total 52 dotted 19 5[5=4,6=3,]/48 6[6=11+,]/32 6[6=d,]/32@0.544289:0.75
+ axis 7 total 21 dotted 11 7[7=11+,]/64 7[7=d,]/64@0.651419:0.75 7[7=d,9=3,]/64@0.6:0.716197
+Directed test 8/9 active 5 live 7 of 7 [0.46044679:0.61392905] [0.30289963:0.58382789,1=0.5] [0.25349283:0.32318338,1=0.5,8=0.5] [0.29547968,1=0.70710678] [0.225:0.40149162,2=0.5] [0.30714697:0.49143515,7=0.5] [0.3494751:0.4659668,8=0.5]
+Directed test 8/9 active 5 live 8 of 8 [0.46044679:0.61392905] [0.30289963:0.58382789,1=0.5] [0.25349283:0.32318338,1=0.5,8=0.5] [0.2680175:0.29547968,1=0.70710678] [0.225:0.40149162,2=0.5] [0.30714697:0.49143515,7=0.5] [0.3363474:0.36629413,7=0.5,8=0.5] [0.3494751:0.4659668,8=0.5]
+Joint family axis 4 band count 3 known 5 vertex 2044 [0.17423553,11=0.5] [0.18920585,3=0.5] [0.10819419,3=0.5,5=0.5]
+conditional 15 1[1=d,]/1@0.951926 2[2=4,3=3,]/6 8[8=d,]/128@0.609375:0.6875 9[9=d,]/256@0.554688:0.609375 7[1=3,7=d,]/64@0.7:0.933333 rows 1756 price? 0.99244736 X 0.58914075,0.77880797,0.86508154,0.92842723,0.90416778,0.88783241,0.87978493,0.8122635,0.83720191
+ axis 4 total 26 dotted 26 4[4=d,]/8@0.358626:0.5 4[4=d,]/8@0.5:0.583661 4[4=d,]/8@0.828427
+ axis 5 total 60 dotted 29 5[5=11+,]/16 5[5=d,]/16@0.414385:0.5 5[5=d,]/16@0.5:0.75
+ axis 6 total 44 dotted 20 5[5=4,6=3,]/48 6[6=d,]/32@0.544289:0.75 6[6=d,]/32@0.75:0.886926
+Directed test 8/9 active 5 live 6 of 6 [0.46044679:0.61392905] [0.30289963:0.58382789,1=0.5] [0.25349283:0.32318338,1=0.5,8=0.5] [0.26937165:0.40149162,2=0.5] [0.30714697:0.49143515,7=0.5] [0.3494751:0.4659668,8=0.5]
+root 1 1[1=d,]/1@0.951904:0.951965 nodes 32 boxes 0 unresolved 0 seconds 8.201
+continuations
+Pending steps 32 corners 3732 alternatives 352 rows 0 rejected 0 cuts
+Directed supports 0/10 live 114 skipped 0 removed 1 axes 10/10 rows 348 mixed 11 singles 3 direct 0/0
+Corner exits 1/12/32 fixed 7 added 502 samples 0/0
+Simultaneous turns 0/12
+Additional exits 5/26/44/12 continued 4/21 1/4=5
+Joint returns 34/123 tried 169 corners 165 ruled out 6 next 40/845 saved 20952 4/1=21 4/3=2 4/4=5 4/6=2 4/7=1 8/2=2 8/4=7
+Exit contacts 43261/137371 lifts 208296 prices 531638 gaps
+Broad turns 0/6
+Earlier turns 9 partial 0 final 112/300 splits 462 LP families 7/8=4/10
+Gale directions 25 prices 105 pivots 1561 splits 33 gains 5 faces 25 branches 7
+Retained projection 112 gaps 285
+Reverse contacts 278/30150 narrowed 12 lost 4047 rows
+Turn core 167 active 6101 parents 1289527 chords 0/0 repeats 7/8=4 8/9=4 9/8=1
+Turn axes 2127 nodes 43739 LPs 42542 hits 138 closed 0 rows 6446336 onward 11/242
+Unscaled contacts 202602 multiple 28796 isolated 23576 tails 1483
+Finite turns 38313 removed 6843 split 0
+Diameter prices 28 raised 24 local 164 peak 9990 angular 25
+Corner fronts 178 vertices 1152 boundary 7238 locked 1 lost 0 contacts 0 added 0 priced 0 closed 0 single 0 many 60
+Turn hull 1123 complete 533 LPs 120484 rows 0 single 71 joined 19 ruled 41 blocks 0 budget 590
+costs ms other=7406 price=565 pair=30 wall=42 contract=7 shift=5 extension=0 arc=3 angles=0 reprice=0 pack=67 chart=22 marginal=4 foot=0 polygon=0 three=0 fixed=0 parts=0 pivot=4 move=11 shadow=27 tree=0
+visited 1/1 1/1 1/1 2/4 2/25 0/0 0/0 0/0 0/0 before spacing 2
+conditional scope 511 axis 1 restriction 0 roots 1 nodes 32 complete 0 boxes 0 open 0 checks 88257 exact 48297 fan 0/473/89/3625 vectors 0/6/9628 ranges 33016/48224 simultaneous 0/0/0/0/0 mutual 0/0/0/0/0/0 extensions 0/0/0/0/0 common_prices 0/0 supports 151/3455/8200 assigned 458/709 memo 3980/7619 radial 12182 energy caps 30 labeled 0 affine 1704/4195 links 0/0 released 2 quantized 1651/6/0/0/16294 farther 0/0/0/0 combined 0 turned 0/0/0/0 sections 0/0/0/0/4 tubes 0/0/0/0/0/0/0/0 direct 0/0 recent 0/0 return_side 686/24/2994/320 return_price 3420/2739/443 stairs 595/152/2088/1967/3427/20336/2714/2175 jumps 888/14817/772 simply 0/30/0/13 cliques 0/0 hidden_returns 0/0/0/0/0 ratios 5686/28735/19689/19616/0 scales 9208/2741/8430/7412 energy_at 0/0/0/0/0 projection_steps 34372/273631/7496/183/618/0 new_slots 1326/0/0 fibre 0/0/0/0/0/0 ray_clip 437/19/437 ray_rows 56/118/56/45/262/28 face_frames 1/7/7/35/7 triangle_bases 0/0 joint_triangle 0/0/0/0 moving_faces 0/0/0/1641/262 polygon_moves 0/8/2/189 strip_rows 5880/0/5880 triangle_strip 0/0/0/0 triangle_ends 0/0/0/0/0/0/0 hidden_pair 0/0/0/0/0 cells 279/1/4098/46 finite_levels 20758/66692 reverse 47414/2368 occupied 0/94/27/5985 small_face 0/0/0 exit_ranges 0/0/0/0/0 exit_caps 0/0/0/0/0/0 tied_axes 0/23/0/0/3663/65 forks 0/173/0/0 original_steps 0/0/0/0/0/0/0 second_lifts 0/0/0/0/0/0 products 1/6/588/135/84/16 frames 28/233 bundles 2961/72/72/78 triple 0/0 cone cuts 36/266 visible 860/2940 angle 2224/0 hull 33 pair cuts 211/0 chart 587/277 next 0/0/0/0 propagated 537/0 polished 0 retuned 0 repeated 0/0 urgent 0/1672 window 0/0/0/0 promoted 0/2/2 points 0/0/0/0/0 induced 0/0/0/0/0/0/0/0 extra 0/0/0/0/0/0 exterior 0/0 continued 0/0 rotation 211/283/1055 edge_sum 1361/1361 distances 777/12 block_join 0/0/0/0 pair_return 21 block_moves 0/0/0/0/0/0 ambient_lp 0/0/0/0/0/0/0/0/0/0/0 window_lift 0/0/0/0 recovered_pairs 0/0 restored 0/0/0 hidden_axis 0/0/0 grid_prices 0/0 path_grid 261/0/415/59 common_table 0/0/0/0/0 lifted_again 0 transverse_step 0/0/0/0 openings 4404/333 exchange 1135 shared 1242/23/0/0/38 secants 28/28/262 borrowed 21479/52182 reuse 168 skipped 224 normal 27 parent 36 closed by shifts 0 rescued 0/0 pieces 71202/1908/0/0 triangular 0/0 curves 136/6/272/0 endpoint_dual 0/0/0/0/0/0/0 paths 0/0/0/0 angles 0/0 chords 1291291 thresholds 0 displaced 2834 tree rows 6 orientations 2 mirrored 0 recovered 0 tested 1865 partial 0/0 feet 0/0 arm_delta 0/0/0 common_delta 0/0/0 return_delta 0/0/0 foot_direction 0/0/0 gap_comparison 0/0/0/0/0/0 cross_strip 0/0/0/0/0 bridges 0/0/0/0 fixed 3/60 link 0/0 shared_edge 0/0/0/0/0 gaps 0/0/0/0/0/0/0/0 cluster 0/187/220/0/33 tilted 132/338/643/464 quiet 87937/137771 matched 1534/774391/3421 outside 0/0/0/0 endpoints 0/0/0/0/0/0 axis cuts 0 strips 15 seconds 8.201
+REGION_COVERED

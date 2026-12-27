@@ -1,0 +1,100 @@
+{
+  "accepted_bounds_changed": false,
+  "files": {
+    "basis.json": "917d4247313b7c4073e235e909938a762b51ea854a2395b0c36c5f9ca4a93e53",
+    "candidate.exact.json": "e44ce18433676d131786b3b2718c40528ff9c3e561179e18996c57daa30c6fcd",
+    "directions.json": "3961f9b42bfa5910ce4bf26f6af5901b6b670bfbbdf2e066f89ab6134ffe30e7",
+    "highs.log": "d91ce4bc1fa02ec05038760b3217d6a1aae3ac88b1be89fcadd73ef39032ec1a",
+    "proposal.json": "f212233a4e402a24fd54d5768c360bae28de402dda15456a4e4b03c6c8beaadb",
+    "selection.json": "a48fac86a3a0ffd67712191cc6db083c8a5cbe68b120a33b60642449ec06e5d6",
+    "slack.exact.json": "13903b3740a198961fab1e05eb9049a0d6cffad41758a456306dfa5dfb406c53",
+    "source.json": "d525ff0bf869082bfc3e994e8cc8f639cf9d1b5fbdbe4c58d72b9758acfe7953"
+  },
+  "full_primal_claimed": false,
+  "root": "total",
+  "source_sha256": "e13dca3f0cca425ec0f0e5f39b4e04b894ab328bdfccb56a3c082e91a2e9bf2a",
+  "status": "EXACT_ORIGINAL_RATIO_IDENTITIES_CHECKED",
+  "trials": {
+    "slack": {
+      "attempts": [
+        {
+          "repairs": [
+            {
+              "alpha": "1",
+              "payments": 4602,
+              "start": "251967043006684648533499030564868479457261/579485040640000000000000000000000000000000",
+              "upper": "1175321284298222777141425706085351504029208043/2702138744504320000000000000000000000000000000"
+            },
+            {
+              "alpha": "1/16",
+              "payments": 3673,
+              "start": "150392022758070653787542374035521990045286086219/345873759296552960000000000000000000000000000000",
+              "upper": "150394383344823505681310502659483860217446086219/345873759296552960000000000000000000000000000000"
+            }
+          ],
+          "search": {
+            "api": "HighsStatus.kWarning",
+            "basis_valid": true,
+            "directions": "0f65e3acdb6d5dee62f692f77fe8b74cd5d6043530b75b445615b07c165c81de",
+            "estimated_increment": -6.07016853234605e-06,
+            "ipm": 0,
+            "moves": 183336,
+            "numerical_only": true,
+            "options": {
+              "dual_feasibility_tolerance": 1e-09,
+              "log_file": "/Users/sasha/CoxeterPolytopes/results/compact_distance_20261223/n9/tube1lp/increment1/highs.log",
+              "log_to_console": false,
+              "parallel": "off",
+              "presolve": "off",
+              "primal_feasibility_tolerance": 1e-08,
+              "run_crossover": "off",
+              "simplex_strategy": 4,
+              "small_matrix_value": 1e-12,
+              "solver": "simplex",
+              "threads": 1,
+              "time_limit": 180.0
+            },
+            "seconds": 180.11662158399122,
+            "simplex": 46035,
+            "status": "HighsModelStatus.kTimeLimit",
+            "terms": 3661722,
+            "value_valid": true
+          }
+        }
+      ],
+      "comparison": {
+        "candidate": "150394383344823505681310502659483860217446086219/345873759296552960000000000000000000000000000000",
+        "candidate_verification": {
+          "all_coefficients_zero": true,
+          "columns": 122654,
+          "constant_zero": true,
+          "equations": 27527,
+          "inequalities": 676946,
+          "nonzero_prices": 269172,
+          "scalar_signs_checked": true
+        },
+        "improved": false,
+        "prior": "1804705845577590907630703695351425744481439/4150485111558635520000000000000000000000000",
+        "prior_verification": {
+          "all_coefficients_zero": true,
+          "columns": 122654,
+          "constant_zero": true,
+          "equations": 27527,
+          "inequalities": 676946,
+          "nonzero_prices": 259761,
+          "scalar_signs_checked": true
+        }
+      },
+      "upper": "1804705845577590907630703695351425744481439/4150485111558635520000000000000000000000000",
+      "verification": {
+        "all_coefficients_zero": true,
+        "columns": 122654,
+        "constant_zero": true,
+        "equations": 27527,
+        "inequalities": 676946,
+        "nonzero_prices": 259761,
+        "scalar_signs_checked": true
+      }
+    }
+  }
+}

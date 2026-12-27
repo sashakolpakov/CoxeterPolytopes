@@ -1,0 +1,13 @@
+# Excluding the fifteen-facet class in the ordinary count LP
+
+Use the exact dimension-nine count projection whose saved positive optimum is \(1/164\). Its objective is the chamber count \(X=\texttt{face_units_0}\); the total vertex count \(\texttt{face_units_9}\) is at most one. On a single chamber of ordinary weight \(w\), \(X=w\), \(\texttt{face_units_1}=Nw\) where \(N\) is the number of facets, and \(\texttt{link_g_9_6_0}=\mathbf1_{\{N=15\}}w\). Here \(6=15-9\) is the surplus and the zeroth \(g\)-entry of any chamber is one. A geometric lift can always be scaled by \(1/V\) for its number \(V>0\) of vertices. The [parent count projection](../../results/compact_distance_20261223/n9/gale2lp/edgecount1/result.json) includes all 26 free feature equalities and is a relaxation of the complete all-vertices census.
+
+The [fifteen-facet exclusion](compact_fifteen_exclusion.md) and the [previous facet floor](compact_angular_fourteen.md) give the two original-coordinate rows
+\[
+     \texttt{link_g_9_6_0}=0,\qquad \texttt{face_units_1}-16X\ge0.
+\]
+Each holds pointwise and under nonnegative mixtures. They require no upper bound on \(N\) or the Coxeter labels. On the previously verified positive optimizer the first row has nonzero residual \(182277768374/46043868052041\). The saved mixture with the zero-chamber direction also has positive residual. The direction itself has zero mass in this class. The geometric coverage and inherited reductions remain subject to independent review.
+
+The [reoptimization program](../../scripts/reoptimize_compact_fifteen_count.py) checks the registered census source, its matching solver preflight, the selected row inventory, and the original rational primal and dual. The saved scalar LP has no metadata; the program restores the original names and moment registry of just its retained coordinates and equations for registration. Every prior scalar coefficient, original objective, free coordinate, normalization and feature equation is preserved. Boundary, tail and zero-weight controls accompany the new rows. The selected child receives its own fixed-scope registration and an immediate exact upper bound by extending the parent dual with zero prices. The rational scalar SoPlex optimizer reads every row of this child, and its output is checked again against the saved newly registered coordinates.
+
+The optimization measures chambers per unit total vertex count on this selected projection. Any certified positive primal vector is an assignment to the selected LP. Feasibility on omitted census rows and on the separate diameter SDP would require additional verification.

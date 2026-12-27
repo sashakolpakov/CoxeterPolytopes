@@ -1,12 +1,11 @@
 What has actually been verified
 ===============================
 
-Updated 4 December 2026. The repository contains internally reviewed
+Updated 25 December 2026. The repository contains internally reviewed
 written arguments, scoped exact computations, selected conditional Lean
 kernels and matching compiled PDFs. Each has its own evidence. No
 complete geometric formalization or fresh combined whole-manuscript
-runtime PASS is claimed. The new illustrations and documentation add
-explanation without a new mathematical replay or a new bound.
+runtime PASS is claimed.
 
 .. figure:: _static/evidence-layers.svg
    :alt: Written proof, exact computation and conditional Lean are distinct evidence layers; byte bindings connect them to manuscript and site publication records without implying mathematical validation.
@@ -66,7 +65,7 @@ binds each source to its PDF and build receipt.
    :header-rows: 1
    :widths: 32 10 15 43
 
-   * - Submission
+   * - Manuscript
      - Pages
      - Warnings
      - Build receipt
@@ -82,11 +81,10 @@ binds each source to its PDF and build receipt.
      - 45
      - None
      - :download:`4 December build <../../release/dimension_bounds/build_graph_release_20261204.json>`.
-   * - LP certificates for dimension bounds 57/17/15
-     - 35
-     - See receipt
-     - :download:`LP v2 build <../../release/linear_programming_dimension_bounds/build_graph_v2_20261203.json>` and
-       :download:`source-package receipt <../../release/linear_programming_dimension_bounds/package_graph_v2_20261203.json>`.
+   * - LP companion, working revision
+     - 74
+     - None
+     - :download:`Revised LP build <../../release/linear_programming_dimension_bounds/build_compactcentre_20261225.json>` and :download:`local package <../../release/linear_programming_dimension_bounds/package_compactcentre_20261225.json>`.
 
 The complete geometric supplement has 565 pages. Its
 :download:`4 December build <../../results/dimension_graph_supplement_build_20261204.json>`
@@ -107,22 +105,12 @@ no undefined references or citations, and Type 1 fonts. Their temporary build
 products were removed; the generated bibliographies remain in the submission
 folders.
 
-The LP companion's separate preparation converts the reviewed working TeX
-edition into a single submission source and BibTeX bibliography. Its local
-inequalities, complete geometric and arithmetic domains, original-field
-conditions and local exclusions retain their roles as theorem inputs.
-The global LP recovery has its own exact certificate records; the new
-typesetting and package receipts do not repeat those computations. The
-final three-file ZIP is local, as explained in the
-:download:`submission guide <../../arxiv/linear_programming_dimension_bounds/README.md>`;
-no arXiv upload or site deployment is claimed by this preparation.
-
-The completed LP recoveries have matching exact finite-volume certificates
-and separate compact/arithmetic rational certificate and regeneration
-records, listed under :ref:`lp-retained-certificates`. The subsequent
-additional-constraint search has been removed and supplied no improved
-bound. The documentation update preserves these mathematical records and
-runs only Sphinx and publication checks.
+In §3 of the 25 December LP manuscript, the
+:ref:`projection check <repro-lp-maximum-height>` verifies all 5,706 local
+systems. Section 3 derives the geometric comparisons and uses pinned
+arithmetic inputs. Independent author review is pending.
+Sections 4–6 retain the :ref:`compact certificates for 17 and 15 <lp-retained-certificates>`.
+This is a local working revision. No new submission has been made.
 
 The long case appendices discharge necessary proof obligations. The arithmetic
 argument uses the independently proved compact theorem within the same
@@ -321,8 +309,10 @@ Necessary scientific, Lean and TeX work uses the named bounded entry
 lock. The 25 October policy admits work at 2% free disk and 15% available
 physical RAM, stops below 1% disk or 6% RAM, and starts cleanup below 2%
 disk. Records retain exact byte ratios, totals and the policy-source hash.
-The recorded LP recoveries and historical scientific/TeX children used
-59 seconds/1 GiB/one thread; their original receipts retain those limits.
+The November LP recoveries and historical scientific/TeX children used
+59 seconds, 1 GiB and one thread. The December
+:download:`height check <../../results/section_final_independent_20261222.json>`
+used limits of 900 seconds, 10 GB and one thread.
 Consult ``AGENTS.md`` for the runner and limits applicable to a new job.
 Lean uses one
 module at 2048 MiB/one thread, followed by its separate audit, under the

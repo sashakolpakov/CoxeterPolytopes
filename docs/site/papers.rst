@@ -4,11 +4,11 @@ The manuscripts and their proofs
 The project has four prepared arXiv manuscripts within three paper families.
 One article joins the finite-volume, compact and compact arithmetic dimension
 proofs. The sharp right-angled dimensions and second ideal four-volume remain
-separate articles. The LP companion gives another treatment of the same
-dimension bounds. Compact RA4 constraints remain a supporting paper outside
-these submissions. The mathematical conclusions are unchanged.
+separate articles. The LP companion dated 25 December 2026 is a local
+working revision. No new submission has been made. Compact RA4 constraints
+remain a supporting paper outside these submissions.
 
-.. list-table:: Current submission PDFs
+.. list-table:: Current reading PDFs
    :header-rows: 1
    :widths: 29 11 28 32
 
@@ -28,9 +28,9 @@ these submissions. The mathematical conclusions are unchanged.
      - 18
      - Defect count, equality spectrum, actual cutting and restricted recognition.
      - :download:`main.tex <../../arxiv/ideal_four_dimensional_volume_and_structure/main.tex>`, :download:`references.bib <../../arxiv/ideal_four_dimensional_volume_and_structure/references.bib>`, :download:`main.bbl <../../arxiv/ideal_four_dimensional_volume_and_structure/main.bbl>`; :download:`proof map <../ideal_ra4_volume_and_structure_proof_map.md>`.
-   * - :download:`LP certificates for dimension bounds 57 / 17 / 15 <../../arxiv/linear_programming_dimension_bounds/main.pdf>`
+   * - :download:`LP certificates for dimension bounds <../../arxiv/linear_programming_dimension_bounds/main.pdf>`
      - 35
-     - Weights on vertex–face incidences and disjoint supports of inequalities on squared projection norms.
+     - Maximum-height comparisons for 21 and disjoint supports for 17 and 15.
      - :download:`main.tex <../../arxiv/linear_programming_dimension_bounds/main.tex>`, :download:`references.bib <../../arxiv/linear_programming_dimension_bounds/references.bib>`, :download:`main.bbl <../../arxiv/linear_programming_dimension_bounds/main.bbl>`; :download:`submission guide <../../arxiv/linear_programming_dimension_bounds/README.md>`.
 
 The :download:`compact RA4 source <../../manuscripts/compact_ra4_volume_constraints.tex>`
@@ -53,18 +53,14 @@ and include the requested AI-use acknowledgment. The
 :download:`current source/PDF manifest <../../release/manifest.json>`
 record the exact editions and matching PDF builds.
 
-The LP companion states local inequalities on exhaustive configuration
-classes, then proves their linear programming consequences. The
-:download:`short LP reading guide <../../notes/lp/LP_READING_GUIDE.md>`
-explains the projection-norm variables, dual inequalities and diagram marks.
-The :download:`completed LP proof index <../../notes/lp/README.md>` selects
-the formulations and exact certificate records for 57/17/15. See
-:ref:`lp-retained-certificates` for the retained evidence. The
-:download:`working reference <../../manuscripts/linear_programming_dimension_bounds/README.md>`
-maps the published proof and identifies the historical editions. The revised proofs give a
-disjoint-support certificate for each of the 750 classes requiring a norm
-estimate. The :download:`verification guide <../../repro/lp_dimension_bounds/README.md>`
-explains how to read each certificate.
+The :download:`LP proof map <../../manuscripts/linear_programming_dimension_bounds/README.md>`
+starts with :ref:`§3 on finite volume <lp-maximum-height>`, which gives
+21. The descent and case coverage await independent author review.
+Sections 4–6 establish the compact
+bounds of 17 and 15. The :download:`verification guide <../../repro/lp_dimension_bounds/README.md>`
+explains the disjoint supports for 750 classes and local exclusions for
+167 others. Section 7 covers all higher dimensions. Section 8 and Appendix A
+describe :ref:`exact verification <lp-retained-certificates>` and reproduction.
 
 Open ``main.tex`` in a TeX editor configured for pdfLaTeX and BibTeX, or run
 ``latexmk -pdf main.tex`` from the paper's folder. No Python is needed.
@@ -119,6 +115,8 @@ complete case proofs as essential online addenda.
 Read the proof before the logs
 ------------------------------
 
+* :doc:`linear_programming` starts with a vertex of maximum height and
+  explains how the finite and ideal comparisons bound the same gap.
 * :doc:`finite_volume` follows the single corner rule through finite and ideal
   links and explains why exact dimension 58 and the higher tail are separate.
 * :doc:`compact_bounds` starts with the common geometric budget, then identifies

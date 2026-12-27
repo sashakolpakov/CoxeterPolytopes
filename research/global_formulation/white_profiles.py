@@ -330,8 +330,11 @@ def couple(program, finite, ideal, faces, residual, edge_count, add_measure, sta
     all_faces = {**faces, 2: residual}
     profiles = {}
     for sides,face in all_faces.items():
-        profile = add_measure(f"supporting_components{sides}",
-            component_domain(sides,face.domain.t_scale,face.domain,joint=level >= 4))
+        domain = component_domain(sides,face.domain.t_scale,face.domain,joint=level >= 4)
+        if level >= 8:
+            from . import operator_responses
+            operator_responses.extend_marked_component(domain,sides)
+        profile = add_measure(f"supporting_components{sides}",domain)
         profiles[sides] = profile
         component_couplings(program,face,profile,sides,joint=level >= 4)
     if family_statistics is not None:

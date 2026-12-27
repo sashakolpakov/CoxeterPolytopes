@@ -27,7 +27,7 @@ def build(threshold, parity, tables, upper_dimension=None, level=1):
         raise ValueError("This initial global formulation is specified for N>=40")
     if upper_dimension not in (None, 57):
         raise ValueError("The retained upper-dimension anchor available here is57")
-    if level not in (1,2,3,4,5,6,7): raise ValueError("Use a declared global hierarchy level")
+    if level not in (1,2,3,4,5,6,7,8): raise ValueError("Use a declared global hierarchy level")
     endpoint = threshold if threshold % 2 == (1 if parity == "odd" else 0) else threshold+1
     p, t, e = Program(), var("t"), var("e")
     def add_measure(name, domain, mass_scale=1):
@@ -202,4 +202,19 @@ def build(threshold, parity, tables, upper_dimension=None, level=1):
             endpoint_and_incident_face_family_marginals_share_whole_edge_population=True,
             higher_dimensional_faces_assumed_Coxeter=False,
             full_edge_state_realizability_claimed=False)
+    if level >= 8:
+        model["metadata"]["common_operator_responses"] = dict(
+            existing_inverse_response_Q_reused=True,
+            zeroth_and_direct_moments_anchored_to_same_marked_component=True,
+            complete_chain_coincidence_adjacency_and_B_D_terminal_predicates=True,
+            all_classical_ranks_and_I2_labels_retained=True,
+            signed_direct_entries_are_substituted_polynomials=True,
+            complete_fixed_family_node_arrays_reused=True,
+            H_direct_entries_use_one_isolated_positive_golden_parameter=True,
+            minimal_P_weighted_resolvent_gram_and_upper_spectral_budget=True,
+            inverse_square_coordinates_added=False,
+            largest_new_geometric_PSD_order=8,
+            full_global_independence_established=False,
+            local_lift_argument="notes/lp/operator_response_derivation.md",
+            independent_component_lift_review="notes/lp/operator_response_uniform_lift_review.md")
     return model

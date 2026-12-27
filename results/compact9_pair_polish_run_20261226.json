@@ -1,0 +1,65 @@
+{
+  "status": "PASS_BOUNDED_RESEARCH_CHECK",
+  "command": [
+    "scripts/fit_compact_full_e8_polish.py",
+    "--resume",
+    "pureE8Full1",
+    "--output",
+    "pureE8Polish1",
+    "--seconds",
+    "280",
+    "--iterations",
+    "35"
+  ],
+  "elapsed_seconds": 336.824,
+  "peak_process_tree_rss_bytes": 1670627328,
+  "initial_resources": {
+    "free_disk_gib": 25.63,
+    "available_memory_gib": 7.37,
+    "disk_free_bytes": 27523751936,
+    "disk_total_bytes": 994610155520,
+    "available_memory_bytes": 7916519424,
+    "physical_memory_bytes": 25769803776,
+    "free_disk_percent": 2.76729,
+    "available_memory_percent": 30.720139,
+    "resource_policy": {
+      "id": "percentage-v1-20261025",
+      "admission_disk_percent": 2,
+      "admission_memory_percent": 15,
+      "abort_disk_percent": 1,
+      "abort_memory_percent": 6,
+      "cleanup_disk_percent": 2,
+      "rounding_digits": 6,
+      "source_sha256": "51ff53ece114b805c50a79f1e69a72ba4f275296b4239679232fda2c3430114f"
+    }
+  },
+  "wall_limit_seconds": 900,
+  "rss_limit_bytes": 10000000000,
+  "threads": 1,
+  "wall_time_policy": {
+    "source": "User instruction, 22 November 2026",
+    "request": "even LPs if large enough may need more time, though you can use gurobi instead",
+    "preceding_request": "we need to rerun the previous tasks if they are not too large RAM-wise. this is because they are relatively large SDPs and we may need more time for them. also use SDPA on them",
+    "wall_limit_seconds": 900,
+    "duration_selection": "15-minute research batches chosen for the requested longer LP/SDP runs",
+    "supersedes_scientific_default_seconds": 300,
+    "thread_lock_and_resource_gates_unchanged": true,
+    "memory_policy": "separate explicit 10GB user authorization, 23 November UTC"
+  },
+  "memory_policy": {
+    "source": "User instruction, 23 November 2026 UTC (22 November local)",
+    "request": "go up to 10GB RAM usage, no worries",
+    "rss_limit_bytes": 10000000000,
+    "units": "decimal GB; 10,000,000,000 bytes",
+    "supersedes_previous_authorized_rss_bytes": 5000000000,
+    "supersedes_scientific_default_rss_bytes": 1073741824,
+    "thread_lock_and_resource_gates_unchanged": true
+  },
+  "historical_runner_sha256": "4d8a2a74fa9fddcac796ca60f59505e633eb1f9912d4418a4e563debf4594132",
+  "previous_runner_sha256": "596d6ce951bfe028977b520b8277ad4ce1dfafb8830cd67a45c70467838c8aaf",
+  "stdout_bytes": 6399,
+  "stdout": "{'stage': 'verified', 'elapsed': 14.912034917011624, 'digest': '92596667211946645700e658fdf5362e224cb471b4f4d6666801a5ba5790ffdc'}\n{'stage': 'section', 'elapsed': 20.058427917014342, 'coordinates': 29114, 'rank': 23917, 'remaining': 8941}\n{'stage': 'projected', 'elapsed': 23.841305459005525, 'blocks': 27728}\n{'stage': 'compressed', 'elapsed': 35.63045850000344, 'blocks': 27683, 'variables': 8938, 'forced_equations': 0, 'eliminated_variables': 0, 'removed_constant_cones': 0, 'removed_duplicate_cones': 45, 'removed_PSD_dimensions': 0}\n{'stage': 'subproblem', 'elapsed': 37.137731458991766, 'status': 'PrimalInfeasible', 'phase': 0, 'step': 0, 'shift': 3e-10, 'rows': 1297, 'variables': 4993}\n{'stage': 'correction', 'elapsed': 38.849120041995775, 'step': 0, 'phase': 1, 'shift': 1.5e-11, 'status': 'InsufficientProgress', 'cuts': 54, 'rows': 1293, 'columns': 4993, 'norm': 1948316.0199890116, 'minimum_scalar': -0.15878827803878842, 'negative_scalars': 65, 'minimum_psd_eigenvalue': -0.17665415474999976, 'negative_psd_blocks': 26, 'negative_psd_eigenvalues': 77, 'distance_squared': 0.1759718048611465}\n{'stage': 'correction', 'elapsed': 43.20617479199427, 'step': 1, 'phase': 1, 'shift': 1.5e-11, 'status': 'AlmostSolved', 'cuts': 131, 'rows': 1410, 'columns': 5331, 'norm': 129894.56150891546, 'minimum_scalar': -0.0005020727035989789, 'negative_scalars': 24, 'minimum_psd_eigenvalue': -0.0006518609126038894, 'negative_psd_blocks': 37, 'negative_psd_eigenvalues': 81, 'distance_squared': 2.1644480586533237e-06}\n{'stage': 'correction', 'elapsed': 50.177148542017676, 'step': 2, 'phase': 1, 'shift': 1.5e-11, 'status': 'AlmostSolved', 'cuts': 211, 'rows': 1492, 'columns': 5360, 'norm': 14218.840915961955, 'minimum_scalar': -3.577555989968261e-10, 'negative_scalars': 16, 'minimum_psd_eigenvalue': -7.630297343807277e-06, 'negative_psd_blocks': 6, 'negative_psd_eigenvalues': 51, 'distance_squared': 2.794011386810758e-10}\n{'stage': 'correction', 'elapsed': 59.21099595900159, 'step': 3, 'phase': 1, 'shift': 1.5e-11, 'status': 'AlmostSolved', 'cuts': 262, 'rows': 1543, 'columns': 5360, 'norm': 20663.170277435707, 'minimum_scalar': -4.1712796061644224e-08, 'negative_scalars': 19, 'minimum_psd_eigenvalue': -8.266385144289584e-06, 'negative_psd_blocks': 6, 'negative_psd_eigenvalues': 49, 'distance_squared': 3.6364073776082496e-10}\n{'stage': 'correction', 'elapsed': 69.10027308401186, 'step': 4, 'phase': 1, 'shift': 1.5e-11, 'status': 'AlmostSolved', 'cuts': 311, 'rows': 1592, 'columns': 5360, 'norm': 73642.32128223851, 'minimum_scalar': -1.0698648122293522e-09, 'negative_scalars': 22, 'minimum_psd_eigenvalue': -5.596389173731353e-06, 'negative_psd_blocks': 6, 'negative_psd_eigenvalues': 48, 'distance_squared': 1.483911725072797e-10}\n{'stage': 'correction', 'elapsed': 87.33548241699464, 'step': 5, 'phase': 1, 'shift': 1.5e-11, 'status': 'AlmostSolved', 'cuts': 359, 'rows': 1640, 'columns': 5360, 'norm': 15135.45872247931, 'minimum_scalar': -3.5866345111499024e-10, 'negative_scalars': 16, 'minimum_psd_eigenvalue': -5.978702310092618e-06, 'negative_psd_blocks': 6, 'negative_psd_eigenvalues': 49, 'distance_squared': 1.6878953253835996e-10}\n{'stage': 'correction', 'elapsed': 104.39084220901714, 'step': 6, 'phase': 1, 'shift': 1.5e-11, 'status': 'AlmostSolved', 'cuts': 408, 'rows': 1689, 'columns': 5360, 'norm': 2942.6101290190436, 'minimum_scalar': -6.289475575076239e-11, 'negative_scalars': 13, 'minimum_psd_eigenvalue': -6.1567094876308575e-06, 'negative_psd_blocks': 6, 'negative_psd_eigenvalues': 51, 'distance_squared': 1.71563796608076e-10}\n{'stage': 'correction', 'elapsed': 133.16520670900354, 'step': 7, 'phase': 1, 'shift': 1.5e-11, 'status': 'AlmostSolved', 'cuts': 459, 'rows': 1740, 'columns': 5360, 'norm': 14163.658906623363, 'minimum_scalar': -3.9858002150974433e-10, 'negative_scalars': 16, 'minimum_psd_eigenvalue': -3.4868069902859197e-06, 'negative_psd_blocks': 6, 'negative_psd_eigenvalues': 49, 'distance_squared': 7.871498581372402e-11}\n{'stage': 'correction', 'elapsed': 179.06565324999974, 'step': 8, 'phase': 1, 'shift': 1.5e-11, 'status': 'AlmostSolved', 'cuts': 508, 'rows': 1789, 'columns': 5360, 'norm': 9477.674012369338, 'minimum_scalar': -3.529230997790214e-10, 'negative_scalars': 17, 'minimum_psd_eigenvalue': -7.753273497783266e-06, 'negative_psd_blocks': 6, 'negative_psd_eigenvalues': 49, 'distance_squared': 1.7442024405631437e-10}\n{'stage': 'correction', 'elapsed': 230.14985862499452, 'step': 9, 'phase': 1, 'shift': 1.5e-11, 'status': 'AlmostSolved', 'cuts': 557, 'rows': 1838, 'columns': 5360, 'norm': 110048.26838369755, 'minimum_scalar': -1.091006161794537e-09, 'negative_scalars': 23, 'minimum_psd_eigenvalue': -0.0008155525409209798, 'negative_psd_blocks': 81, 'negative_psd_eigenvalues': 125, 'distance_squared': 2.302226700182923e-06}\n{'stage': 'correction', 'elapsed': 282.04752325001755, 'step': 10, 'phase': 1, 'shift': 1.5e-11, 'status': 'AlmostSolved', 'cuts': 637, 'rows': 1919, 'columns': 5423, 'norm': 99001.48664917648, 'minimum_scalar': -0.0007734342586215372, 'negative_scalars': 24, 'minimum_psd_eigenvalue': -0.0001722855354726165, 'negative_psd_blocks': 100, 'negative_psd_eigenvalues': 145, 'distance_squared': 1.2938491147401392e-06}\n{'stage': 'correction', 'elapsed': 317.60289658399415, 'step': 11, 'phase': 1, 'shift': 1.5e-11, 'status': 'MaxTime', 'cuts': 717, 'rows': 2001, 'columns': 5468, 'norm': 11511.918024705006, 'minimum_scalar': -0.0002895757578485679, 'negative_scalars': 28, 'minimum_psd_eigenvalue': -0.009884144228287131, 'negative_psd_blocks': 247, 'negative_psd_eigenvalues': 342, 'distance_squared': 0.00010740489391811706}\n{'stage': 'proposal', 'elapsed': 317.6177144999965, 'steps': 12, 'best': {'minimum_scalar': -7.100614498477957e-11, 'negative_scalars': 136, 'minimum_psd_eigenvalue': -3.734160914563288e-08, 'negative_psd_blocks': 4, 'negative_psd_eigenvalues': 47, 'distance_squared': 2.8627450956612744e-15}, 'unscaled': {'minimum_scalar': -2.051392711874668e-10, 'negative_scalars': 136, 'minimum_psd_eigenvalue': -5.4023841344534665e-09, 'negative_psd_blocks': 4, 'negative_psd_eigenvalues': 47, 'distance_squared': 7.020840862148766e-17}}\n{'stage': 'original', 'elapsed': 318.32987645899993, 'deficit': 0.0033827650695227307, 'failed_deferred': []}\n{'stage': 'done', 'elapsed': 336.07017620900297, 'status': 'NO_EXACT_PURE_E8_FEASIBILITY_DECISION', 'negative_scalars': 262}\n",
+  "runner_sha256": "5072aba45b69ab58cb35111dfc909ef4c5256d8faec888572f104ad93d5cd2fd",
+  "checker_sha256": "d361bdd76fb5349e8ea8443e1039afd767fa2341c024d7943aad6d360453677f",
+  "lock_owner": "wrapper"
+}

@@ -1,0 +1,15 @@
+# The eight \(D_8\) exits at the shared-wall triangle's second vertex
+
+At the diameter endpoint \(p\), assume the shared wall closes edges two and three. At the second vertex \(p_2\), the strong contact of this wall is with the released old wall. Its eight retained contacts leave the spherical link \(D_8+A_1\) at \(p_2\) for either shared label. Use the eight directions obtained by releasing a member of that \(D_8\). This covers a different vertex from the two six-direction \(D_6\) calculations.
+
+Fix one released wall \(a\), keeping eight unit walls with elliptic Gram \(R\). With an abuse of notation write \(a\) also for its nonnegative contact column on \(R\). Any actual finite edge end has an entering unit wall with nonnegative column \(b\). Set \(A=1-a^\top R^{-1}a\), \(B=1-b^\top R^{-1}b\), \(s=a^\top R^{-1}b\), and let \(v\) be the magnitude of the mutual scalar product of the two released and entering walls. Projecting both of them away from the retained span gives unit spatial normals in the edge line after division by \(\sqrt A,\sqrt B\). Hence
+
+\[
+                   \cosh L=(v+s)/\sqrt{AB}>1 .
+\]
+
+Every spherical column \(b\) is covered. If its nonzero bonds have orders at most five, there are at most three, with at most one of order four or five. Four simple neighbors would already give a nonpositive Gram minor; two bonds of order at least four would do the same. The program tries every such position and order and retains exactly the positive Schur complements \(B>0\). An order of at least six must join the entering wall to a single isolated node of \(R\), since any adjacent simple bond would give a nonpositive three-wall determinant.
+
+For a fixed column of order at most six, start the released contact \(v=\cos(\pi/m)\) at \(m=2\) and increase \(m\) until \(v+s>\sqrt{AB}\). Here \(A\le3/4\), \(B\le1\), \(s\ge0\), so order seven suffices. Dotted contacts give \(v>1\) and hence cannot lower this bound. The code resolves exact equalities using \(T_m(\sqrt{AB}-s)=-1\) for the Chebyshev polynomial \(T_m\), with a separate isolating inequality. On the isolated-node tail \(k\ge7\), the mixed term is either zero or \(a_j\cos(\pi/k)\) with \(a_j=1/2\). In the zero case the released contact must be at least \(1/2\). Both lower estimates increase with \(k\), so substituting seven suffices for the entire tail.
+
+The smallest resulting downward-rounded bound \(K\) is a valid lower bound for \(\cosh L\) along that direction. If \(Y=p_2\) and \(u\) is the outgoing unit tangent, the point \(K Y+\sqrt{K^2-1}\,u\) lies on the actual chamber edge. Its distance from the remote diameter endpoint cannot exceed the diameter. The [checker](../../scripts/check_compact_shared_d8_exits.py) evaluates that scalar inequality with the same saved shared-event heights. It verifies every tangent's Lorentz norm and orthogonality and compares the floors against the measured lengths wherever the eleven original walls specify the far endpoint. Both shared labels supply local controls. [Compulsory eleven-wall vertices and normalized coordinates](compact_shared_wall_star.md)

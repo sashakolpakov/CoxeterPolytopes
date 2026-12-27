@@ -1,6 +1,20 @@
 # Conditional manuscript Lean interfaces and their assumptions
 
-Updated20 October2026. The original18October source-preparation register
+## Working LP manuscript of 22 December 2026
+
+[Section 3](../arxiv/linear_programming_dimension_bounds/main.pdf#page=4)
+proves the sharp finite-volume bound of 21. Lemmas 3.1–3.2 establish the
+face, cusp and chain estimates and reduce a least counterexample to
+dimensions 22–25. [Lemma 3.4](../arxiv/linear_programming_dimension_bounds/main.pdf#page=11)
+derives the comparisons and specifies their finite calculations. The
+[arithmetic check](../research/global_formulation/section_results.md)
+verifies the resulting LP inequalities. Independent author review of
+the revised argument is pending. The earlier Lean deductions for incidences
+and support graphs do not verify this new proof.
+
+## Historical Lean interfaces
+
+Updated 20 October 2026. The original18October source-preparation register
 is retained below, followed by dated verification updates. Current
 source-bound results are recorded by the per-module ledgers and the
 [three-kernel verification receipt](../results/publication_logic_verification_20261020.json),

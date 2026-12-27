@@ -1,0 +1,15 @@
+# Four marked walls seen from one diameter endpoint
+
+Keep the compact dimension-nine scientific input and its choice of diameter endpoints and a vertex farthest from their line. At each endpoint of spherical type \(D_9\), use every four-element subset of the nine facets incident to the marked vertex. The other endpoint types contribute no quartet comparison. Equal-type cells average the two orientations. This uses the original occupation measures, with unrestricted facet counts, spherical numberings and bond orders. The inherited 26 feature potentials remain free.
+
+Let \(r=\operatorname{sech}\Delta\), \(l_i=-r\langle p,n_i\rangle\), \(d_i=l_i/r\) and \(c_{ij}=-\langle n_i,n_j\rangle\). Fix \(H=123/50\). The packing checker encloses the tangent projection of every nonincident normal at \(p\) under an upper bound \(d_i\le B\). Its graph has to contain a four-clique if four mutually orthogonal walls all have positive height at most \(B\) and their heights differ by at most \(w\). The squared Euclidean distance between two projected normals is then \(2+(d_i-d_j)^2\). The checker includes all finite labels and the continuous range of disjoint-wall distances. The local catalogue records separately whether it uses the retained \(D_8\) opening at this diameter endpoint. [Derivation and catalogue](compact_d9_external_quartet.md)
+
+Use a verified zero-clique catalogue with \(B>H\) and \(w>0\). Set \(\delta=\min(w,B-H,7/20)\). For every such quartet the row is
+
+\[
+\sum_i(l_i^2-Hrl_i)+\frac7{\delta^2}\sum_{i<j}(l_i-l_j)^2+28\sum_{i<j}c_{ij}^2\ \ge 0.
+\]
+
+Indeed the first sum is at least \(-H^2r^2>-7r^2\). A nonzero bond contributes at least seven, and a height difference of at least \(r\delta\) contributes at least \(7r^2\). In the remaining case, if the first sum is negative, one height lies strictly between zero and \(H\). The elementary \(D_9\) inverse Gram estimate gives \(d_i\ge 7/20\) for this wall. All four heights are then positive, less than \(B\), and have spread less than \(w\), contradicting the certified graph. Integration gives scalar cone rows in existing second moments. There are 126 in each of the two endpoint cells containing \(D_9\). [External height estimate](compact_diameter_pair.md#heights-of-external-walls)
+
+In the archived one-parameter repair, the four walls numbered 0, 2, 4 and 5 are mutually orthogonal. Their heights are the same deterministic number \(d=kt\) with \(0<k<20\), where \(t=(\lambda-r/\lambda)/2>0\) and \(r=1/10000\). The pricing check recovers \(k\) from original coordinates and the repair rescales every one of these deterministic coordinates by the same time factor. If the labelled radius comparison holds, \(\sinh^2 R\le302\) gives \(t^2\le r(301+303r)/2\). Hence \(d^2<3010303/500000<H^2\). The quartet row evaluates to \(4r^2 d(d-H)<0\) for every such real time. At larger radii the original labelled radius comparison fails for this marked frame. This argument fixes the archived core and its second moments; deformations of those coordinates require their own test.

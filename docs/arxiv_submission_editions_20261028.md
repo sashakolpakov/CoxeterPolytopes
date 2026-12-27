@@ -1,9 +1,9 @@
 # arXiv submission editions
 
-Updated 3 December 2026. Four prepared manuscripts belong to the existing
+Updated 25 December 2026. Four prepared manuscripts belong to the existing
 three paper families. One combined article joins the finite-volume, compact
-and arithmetic compact dimension proofs; its LP companion recovers those
-same bounds through a common feasibility and certificate framework.
+and arithmetic compact dimension proofs. Its LP companion gives the sharp
+finite-volume bound of 21 and the compact bounds of 17 and 15.
 The six accepted verification editions retain their existing selections.
 Preparing a source folder does not submit it to arXiv.
 
@@ -14,7 +14,7 @@ Preparing a source folder does not submit it to arXiv.
 | Sharp dimension bounds for right-angled hyperbolic polytopes | [main.tex](../arxiv/sharp_dimension_bounds_8_and_4/main.tex) | [6 pages](../arxiv/sharp_dimension_bounds_8_and_4/main.pdf) | 2 | Finite-volume right-angled dimension at most 8; entirely ideal dimension at most 4. Both bounds are attained by known examples. |
 | On the second smallest ideal right-angled hyperbolic four-polytope | [main.tex](../arxiv/ideal_four_dimensional_volume_and_structure/main.tex) | [18 pages](../arxiv/ideal_four_dimensional_volume_and_structure/main.pdf) | 5 | The second ideal volume is 8π²/3, uniquely attained by the reflected 24-cell double. A separate restricted facet-spectrum theorem gives chains of 24-cells. |
 | Dimension bounds for hyperbolic Coxeter polytopes | [main.tex](../arxiv/hyperbolic_coxeter_dimension_bounds/main.tex) | [45 pages](../arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf) | 0 | Finite-volume dimension at most 57, compact dimension at most 17, compact arithmetic dimension at most 15. |
-| Linear programming certificates for dimension bounds of hyperbolic Coxeter polytopes | [main.tex](../arxiv/linear_programming_dimension_bounds/main.tex) | [35 pages](../arxiv/linear_programming_dimension_bounds/main.pdf) | 0 | Vertex–face weights for finite volume and disjoint-support certificates in the two compact cases recover 57/17/15. |
+| Linear programming certificates for dimension bounds of hyperbolic Coxeter polytopes | [main.tex](../arxiv/linear_programming_dimension_bounds/main.tex) | [74 pages](../arxiv/linear_programming_dimension_bounds/main.pdf) | 0 | Maximum height gives 21. Disjoint supports give 17 and 15. |
 
 The [current source/PDF manifest](../release/manifest.json)
 records the exact editions. Each upload folder contains `main.tex`,
@@ -31,7 +31,10 @@ For each submission, zip only `main.tex`, `references.bib` and
 The [canonical LP submission](../arxiv/linear_programming_dimension_bounds/README.md)
 contains a single `main.tex`, `references.bib`, the generated `main.bbl`
 and the matching PDF. The [working reference](../manuscripts/linear_programming_dimension_bounds/README.md)
-locates that source and the historical November editions. The 35-page revision gives an explicit
+links the earlier editions. [Section 3, pp. 4–55](../arxiv/linear_programming_dimension_bounds/main.pdf#page=4)
+derives the geometric estimates and gives the case reductions for dimensions
+22–25 and the descent from higher dimensions. Independent review of
+these inputs is pending. Sections 4–6 give an explicit
 selection of local norm inequalities for 678 compact and 72 additional
 arithmetic classes. In each class, the selected supports are disjoint and
 the sum of the rational lower bounds is at least one. For the remaining
@@ -39,7 +42,10 @@ the sum of the rational lower bounds is at least one. For the remaining
 [Witnesses](../repro/lp_dimension_bounds/disjoint_supports.json) ·
 [Verification guide](../repro/lp_dimension_bounds/README.md)
 
-Hexagon accepted the revision as `2611.01157v2` at 02:47:06 UTC on
+The 74-page working revision of 25 December specifies the centre for the
+compact dimension-ten certificate and the geometric estimates still under
+review. This edition remains local. Hexagon accepted the earlier
+[35-page edition](https://github.com/sashakolpakov/CoxeterPolytopes/tree/4bf50d7630336a1908c29257bb24455668eb835b/arxiv/linear_programming_dimension_bounds) as `2611.01157v2` at 02:47:06 UTC on
 4 December 2026 (3 December in Toronto). The receipt records HTTP 202
 and the status `processing` at that time.
 [Hexagon submission](https://hexagonmath.org/abs/2611.01157) ·
@@ -121,7 +127,7 @@ no earlier public priority is claimed for related local results.
 | Finite-volume 57 | [Reproduction map](finite_volume57_reproduce.md) | The 259-unit current-rule conjunction and earlier bounded replacements retain their explicit premises; no combined 146-job replay is claimed. |
 | Compact 17 | [Complete proof map](compact17_consolidated_proof_map_20261025.md) | Full written case proofs, with selected conditional scalar/composition kernels. |
 | Compact arithmetic 15 | [Dependency map](compact_arithmetic_consolidation_proof_map_20261025.md) | Four computed premises, the compact theorem and the published golden-lattice theorem remain explicit. |
-| LP recovery of 57/17/15 | [Formulation](../notes/lp/UNIFORM_LP_PARADIGM.md) and [witness verification](../repro/lp_dimension_bounds/README.md) | The geometry and classifications are premises. The compact and arithmetic witness checks verify the selected rows in the combined catalogue. |
+| LP bounds 21, 17 and 15 | [Projection calculation](../research/global_formulation/section_results.md) and [witness verification](../repro/lp_dimension_bounds/README.md) | The arithmetic checks use the stated geometric classifications. Lemma 3.4 proves coverage for the projection check. |
 
 The two right-angled script-only selections use small tracked inputs and require
 none of the unuploaded bulk collection. The broader dimension arguments retain
@@ -205,7 +211,7 @@ of the long article is made.
 The three earlier four-step builds passed with zero TeX or BibTeX warnings,
 no undefined references or citations, and Type 1 fonts. Their PDFs have
 6, 18 and 41 pages. The last of those counts identifies the 4 November
-edition. The LP graph revision has 35 pages. Each submission keeps its
+edition. The current LP manuscript has 74 pages. Each submission keeps its
 compiled bibliography beside the source.
 
 Build records for the current editions are indexed in the [release manifest](../release/manifest.json).
@@ -218,7 +224,9 @@ Type 1 fonts and resolve all references and citations. [Article build](../releas
 - [Sharp 6-page build](../release/right_angled_sharp/build_20261104.json).
 - [Ideal 18-page build](../results/arxiv_ideal_bibtex_build_20261030.json).
 - [4 November combined 41-page build](../release/dimension_bounds/build_ideas_final_20261104.json).
-- [LP 35-page build](../release/linear_programming_dimension_bounds/build_graph_v2_20261203.json)
+- [LP 74-page build](../release/linear_programming_dimension_bounds/build_compactcentre_20261225.json)
+  and [local package](../release/linear_programming_dimension_bounds/package_compactcentre_20261225.json).
+- [Historical LP 35-page build](../release/linear_programming_dimension_bounds/build_graph_v2_20261203.json)
   and [local source-package receipt](../release/linear_programming_dimension_bounds/package_graph_v2_20261203.json).
 - [30 October 551-page addendum build](../results/arxiv_dimensions_bibtex_build_20261030.json).
 

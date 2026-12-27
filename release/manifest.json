@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "date": "2026-12-04",
+  "date": "2026-12-25",
   "scope": "Current manuscript sources, matching PDFs, proof addenda, build receipts and local upload-package index; four prepared manuscripts within three paper families. Scientific verification and Git publication have separate records.",
   "author": "Alexander Kolpakov",
   "submission_guide": "arxiv/SUBMISSION.md",
@@ -213,38 +213,38 @@
       "family": "dimension_bounds",
       "title": "Linear programming certificates for dimension bounds of hyperbolic Coxeter polytopes",
       "author": "Alexander Kolpakov",
-      "submission_status": "HEXAGON_REVISION_PUBLISHED",
+      "submission_status": "LOCAL_WORKING_REVISION",
       "submission_source": {
         "path": "arxiv/linear_programming_dimension_bounds/main.tex",
-        "bytes": 110805,
-        "sha256": "e52c018979ea5742c97258868eaa0672e24ad73cf78583202ec7a6249edabf7a"
+        "bytes": 263558,
+        "sha256": "2ec86ebf2f3fcc75b58bd53dbdf930c315a06d53da3a6e38f5266ca1eb508ed6"
       },
       "bibliography": {
         "path": "arxiv/linear_programming_dimension_bounds/references.bib",
-        "bytes": 2014,
-        "sha256": "c542e8a58701d0e5f94b2c0b5b13ea8fde780b2825481141f53a213afee7f182"
+        "bytes": 2442,
+        "sha256": "b5048c56677d93bbaa94fd12821500b551a9dcdb2112c3591d3d137ede9170d8"
       },
       "compiled_bibliography": {
         "path": "arxiv/linear_programming_dimension_bounds/main.bbl",
-        "bytes": 1793,
-        "sha256": "af42181d0ef34697cfbaa4f5ba46ece9bff2f33fadc20256c930e54663c845e6"
+        "bytes": 2155,
+        "sha256": "24d4e38de0f862ce862347a498dc6f85cf663987f5e0a3fdffff98b997e6cc56"
       },
       "pdf": {
         "path": "arxiv/linear_programming_dimension_bounds/main.pdf",
-        "bytes": 500489,
-        "sha256": "108517ca42c06271afd26630ad01668358b7f50bcd5651ca10a666479fbdbd3e"
+        "bytes": 791925,
+        "sha256": "b932f09981eb192159403aba4e9a5490427d48778f37cca94207c4f4f377f11f"
       },
-      "pages": 35,
+      "pages": 74,
       "bounds_recovered": {
-        "general_finite_volume": 57,
         "general_compact": 17,
-        "compact_arithmetic": 15
+        "compact_arithmetic": 15,
+        "general_finite_volume": 21
       },
-      "current_pdf_role": "LP proof for 57/17/15 with disjoint-support certificates in the compact cases",
+      "current_pdf_role": "LP proof of the sharp finite-volume bound of 21 and compact bounds of 17 and 15",
       "local_upload_package": {
         "path": "dist/CoxeterPolytopes-linear-programming-dimension-bounds-arxiv.zip",
-        "bytes": 38172,
-        "sha256": "5d5c4aafbfaee93b2163caec3591f39e9912127f7e164ca249c38a4e0e05916d"
+        "bytes": 98690,
+        "sha256": "163cb3fd518b2426828495898ff8975cf80192b807e529da5e918883b79f465f"
       },
       "local_upload_checksum": "dist/CoxeterPolytopes-linear-programming-dimension-bounds-arxiv.zip.sha256",
       "package_entries": [
@@ -254,10 +254,9 @@
       ],
       "package_local_and_git_ignored": true,
       "preparation_record": "release/linear_programming_dimension_bounds/preparation_20261118.json",
-      "source_review": "release/linear_programming_dimension_bounds/graph_v2_verification_20261203.json",
-      "typesetting_receipt": "release/linear_programming_dimension_bounds/build_graph_v2_20261203.json",
-      "package_verification_receipt": "release/linear_programming_dimension_bounds/package_graph_v2_20261203.json",
-      "bounded_build_ledger": "results/lp_graph_v2_typesetting_20261203.json",
+      "typesetting_receipt": "release/linear_programming_dimension_bounds/build_compactcentre_20261225.json",
+      "package_verification_receipt": "release/linear_programming_dimension_bounds/package_compactcentre_20261225.json",
+      "bounded_build_ledger": "results/lp_compactcentre_build_20261225.json",
       "build_worker": "scripts/build_lp_dimension_arxiv_20261118.py",
       "prior_reviewed_working_edition": {
         "source_commit": "60303a812fd7cb4e590cdc287810e26a291b4c25",
@@ -293,7 +292,7 @@
       },
       "prior_manuscript_acceptance": "audit/lp_manuscript_citation_ack_completion_20261118.json",
       "submission_guide": "arxiv/linear_programming_dimension_bounds/README.md",
-      "upload_comments": "35 pages; exact LP and graph certificates and reproduction records at https://github.com/sashakolpakov/CoxeterPolytopes.",
+      "upload_comments": "74 pages. Section 3 includes the geometric reductions and the symmetric LP. Reproduction guide at https://github.com/sashakolpakov/CoxeterPolytopes/tree/main/repro/lp_dimension_bounds.",
       "arxiv_upload_performed": false,
       "language_layout_review": "audit/lp_language_layout_source_review_20261119.json",
       "final_clarity_review": "audit/lp_language_final_clarity_review_20261119.json",
@@ -306,25 +305,76 @@
         "bytes": 81297,
         "sha256": "5a8a96974434046a8f3717990f0b5f9a6c67bf7b7fe926cdd074644335e0e168"
       },
-      "hexagon_submission": "release/linear_programming_dimension_bounds/hexagon_v2_20261203.json",
-      "hexagon_version": "2611.01157v2",
-      "hexagon_status_at_acceptance": "processing",
-      "scientific_replays_for_v2": [
-        "results/lp_graph_v2_witness_replay_20261203.json",
-        "results/lp_graph_v2_catalogue_reconstruction_20261203.json"
-      ],
-      "documentation_build": "release/linear_programming_dimension_bounds/sphinx_graph_v2_20261203.json",
-      "hexagon_public_record": "https://hexagonmath.org/api/v1/works/2611.01157",
-      "hexagon_public_status_checked_utc": "2026-12-04",
       "arxiv_public_record": "https://arxiv.org/abs/2611.31913",
       "arxiv_version_at_check": "2611.31913v1",
-      "current_lp_lean_record": "results/lp_lean_release_20261204/manifest.json"
+      "current_lp_lean_record": "results/lp_lean_release_20261204/manifest.json",
+      "prior_hexagon_v2": {
+        "source_commit": "4bf50d7630336a1908c29257bb24455668eb835b",
+        "source_tree": "https://github.com/sashakolpakov/CoxeterPolytopes/tree/4bf50d7630336a1908c29257bb24455668eb835b/arxiv/linear_programming_dimension_bounds",
+        "pages": 35,
+        "bounds_recovered": {
+          "general_compact": 17,
+          "compact_arithmetic": 15
+        },
+        "submission_status": "HEXAGON_REVISION_PUBLISHED",
+        "source_review": "release/linear_programming_dimension_bounds/graph_v2_verification_20261203.json",
+        "typesetting_receipt": "release/linear_programming_dimension_bounds/build_graph_v2_20261203.json",
+        "package_verification_receipt": "release/linear_programming_dimension_bounds/package_graph_v2_20261203.json",
+        "bounded_build_ledger": "results/lp_graph_v2_typesetting_20261203.json",
+        "documentation_build": "release/linear_programming_dimension_bounds/sphinx_graph_v2_20261203.json",
+        "hexagon_submission": "release/linear_programming_dimension_bounds/hexagon_v2_20261203.json",
+        "hexagon_version": "2611.01157v2",
+        "hexagon_status_at_acceptance": "processing",
+        "hexagon_public_status_checked_utc": "2026-12-04",
+        "hexagon_public_record": "https://hexagonmath.org/api/v1/works/2611.01157",
+        "scientific_replays_for_v2": [
+          "results/lp_graph_v2_witness_replay_20261203.json",
+          "results/lp_graph_v2_catalogue_reconstruction_20261203.json"
+        ]
+      },
+      "lp_lean_scope": "Compact support graphs and earlier corner incidences. No Lean verification of the maximum-height argument.",
+      "finite_volume_proof": {
+        "bound": 21,
+        "section": 3,
+        "geometric_source": "Section 3.1–3.3. Height and reductions from joint work of Guo, Kolpakov and Zheng, including their pinned arithmetic files.",
+        "geometric_coverage_review": "pending",
+        "dimensions_checked": [
+          22,
+          23,
+          24,
+          25
+        ],
+        "descent_from": 26,
+        "systems": 5706,
+        "arithmetic_check": "results/section_final_independent_20261222.json",
+        "comparison_data": "results/section_geometry_20261222/geometry.jsonl.gz",
+        "reproduction": "research/global_formulation/section_results.md",
+        "lemmas": [
+          "3.1",
+          "3.2",
+          "3.3",
+          "3.4"
+        ],
+        "projection_result": "Proposition 3.5",
+        "geometric_proofs_revision": "be8d957500c78d456587a4977d7e92b84082a5f1",
+        "geometric_data_revision": "e62f75c70099f1cfea315871f10e6ac839b3c90f",
+        "reviewed_repository_ceiling": 57,
+        "local_checks": [
+          "results/height_connected2_20261223.json",
+          "results/height_disconnected2_20261223.json",
+          "results/height_ideal2_20261223.json"
+        ]
+      },
+      "prior_documentation_build": "release/linear_programming_dimension_bounds/sphinx_geom21v6_20261223.json",
+      "documentation_build": "release/linear_programming_dimension_bounds/sphinx_compactcentre_20261225.json",
+      "compact_dimension_ten_review": "research/global_formulation/compact_ten_height_review.md",
+      "previous_lp_source_and_pdf": "release/linear_programming_dimension_bounds/source_and_pdf_geom21v3_20261223.tar.gz"
     }
   ],
   "repository_layout": "docs/repository_layout.md",
   "cleanup_receipt": "audit/graph_revision_cleanup_20261204.json",
   "bulk_research_manifest_unchanged": "repro/public-data-manifest.json",
   "bulk_assets_uploaded": 0,
-  "publication_state": "Hexagon lists LP v2 as published. The arXiv LP record lists v1. The geometric article and supplement are prepared locally.",
+  "publication_state": "The 74-page LP revision is local. The records checked on 4 December identify the earlier Hexagon v2 and arXiv v1. The geometric article and supplement are prepared locally.",
   "prior_cleanup_receipt": "audit/ideas_manuscript_cleanup_20261104.json"
 }

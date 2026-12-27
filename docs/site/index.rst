@@ -4,18 +4,20 @@ Coxeter polytopes: proofs and verification
 This repository studies dimension bounds, reflection chambers and
 right-angled volume and structure problems. The documentation explains the
 arguments, their finite algorithms and the limits of the verification.
-Updated 4 December 2026.
+Updated 25 December 2026.
 
 There are **four prepared arXiv manuscripts within three paper families**.
 A combined
 article contains the general finite-volume, compact and arithmetic compact
 dimension bounds. Separate articles treat sharp right-angled dimensions and the
-second ideal four-dimensional volume. An LP companion recovers the three
-general dimension bounds through a common certificate framework, retaining
-the proved local inequalities and complete domains as inputs.
-The revised compact proofs give disjoint selections of local inequalities
-for 750 classes and identify the local exclusion for each of the other 167.
-See :doc:`linear_programming` for the certificates and their verification.
+second ideal four-dimensional volume.
+
+The :doc:`LP companion <linear_programming>` gives a sharp finite-volume
+bound of 21 in :ref:`§3 <lp-maximum-height>`. Sections 4–6 give 17 for
+compact polytopes and 15 for compact arithmetic polytopes.
+The proofs of descent and case coverage in §3 await
+independent review. This local working revision leaves the reviewed
+bounds below unchanged.
 
 Current dimension comparison
 ----------------------------
@@ -127,9 +129,9 @@ have complete source folders and reading PDFs:
   history of the compact and ideal extremal questions.
 * :download:`Dimension bounds 57 / 17 / 15, 45 pages <../../arxiv/hyperbolic_coxeter_dimension_bounds/main.pdf>`:
   a concise submission with the :download:`complete 565-page proof addenda <../../manuscripts/addenda/dimension_bounds_20261030/main.pdf>` retained separately.
-* :download:`Linear programming certificates for dimension bounds, thirty-five pages <../../arxiv/linear_programming_dimension_bounds/main.pdf>`:
-  vertex–face weights in finite volume and disjoint-support certificates
-  for the two compact cases.
+* The :download:`LP manuscript <../../arxiv/linear_programming_dimension_bounds/main.pdf>`
+  compares heights at one vertex in finite volume and uses disjoint
+  supports in the compact cases.
 
 All four sources include the author and AI-use acknowledgment. Each folder
 contains ``main.tex``, ``references.bib`` and ``main.bbl`` and builds with standard

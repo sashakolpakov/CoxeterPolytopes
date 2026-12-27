@@ -15,7 +15,10 @@ the :doc:`verification` page separates the evidence for each connection.
    * - Family
      - Object retained throughout the proof
      - Global conclusion
-   * - General finite volume
+   * - Finite volume in the LP manuscript
+     - A vertex of maximum height and simultaneous comparisons in one Euclidean space.
+     - The :ref:`projection argument <lp-maximum-height>` gives 21.
+   * - Finite volume in the geometric article
      - One simultaneous payment rule on actual corners; spherical finite links and affine product links.
      - A local charge bound contradicts the dimension-58 incidence inequality; separate higher-dimensional arguments give the ceiling 57.
    * - General compact
@@ -37,7 +40,7 @@ the :doc:`verification` page separates the evidence for each connection.
 One corner rule before either vertex calculation
 ------------------------------------------------
 
-In the finite-volume argument an angle is an actual incidence of a vertex
+In the geometric proof of 57 an angle is an actual incidence of a vertex
 :math:`v` and a two-face :math:`F`. Its nonnegative payment is
 :math:`w(v,F)`. If :math:`s(F)` is the number of sides, the face obligation
 is :math:`\sum_{v\in F}w(v,F)\geq5-s(F)`. Triangles therefore need two,

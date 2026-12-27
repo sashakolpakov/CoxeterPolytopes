@@ -8,7 +8,7 @@ research history have distinct homes.
 |---|---|
 | `arxiv/` | Four prepared manuscripts within the three paper families and their [submission selection](../arxiv/SUBMISSION.md) |
 | `arxiv/hyperbolic_coxeter_dimension_bounds/` | Concise 57/17/15 manuscript, matching PDF, bibliography and exact proof-addendum map |
-| `arxiv/linear_programming_dimension_bounds/` | Canonical LP companion submission: single TeX source, bibliography, BBL, matching PDF and build guide |
+| `arxiv/linear_programming_dimension_bounds/` | LP working revision for 21, 17 and 15, with one TeX source, bibliography, BBL, matching PDF and build guide |
 | `manuscripts/linear_programming_dimension_bounds/` | Working reference for the LP companion, with the proof map and links to the canonical source and archived editions |
 | `manuscripts/addenda/dimension_bounds_20261030/` | Complete geometric proof supplement, including the compact support-intersection argument, its bibliography and its matching PDF |
 | `dist/` | Latest local upload ZIP and checksum; generated and ignored by Git |
@@ -18,12 +18,12 @@ research history have distinct homes.
 | `release/hexagon/` | [Hexagon submission history](../release/hexagon/README.md) and consolidated public receipts |
 | `repro/` | Reproduction instructions, pinned requirements, input and archive manifests |
 | `repro/dimension_bounds/` | Current 57/17/15 proposition-to-proof, checker, input and conditional Lean companion |
-| [repro/lp_dimension_bounds/](../repro/lp_dimension_bounds/README.md) | Named disjoint-support witnesses, local exclusion identifiers and exact replay instructions for the compact LP proofs |
+| [repro/lp_dimension_bounds/](../repro/lp_dimension_bounds/README.md) | Exact checks for the maximum-height argument and the two compact LP proofs |
 | `formal/` | Lean sources, project pins, certificates and retained verification inputs |
 | `results/`, `data/` | Scientific results, certificates, exact inputs and execution evidence at their recorded paths |
 | `audit/` | Repository organization checks, priority evidence and typesetting admission records |
 | `notes/` | Guide to research notes; local exploratory scripts under ignored `notes/experiments/` |
-| `notes/lp/` | Completed 57/17/15 LP [proof index, reading guide and formulations](../notes/lp/README.md), exact certificates and required manuscript inputs |
+| `notes/lp/` | LP [proof index, reading guide and formulations](../notes/lp/README.md) for 21, 17 and 15, with the earlier editions |
 | `docs/history/` | Ignored local session history and byte-verified archives of old publication administration |
 | `.publication/` | Protected prepared bulk archives, primary reference inputs, generated sites and local publication settings |
 
@@ -55,8 +55,8 @@ The 21–23 November finite-volume additional-constraint search was removed
 at the author's request, including its experimental sources, generated
 models, notes and continuation files. It was uncommitted and established
 no improved bound. Commit `60303a81` is the published LP-manuscript
-checkpoint; the completed 57/17/15 LP sources, certificates and retained
-verification inputs remain in place.
+checkpoint. The [LP edition history](../manuscripts/linear_programming_dimension_bounds/README.md)
+links the earlier sources for 57/17/15 and their verification records.
 
 The cancelled long expansion and superseded presentation bookkeeping are
 also retained in the ignored `docs/history/cancelled_dimension_expansion_20261104.tar.gz`,
@@ -91,7 +91,7 @@ availability independently of source packaging.
 
 1. Keep one editable LP reference at `arxiv/linear_programming_dimension_bounds/`.
    The working manuscript index points to that source. The release manifest
-   identifies the commit containing the November edition and its build inputs.
+   identifies the November and Hexagon v2 editions and their build inputs.
 2. Use the geometric article and its supplement for the proofs of the local
    inequalities and catalogue coverage. In both texts identify the support
    intersection graph used to combine the compact inequalities.

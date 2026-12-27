@@ -16,6 +16,10 @@ The two December geometric reading editions use the support intersection
 graphs alongside the local case proofs in the supplement. Generated upload ZIPs and checksums live only in
 ignored `dist/`; each current PDF is beside its source in `arxiv/`.
 
+The 74-page working revision of 25 December uses the maximum-height
+argument in §3 and specifies the centre for the compact dimension-ten
+certificate in the verification section. The source package is local.
+[PDF build](linear_programming_dimension_bounds/build_compactcentre_20261225.json) · [Package check](linear_programming_dimension_bounds/package_compactcentre_20261225.json)
 The [v2 submission receipt](linear_programming_dimension_bounds/hexagon_v2_20261203.json)
 binds the 35-page LP manuscript to Hexagon 2611.01157v2.
 The [Hexagon submission history](hexagon/README.md) links the earlier

@@ -1,0 +1,22 @@
+{
+  "all_columns_explicitly_free": true,
+  "backend": "SoPlex",
+  "binary64_coefficient_transport": false,
+  "command": [
+    "/opt/homebrew/Cellar/soplex/8.0.3/bin/soplex",
+    "--readmode=1",
+    "--solvemode=2",
+    "--int:syncmode=1",
+    "--int:checkmode=2",
+    "--real:feastol=0",
+    "--real:opttol=0",
+    "--real:timelimit=180",
+    "-c",
+    "-X=/Users/sasha/CoxeterPolytopes/results/compact_distance_20261223/n9/pureOpenings1sdp/linear1/soplex/native_primal.sol",
+    "-Y=/Users/sasha/CoxeterPolytopes/results/compact_distance_20261223/n9/pureOpenings1sdp/linear1/soplex/native_dual.sol",
+    "/Users/sasha/CoxeterPolytopes/results/compact_distance_20261223/n9/pureOpenings1sdp/linear1/soplex/model.lp"
+  ],
+  "native_status_is_exact_proof": false,
+  "numerical_threads": 1,
+  "rational_input_and_solution_output_requested": true
+}

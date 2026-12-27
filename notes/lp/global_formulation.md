@@ -36,8 +36,8 @@ The inputs are:
   figures, including products of affine simplex factors at nonsimple
   cusps. Their total affine rank is n-1; the whole cusp Gram matrix is
   not assumed to have corank one.
-* The intrinsic26 corner functions and the incidence-excess theorem of
-  the [LP manuscript](../../arxiv/linear_programming_dimension_bounds/main.tex).
+* The intrinsic 26 corner functions and the incidence-excess theorem of
+  the [Hexagon v2 manuscript](https://github.com/sashakolpakov/CoxeterPolytopes/blob/4bf50d7630336a1908c29257bb24455668eb835b/arxiv/linear_programming_dimension_bounds/main.tex).
   The table source is pinned in `data.py`. Its old displayed certificate
   coefficients are not inputs to the new search.
 * Vinberg's positive-face and parabolic-vertex facts, and the common
@@ -1299,3 +1299,53 @@ compiled 300-case comparison is a software regression rather than its proof.
 The numeric Schur assembly, factorization and GMP arithmetic sources remain
 unchanged. Every numerical candidate still requires the same exact original
 coefficient and cone checks.
+
+## Staged marked-node and common-operator extension, 28 November
+
+This extension is prepared separately from the frozen level-7 scientific
+input. The running GMP job still uses its unchanged matrices and sources.
+No new model has been registered, exported or solved for this stage.
+
+For one spherical supporting component use the existing normalization
+`P=L B_unit L`, `U=L C`, and the existing response `Q=U^T P^-1 U`.
+Retain actual mark coincidence and adjacency at all symbolic A/B/D ranks,
+the B short root and D fork identities, and complete fixed-family marks.
+These data anchor the signed polynomial matrices
+
+    S=U^T U,       A=U^T P U.
+
+The smaller first-stage constraints are
+
+    [[A,S],[S,Q]] PSD,       4S-A PSD.
+
+The first is a common weighted Gram matrix. For the second, let J be the
+component's bipartition signature and D its root diagonal. Then
+`4I-P=JPJ+(4I-2D)>0`, since `P>0` and `D<=2I`. Both conditions are therefore
+uniform in rank and dimension. Their maximum order is eight for the retained
+quadrilateral profile; they require no inverse-square moment variables.
+
+The [staged source](../../research/global_formulation/operator_responses.py)
+adjoins these conditions to a component domain without changing its parent
+rows. It also provides optional five-moment algebra and uniform inverse-square
+kernels. The [derivation](operator_response_derivation.md) gives the complete
+kernel formulas, scaling bounds and actual-component lift. The
+[independence review](operator_response_independence_review.md) explains why
+free higher matrix moments can add nothing, identifies the mandatory shared
+anchors, and gives an exact local separating example with its limited scope.
+The example does not establish independence of the full globally coupled SDP.
+
+The [closed-interface specification](complete_interface_state_formulation.md)
+retains complete bounded port partitions, symbolic integer gaps, rooted
+deletion embeddings, spectators and literal wall identities around a face.
+Its Schur compression and dual potentials are not themselves new geometric
+exclusions. Complete affine-bundle implementation and a full model replay
+remain pending. Circulation of the current coarse corner labels alone would
+not strengthen the already shared triangle/quadrilateral Gram model.
+
+The [prepared exact regressions](../../research/global_formulation/test_operator_responses.py)
+have not been executed: the serial scientific lock is held by the ongoing
+GMP run. They check kernel implementations, common-matrix cones, parent local
+fixtures and the exact local separator. Executing them, checking the augmented
+model's parent retention and source-bound lift, and following the registration
+and presolve workflow are required before a new solver export. No numerical
+feasibility result or improved bound is asserted for this stage.

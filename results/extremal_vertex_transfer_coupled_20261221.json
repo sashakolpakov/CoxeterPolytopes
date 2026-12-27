@@ -1,0 +1,54 @@
+{
+  "status": "PASS_BOUNDED_RESEARCH_CHECK",
+  "command": [
+    "scripts/check_extremal_vertex_transfer.py"
+  ],
+  "elapsed_seconds": 0.163,
+  "peak_process_tree_rss_bytes": 31293440,
+  "initial_resources": {
+    "free_disk_gib": 68.4,
+    "available_memory_gib": 5.12,
+    "disk_free_bytes": 73442766848,
+    "disk_total_bytes": 994610155520,
+    "available_memory_bytes": 5495668736,
+    "physical_memory_bytes": 25769803776,
+    "free_disk_percent": 7.384076,
+    "available_memory_percent": 21.326001,
+    "resource_policy": {
+      "id": "percentage-v1-20261025",
+      "admission_disk_percent": 2,
+      "admission_memory_percent": 15,
+      "abort_disk_percent": 1,
+      "abort_memory_percent": 6,
+      "cleanup_disk_percent": 2,
+      "rounding_digits": 6,
+      "source_sha256": "51ff53ece114b805c50a79f1e69a72ba4f275296b4239679232fda2c3430114f"
+    }
+  },
+  "wall_limit_seconds": 300,
+  "rss_limit_bytes": 5000000000,
+  "threads": 1,
+  "wall_time_policy": {
+    "source": "User instruction, 22 November 2026",
+    "request": "we need probably 5 minutes or so.",
+    "wall_limit_seconds": 300,
+    "supersedes_scientific_default_seconds": 59,
+    "thread_lock_and_resource_gates_unchanged": true,
+    "memory_policy": "separate explicit 5GB user authorization"
+  },
+  "memory_policy": {
+    "source": "User instruction, 22 November 2026",
+    "request": "you can use up to 5Gb memory",
+    "rss_limit_bytes": 5000000000,
+    "units": "decimal GB; 5,000,000,000 bytes",
+    "supersedes_scientific_default_rss_bytes": 1073741824,
+    "wall_time_thread_lock_and_resource_gates_unchanged": true
+  },
+  "historical_runner_sha256": "4d8a2a74fa9fddcac796ca60f59505e633eb1f9912d4418a4e563debf4594132",
+  "previous_runner_sha256": "dae352803a8834bb892c47d2413de87d67f13996335ef4c437e344cf112e27a8",
+  "stdout_bytes": 587,
+  "stdout": "n=22 D ranks=[22] S=140 budget=44 excess=96\nn=23 D ranks=[23] S=145 budget=99/2 excess=191/2\nn=24 D ranks=[24] S=150 budget=54 excess=96\nn=25 D ranks=[25] S=155 budget=60 excess=95\nn=57 D ranks=[17, 17, 23] S=372 budget=364 excess=8\n36 formal corner balances and 36 coupled aggregate balances verified\nchain 4..4: energy >= 195693/1000000\nchain 5..6: energy >= 240819/1000000\nchain 7..11: energy >= 455180/1000000\nchain 12..17: energy >= 712785/1000000\nchain 18..21: energy >= 846895/1000000\nchain 22..infinity: energy >= 1011386/1000000\ncusp seed counts n=22..25 [1424, 1056, 747, 548]\n",
+  "runner_sha256": "7dff95917bb7cf6eb84f772e7a26aed4b936439b6a5fb1a7107eba444aede386",
+  "checker_sha256": "1c9bc3074694a312014459732cccd4630230e5eb5ef033ccc6634cd03b4bea90",
+  "lock_owner": "wrapper"
+}

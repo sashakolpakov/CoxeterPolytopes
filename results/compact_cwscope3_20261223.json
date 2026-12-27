@@ -1,0 +1,68 @@
+{
+  "status": "PASS_BOUNDED_RESEARCH_CHECK",
+  "command": [
+    "scripts/check_compact_wall_scope.py",
+    "--dimension",
+    "10",
+    "--energy",
+    "9500",
+    "--b7",
+    "750",
+    "--freeze",
+    "results/compact_walls10_095_source_20261223.json.gz",
+    "results/compact_cw65_20261223.json",
+    "results/compact_cw66_20261223.json",
+    "results/compact_cw68_20261223.json"
+  ],
+  "elapsed_seconds": 0.18,
+  "peak_process_tree_rss_bytes": 61456384,
+  "initial_resources": {
+    "free_disk_gib": 31.09,
+    "available_memory_gib": 8.6,
+    "disk_free_bytes": 33380720640,
+    "disk_total_bytes": 994610155520,
+    "available_memory_bytes": 9232809984,
+    "physical_memory_bytes": 25769803776,
+    "free_disk_percent": 3.356161,
+    "available_memory_percent": 35.828018,
+    "resource_policy": {
+      "id": "percentage-v1-20261025",
+      "admission_disk_percent": 2,
+      "admission_memory_percent": 15,
+      "abort_disk_percent": 1,
+      "abort_memory_percent": 6,
+      "cleanup_disk_percent": 2,
+      "rounding_digits": 6,
+      "source_sha256": "51ff53ece114b805c50a79f1e69a72ba4f275296b4239679232fda2c3430114f"
+    }
+  },
+  "wall_limit_seconds": 900,
+  "rss_limit_bytes": 10000000000,
+  "threads": 1,
+  "wall_time_policy": {
+    "source": "User instruction, 22 November 2026",
+    "request": "even LPs if large enough may need more time, though you can use gurobi instead",
+    "preceding_request": "we need to rerun the previous tasks if they are not too large RAM-wise. this is because they are relatively large SDPs and we may need more time for them. also use SDPA on them",
+    "wall_limit_seconds": 900,
+    "duration_selection": "15-minute research batches chosen for the requested longer LP/SDP runs",
+    "supersedes_scientific_default_seconds": 300,
+    "thread_lock_and_resource_gates_unchanged": true,
+    "memory_policy": "separate explicit 10GB user authorization, 23 November UTC"
+  },
+  "memory_policy": {
+    "source": "User instruction, 23 November 2026 UTC (22 November local)",
+    "request": "go up to 10GB RAM usage, no worries",
+    "rss_limit_bytes": 10000000000,
+    "units": "decimal GB; 10,000,000,000 bytes",
+    "supersedes_previous_authorized_rss_bytes": 5000000000,
+    "supersedes_scientific_default_rss_bytes": 1073741824,
+    "thread_lock_and_resource_gates_unchanged": true
+  },
+  "historical_runner_sha256": "4d8a2a74fa9fddcac796ca60f59505e633eb1f9912d4418a4e563debf4594132",
+  "previous_runner_sha256": "596d6ce951bfe028977b520b8277ad4ce1dfafb8830cd67a45c70467838c8aaf",
+  "stdout_bytes": 6753,
+  "stdout": "{\"accepted_bounds_changed\": false, \"archive\": \"results/compact_walls10_095_source_20261223.json.gz\", \"archive_sha256\": \"dd6ef507ceefb2dbe377d70a84d6d517b584389e62c1d36716462163ff6d31cc\", \"cases\": 30, \"covered\": {\"A10\": {\"boxes\": 0, \"checked_prices\": 145541, \"nodes\": 2073, \"source\": \"results/compact_cw66_20261223.json\"}, \"A8:3\": {\"boxes\": 0, \"checked_prices\": 5077, \"nodes\": 16, \"source\": \"results/compact_cw65_20261223.json\"}, \"A8:4\": {\"boxes\": 0, \"checked_prices\": 1797, \"nodes\": 5, \"source\": \"results/compact_cw65_20261223.json\"}, \"A8:5\": {\"boxes\": 0, \"checked_prices\": 1721, \"nodes\": 11, \"source\": \"results/compact_cw65_20261223.json\"}, \"A8:7\": {\"boxes\": 0, \"checked_prices\": 2241, \"nodes\": 11, \"source\": \"results/compact_cw65_20261223.json\"}, \"A8:8\": {\"boxes\": 0, \"checked_prices\": 523, \"nodes\": 0, \"source\": \"results/compact_cw65_20261223.json\"}, \"A8:9\": {\"boxes\": 0, \"checked_prices\": 523, \"nodes\": 0, \"source\": \"results/compact_cw65_20261223.json\"}, \"A9:1\": {\"boxes\": 0, \"checked_prices\": 115869, \"nodes\": 1260, \"source\": \"results/compact_cw66_20261223.json\"}, \"B10\": {\"boxes\": 0, \"checked_prices\": 36560, \"nodes\": 864, \"source\": \"results/compact_cw66_20261223.json\"}, \"B8:3\": {\"boxes\": 0, \"checked_prices\": 2492, \"nodes\": 7, \"source\": \"results/compact_cw65_20261223.json\"}, \"B8:4\": {\"boxes\": 0, \"checked_prices\": 1034, \"nodes\": 3, \"source\": \"results/compact_cw65_20261223.json\"}, \"B8:5\": {\"boxes\": 0, \"checked_prices\": 911, \"nodes\": 3, \"source\": \"results/compact_cw65_20261223.json\"}, \"B8:7\": {\"boxes\": 0, \"checked_prices\": 1057, \"nodes\": 10, \"source\": \"results/compact_cw65_20261223.json\"}, \"B8:8\": {\"boxes\": 0, \"checked_prices\": 347, \"nodes\": 0, \"source\": \"results/compact_cw65_20261223.json\"}, \"B8:9\": {\"boxes\": 0, \"checked_prices\": 347, \"nodes\": 0, \"source\": \"results/compact_cw65_20261223.json\"}, \"B9:1\": {\"boxes\": 0, \"checked_prices\": 56428, \"nodes\": 715, \"source\": \"results/compact_cw66_20261223.json\"}, \"D10\": {\"boxes\": 13287, \"checked_prices\": 716496, \"nodes\": 8299, \"source\": \"results/compact_cw68_20261223.json\"}, \"D8:3\": {\"boxes\": 0, \"checked_prices\": 4781, \"nodes\": 14, \"source\": \"results/compact_cw65_20261223.json\"}, \"D8:4\": {\"boxes\": 0, \"checked_prices\": 1764, \"nodes\": 9, \"source\": \"results/compact_cw65_20261223.json\"}, \"D8:5\": {\"boxes\": 0, \"checked_prices\": 1659, \"nodes\": 12, \"source\": \"results/compact_cw65_20261223.json\"}, \"D8:7\": {\"boxes\": 0, \"checked_prices\": 2763, \"nodes\": 90, \"source\": \"results/compact_cw65_20261223.json\"}, \"D8:8\": {\"boxes\": 0, \"checked_prices\": 520, \"nodes\": 0, \"source\": \"results/compact_cw65_20261223.json\"}, \"D8:9\": {\"boxes\": 0, \"checked_prices\": 520, \"nodes\": 0, \"source\": \"results/compact_cw65_20261223.json\"}, \"D9:1\": {\"boxes\": 0, \"checked_prices\": 829448, \"nodes\": 4336, \"source\": \"results/compact_cw68_20261223.json\"}, \"E8:3\": {\"boxes\": 0, \"checked_prices\": 2734, \"nodes\": 15, \"source\": \"results/compact_cw65_20261223.json\"}, \"E8:4\": {\"boxes\": 0, \"checked_prices\": 1225, \"nodes\": 2, \"source\": \"results/compact_cw65_20261223.json\"}, \"E8:5\": {\"boxes\": 0, \"checked_prices\": 1103, \"nodes\": 2, \"source\": \"results/compact_cw65_20261223.json\"}, \"E8:7\": {\"boxes\": 0, \"checked_prices\": 1494, \"nodes\": 15, \"source\": \"results/compact_cw65_20261223.json\"}, \"E8:8\": {\"boxes\": 0, \"checked_prices\": 1024, \"nodes\": 0, \"source\": \"results/compact_cw65_20261223.json\"}, \"E8:9\": {\"boxes\": 0, \"checked_prices\": 1024, \"nodes\": 0, \"source\": \"results/compact_cw65_20261223.json\"}}, \"dimension\": 10, \"energy_per_10000\": 9500, \"floor7_per_1000\": 750, \"inputs\": {\"research/global_formulation/compact_walls/adjacent.hpp\": \"a6ffdd577b664909a3f493f85634f6c42aeaaed322a22e9a1cd1451099bdcb23\", \"research/global_formulation/compact_walls/angles.hpp\": \"6732ba29577f0a0ed4bbc698c9a07af86e5e2020b84edcf0d66977ea6a4297d4\", \"research/global_formulation/compact_walls/axial.hpp\": \"54a55702837765a4f0da3421f1c565f2334f070f1ac65adceebd2e838fb2ec5f\", \"research/global_formulation/compact_walls/condition.hpp\": \"e6b350df5485c18a0a008bf8995bc2baec449b88c6b4a384665788c00f8fd4ee\", \"research/global_formulation/compact_walls/contract.hpp\": \"d029336ce60f4d1f7b914b7a57d2a6fda914cfee2f186eb1c7248bfd8c77cb89\", \"research/global_formulation/compact_walls/cover.cpp\": \"efe4826d464fcbd1834938a21d16b7580b71b391eb4c5d06963f33f0113c713b\", \"research/global_formulation/compact_walls/example.hpp\": \"4638ac2f845a0f8eb41aaebfce9f01733f69c691637ac1134aaefbbb107df4e8\", \"research/global_formulation/compact_walls/explore.hpp\": \"831124d655e840c17850a9199fb52b92222926c7acc27ee51791446de108fab6\", \"research/global_formulation/compact_walls/extension.hpp\": \"0042c3a6763283f5641378002468b4e50ac642fbe1672d55d0d051a3f895a5d6\", \"research/global_formulation/compact_walls/foot.hpp\": \"ff22fef74d10a46295f1c89ea436ce7a76084c8cca3a2df0086f625f16d145fe\", \"research/global_formulation/compact_walls/interval.hpp\": \"84ec751325805bd706a02c54fad57c67c309cc2fa828a182951508e4d47c99c5\", \"research/global_formulation/compact_walls/metric.hpp\": \"f391a0783f8d51d5b5214fdce3f38c6abc3eabe7cd2bee3653831c296aae144b\", \"research/global_formulation/compact_walls/pair.hpp\": \"09f465e8fcce9f0ae38c7106e21dea242d52113d49df7fcfb8311a499ca91cf9\", \"research/global_formulation/compact_walls/polygon.hpp\": \"819767e903c47cb248eb824f8877f5ad7c175db008a982d5f048f8c3a624f016\", \"research/global_formulation/compact_walls/price.hpp\": \"bb54336e5c00748ad4068059d780e372b42d8954f33afe280c1e4cf447307feb\", \"research/global_formulation/compact_walls/rigid.hpp\": \"cece2edb9cf834bca87dc3dc55a78e364c3a1961703b5862a428347eadf13f73\", \"research/global_formulation/compact_walls/shift.hpp\": \"eb1d1fcc9e729733fe16311c5848331cbc9e9b51077c049cc36bb606652a6dc8\", \"research/global_formulation/compact_walls/supports.hpp\": \"51eb242e1a1c6ef04bf67f803a7b89b0d5e6be274d7fcc52cbf827f0d190dbb1\", \"research/global_formulation/compact_walls/symmetry.hpp\": \"4595aeefa219f736bbab48b13235a8a553e1aa6632c1614ab62e5027de8a2b2a\", \"research/global_formulation/compact_walls/transverse.hpp\": \"d117e0b556d94d4b5f376aa7532b4cd5b644c71bdc194b2452509af042546045\", \"research/global_formulation/compact_walls/wall.hpp\": \"9b4d7a31dd82a9ce049d19e1caa2fa3177dc9639af8e01c94c78c925a1833e76\", \"scripts/check_compact_wall_cover.py\": \"a9d7eb9744432dc2c0c51e497807bccfa516742f11fdf8cc7f60a797efc9d8b6\", \"scripts/compact_active_set.c\": \"94f5e3a9d37f47838a2eba7974e10356eb8f9fcbf4d03a01c11c715f1c6d62a8\"}, \"ledgers\": {\"results/compact_cw65_20261223.json\": \"a81d6525e77c5b93472f76334c55db558588a343b8cf00e4366ace0e72ac9623\", \"results/compact_cw66_20261223.json\": \"03b1de59f97d9625d1817441bbe6f1af0e649418c443d14bfaead0d503f178d6\", \"results/compact_cw68_20261223.json\": \"30c0b708f779d5b23d7032f780484f2032d01a02bdd19d23ad9e66e0f1aec221\"}, \"source_review\": \"pending\", \"status\": \"FULL_FAMILY_COVERAGE\", \"unattempted\": [], \"uncovered\": []}\n",
+  "runner_sha256": "5072aba45b69ab58cb35111dfc909ef4c5256d8faec888572f104ad93d5cd2fd",
+  "checker_sha256": "c46cadd520ca2d4ee9fed5f8d97eaa746d5bb35a0eb707e6a2afc0065f7c1471",
+  "lock_owner": "wrapper"
+}

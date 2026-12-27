@@ -14,21 +14,15 @@ proofs and reproduction records remain in the GitHub proof catalogue and
 the full proof addendum. The compact theorem is an internal input to
 the arithmetic argument.
 
-The :download:`35-page LP companion <../../arxiv/linear_programming_dimension_bounds/main.pdf>`
-derives the same bounds from the stated local estimates and exhaustive configuration classes.
-Its :download:`submission guide <../../arxiv/linear_programming_dimension_bounds/README.md>`
-identifies the canonical single-file TeX source and the historical editions.
-The :download:`witness reader guide <../../repro/lp_dimension_bounds/README.md>`
-explains how to verify the disjoint sums for 750 classes and the local
-exclusion identifiers for the other 167 in the compact and arithmetic proofs.
-The :download:`short LP reading guide <../../notes/lp/LP_READING_GUIDE.md>`
-explains what the variables and dual multipliers mean, and distinguishes
-diagram marks from edge weights.
-For the saved rational certificates and separate regeneration reports, use
-:ref:`lp-retained-certificates` and the
-:download:`completed LP proof index <../../notes/lp/README.md>`.
-The removed additional-constraint experiments are not reproduction inputs
-for these bounds.
+The :download:`LP companion <../../arxiv/linear_programming_dimension_bounds/main.pdf>`
+of 25 December 2026 uses a :ref:`projection check <repro-lp-maximum-height>`
+in §3 for the sharp finite-volume bound of 21. For 17 and 15 in
+§§4–6, the :download:`witness reader guide <../../repro/lp_dimension_bounds/README.md>`
+explains the disjoint sums for 750 classes and the local exclusions for
+167 others. Section 8 and Appendix A identify the
+:ref:`exact certificates <lp-retained-certificates>` and reproduction steps.
+The :download:`LP edition guide <../../arxiv/linear_programming_dimension_bounds/README.md>`
+distinguishes this working revision from the earlier editions.
 
 The two right-angled submission editions remain separate current
 reading copies: six pages with two figures for sharp dimensions 8/4,
@@ -155,9 +149,9 @@ bind the current public scientific sources to their reading PDFs:
      - Three existing proof families
      - :download:`Proof and computation maps <../../arxiv/DIMENSION_BOUNDS.md>`; no combined fresh replay claimed.
    * - :download:`LP-companion TeX <../../arxiv/linear_programming_dimension_bounds/main.tex>`; :download:`PDF <../../arxiv/linear_programming_dimension_bounds/main.pdf>`
-     - 35 / 0
+     - 74 / 0
      - :download:`LP input and certificate guide <../../arxiv/linear_programming_dimension_bounds/README.md>`
-     - Existing exact LP certificates; typesetting runs no mathematical jobs.
+     - Rational projection check for §3 and compact graph certificates for §§4–6.
 
 Each upload folder contains ``main.tex``, ``references.bib`` and the generated
 ``main.bbl`` and matching ``main.pdf``. For each separate arXiv submission,
@@ -196,14 +190,37 @@ and ledger path:
      --ledger results/fresh_lp_arxiv_build_monitor.json -- \
      scripts/build_lp_dimension_arxiv_20261118.py --tag fresh_tag
 
-The 35-page December edition has separate
+The 74-page working revision of 25 December has an
+:download:`isolated build <../../release/linear_programming_dimension_bounds/build_compactcentre_20261225.json>`
+and a :download:`source package check <../../release/linear_programming_dimension_bounds/package_compactcentre_20261225.json>`.
+The earlier 3 December edition has separate
 :download:`build <../../release/linear_programming_dimension_bounds/build_graph_v2_20261203.json>`
 and :download:`local source-package <../../release/linear_programming_dimension_bounds/package_graph_v2_20261203.json>` receipts.
-The local archive for the current edition is
+The local archive is
 ``dist/CoxeterPolytopes-linear-programming-dimension-bounds-arxiv.zip``,
 with a ``.sha256`` checksum beside it. The ZIP contains exactly
 ``main.tex``, ``references.bib`` and ``main.bbl`` at its root. It remains
 local and ignored by Git.
+
+.. _repro-lp-maximum-height:
+
+Checking the projections in §3 of the LP companion
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+The :ref:`maximum-height argument <lp-maximum-height>` uses 5,706 distinct
+systems. The :download:`short checker <../../scripts/check_section_geometry.py>`
+reads the :download:`geometric data <../../results/section_geometry_20261222/geometry.jsonl.gz>`,
+reconstructs the multipliers by rational elimination and checks each
+upper bound on the gap. The :download:`recorded check <../../results/section_final_independent_20261222.json>`
+found five zero bounds and 5,701 negative ones. Both exclude a positive gap.
+
+The :download:`reconstruction record <../../results/section_geometry_20261222/reconstruction.json>`
+documents the new choice of ideal positions. The first height LP used
+different positions in some cases and had six equalities. Both checks
+give the same uniform upper bound of zero. The
+:download:`reproduction instructions <../../research/global_formulation/section_results.md>`
+separate the short arithmetic check from rebuilding the data. The descent
+and case coverage proofs in §3 still require independent author review.
 
 Supporting mathematical checks
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -557,4 +574,3 @@ Python caches and packaging output untracked. Intentional final PDFs and
 verification stdout are retained evidence. The Pages workflow builds
 documentation after an authorized push; it performs no proof checking,
 TeX compilation or bulk-data restoration.
-

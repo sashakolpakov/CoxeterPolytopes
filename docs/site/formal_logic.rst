@@ -12,11 +12,11 @@ manuscript. The boundary is part of each theorem's meaning.
 The LP manuscript
 -----------------
 
-The finite-volume argument counts the same weighted corners at the vertices
-and at the two-faces. Its Lean theorem takes the local estimates and the
-strict incidence inequality as geometric inputs.
+The :ref:`finite-volume argument in §3 <lp-maximum-height>` of the
+25 December working revision has a :ref:`rational projection check <repro-lp-maximum-height>`
+in Python. The retained Lean theorems do not cover the height argument.
 
-The compact argument has a different final step. Two inequalities for the
+In the compact proofs of §§4–6, two inequalities for the
 same farthest vector are adjacent in the intersection graph if they use a
 common projection coordinate. Lean proves that the lower bounds of an
 independent set sum to at most the total projection energy. The strict
@@ -26,6 +26,10 @@ exclusion identifiers for 167 more. It executes on the published JSON files.
 The kernel proofs establish the disjoint-sum theorem and the dimension
 deductions at their class-coverage and local-geometry hypotheses.
 :download:`Manuscript witnesses, Lean replay and evidence <../../repro/lp_dimension_bounds/README.md>`
+
+The older finite-volume Lean theorem concerns the v2 corner proof of 57.
+It counts the same weighted corners at vertices and two-faces, assuming
+the local estimates and the strict incidence inequality.
 
 .. figure:: _static/evidence-layers.svg
    :alt: Written proof, exact computation and conditional Lean are distinct evidence layers; publication checks bind their sources without proving their mathematical premises.

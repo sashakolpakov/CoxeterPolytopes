@@ -1,0 +1,61 @@
+{
+  "status": "PASS_ISOLATED_TEX_BUILD_ONLY",
+  "source": "arxiv/linear_programming_dimension_bounds/main.tex",
+  "source_sha256": "2ec86ebf2f3fcc75b58bd53dbdf930c315a06d53da3a6e38f5266ca1eb508ed6",
+  "source_bytes": 263558,
+  "pdf": "arxiv/linear_programming_dimension_bounds/main.pdf",
+  "passes": [
+    {
+      "pass": 1,
+      "program": "pdflatex",
+      "exit_code": 0,
+      "stdout_bytes": 31309
+    },
+    {
+      "pass": 2,
+      "program": "bibtex",
+      "exit_code": 0,
+      "stdout_bytes": 153
+    },
+    {
+      "pass": 3,
+      "program": "pdflatex",
+      "exit_code": 0,
+      "stdout_bytes": 11050
+    },
+    {
+      "pass": 4,
+      "program": "pdflatex",
+      "exit_code": 0,
+      "stdout_bytes": 9541
+    }
+  ],
+  "builder_sha256": "851bdd77df99069357aac622bdef0a130a1e6b5242a6d50b4726dc92f699a53d",
+  "mathematical_verification_claimed": false,
+  "bibliography": "arxiv/linear_programming_dimension_bounds/references.bib",
+  "bibliography_sha256": "b5048c56677d93bbaa94fd12821500b551a9dcdb2112c3591d3d137ede9170d8",
+  "bibliography_bytes": 2442,
+  "isolated_input": "Only main.tex and references.bib are copied; BibTeX generates main.bbl.",
+  "pipeline": [
+    "pdflatex main.tex",
+    "bibtex main",
+    "pdflatex main.tex",
+    "pdflatex main.tex"
+  ],
+  "temporary_auxiliaries_removed": true,
+  "bibtex_warnings": [],
+  "warnings": [],
+  "undefined_references_or_citations": false,
+  "repository_inputs_read_by_tex": [],
+  "pages": 74,
+  "figure_pages": [],
+  "font_subtypes": [
+    "/Type1"
+  ],
+  "pdf_sha256": "b932f09981eb192159403aba4e9a5490427d48778f37cca94207c4f4f377f11f",
+  "pdf_bytes": 791925,
+  "source_figure_environments": 0,
+  "compiled_bibliography": "arxiv/linear_programming_dimension_bounds/main.bbl",
+  "compiled_bibliography_sha256": "24d4e38de0f862ce862347a498dc6f85cf663987f5e0a3fdffff98b997e6cc56",
+  "compiled_bibliography_bytes": 2155
+}

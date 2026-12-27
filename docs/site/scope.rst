@@ -10,13 +10,15 @@ review by another author and root acceptance. It does not mean external
 refereeing, complete regeneration of every finite input or end-to-end
 formalization of hyperbolic geometry.
 
-The geometric dimension article states all three bounds. Its supplement gives the
-case proofs. The LP companion uses intersection graphs to combine the local
-inequalities for the compact and compact arithmetic bounds. The
+The geometric dimension article gives the reviewed bounds 57, 17 and 15.
+Its supplement contains the case proofs. The
 current right-angled submissions have 6 and 18 pages. The supporting compact
 RA4 source treats volume constraints. :doc:`papers` identifies the current
-manuscripts and proof maps. Their preparation adds no new mathematical
-computation or Lean verification.
+manuscripts and proof maps.
+
+The LP companion's :ref:`§3 <lp-maximum-height>` gives the sharp bound of 21.
+The descent and case coverage await independent review. The compact and compact arithmetic proofs
+in §§4–6 use intersection graphs to recover 17 and 15.
 
 .. _scope-results:
 
@@ -307,8 +309,9 @@ reading editions unless a proof map explicitly names a required input.
 Questions left open
 --------------------
 
-* Sharpen the general finite-volume, general compact and compact arithmetic
-  bounds beyond 57, 17 and 15, or determine their actual maxima.
+* Complete independent author review of the proof in §3 of the LP
+  manuscript. The known example in dimension 21 attains this bound.
+* Determine the sharp compact and compact arithmetic bounds.
 * Construct a new compact hyperbolic Coxeter example in dimension nine or
   higher. Necessary local diagrams and outer chamber relaxations supply
   no such example.
@@ -326,4 +329,3 @@ Questions left open
 The right-angled dimension 8 and entirely ideal dimension 4 bounds are
 already attained by published examples. Those dimension questions do not
 remain open searches in this project.
-

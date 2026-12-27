@@ -1,0 +1,26 @@
+# Source review of the close-direction obstruction at a marked \(D_6+3A_1\) vertex
+
+This review uses the [rank-six proof](compact_close_line_d6.md), [rank-six worker](../../scripts/check_compact_close_line_d6.py), [parent catalogue](../../scripts/check_compact_component.py), [rank-six receipt](../../results/compact_close_line_d6_20261226.json), [singleton proof](compact_close_line_singleton_triple.md) and [composition worker](../../scripts/check_compact_close_line_triple.py). Their SHA-256 values, in that order, are
+
+~~~
+efcf897775dcb97d34b844fa9e4735ef19292c97df6376a38f842af6871734bc
+81aba64f1cc0a8a20f16501f3ec7ee91895073e76916b75e53d82f40c7a25495
+6e5fccac279c20af4d0f2d11f1cfa05ebef4777ef03682bcddd0d7caf635c61b
+f74b503ab858b33741b96bef006cf326cb5107e5ea20567e75d3040bfcd27b74
+5cd6ee622f4026f8dc7cc6abdeb766e1c4b9b831cc9bd824eaafa4c14a031318
+3d2b3eb87b130d84b68d7949c544535a2aba60eacccef90f911a6cf410248b66
+~~~
+
+**Spatial sign convention.** In the inward Klein chart the point is represented by \(v+y\), the foot is \(v+F\) up to normalization, and a closing normal is \(s v+z\). Thus its foot halfspace gives \(F\cdot z\le s\). Translating the original catalogue's \(s v-z\), \(v-y\) convention requires reflecting **both** the displacement and the spatial normal. All numerical inputs are inner products and agree under this simultaneous reflection.
+
+**Virtual comparison and native catalogue.** The Euclidean midpoint \(F\) of two ideal unit Klein endpoint vectors minimizes Klein radius on their chord, hence is the closest point to \(v\). The hyperbolic cosine law at each finite diameter endpoint puts the foot on their segment. Cauchy–Schwarz on \(F^\perp\) gives the exact lower bound \(b\lVert y\rVert^2+(F\cdot y)^2/b\) for the original tube right side. Dividing by \(b\) therefore gives the ordinary angular comparison for \(F/b\) on every feasible displacement. No halfspace test uses \(F/b\) as a chamber point.
+
+The cases \(K=1\) and \(K<1\) are dealt with before imposing native indefiniteness. The projected normals add positive sums of retained walls. Their Klein test points are on the original closing wall and satisfy the removed wall inequalities. The strict excess for \(K<1\) exceeds the inflation \(1/b-1\) by the squared true-edge floor and the minimum inverse-Gram entry ratio. For \(K>1\) the native upper comparison is enlarged to \(\sqrt{K-1}+(1/b-1)s\); both places comparing this upper bound to the native lower controls use the enlarged outward enclosure.
+
+I followed the unmodified catalogue prunes. Spherical replacement, affine exclusions, Gram-gap exclusions and noncoincidence of owners on different components are retained. Distinct-owner shadows and strict foreign-contact cost bounds use actual walls. High-label truncation uses angular inversion only in the subspace \(e_D<.70\). Closed-set interval discrimination, on-axis lower comparisons and outgoing two-axis projection bounds all use feasible original displacements. The lower bound obtained by projecting onto a single axis also uses the nonnegative Gram inverse after deleting that axis, since the virtual vector remains a positive multiple of the true foot direction. The energy estimate by nonnegative multipliers uses the actual squared norm on \(D_6\) with no assumption on the total norm being below one. The saved execution checks 43 native candidates over 64 compatibility visits and returns \(5773501/10^7\).
+
+**The three singleton axes.** The same virtual vector supplies their angular comparisons, and the same true foot supplies the distinct-owner inequality. For either spacelike projection in the \(K<1\) argument, the original owner and each removed old wall can be evaluated directly, while nonnegative normal coefficients handle all others. Thus \(K>1\) also on each singleton. In a pair without mutual contact the retained spatial overlap is at most \(\sqrt{Q_iQ_j}<h_i h_j\), permitting the spectral lower bound. After projecting off the other walls the axial caps have ratios \(t_i,t_j\), and the diagonal or its scaled version is compulsory. The case of unit squared radius yields an ideal ray. Concavity of \(T\) on the tested interval justifies the separate exclusion for radius greater than one.
+
+Every arrow with any further contact, including one on \(D_6\), pays at least the stated extra quarter of retained energy. A pair with neither arrow and a nonpure owner is also eliminated. Thus if there is just one pure owner, the two remaining owners cannot cover all three pairs; with two pure owners a nonpure third would need two arrows. With no pure owner all three pairs must each use one distinct outgoing slot, eliminating reciprocal pairs and forcing the directed three-cycle. The positive radial energy bound and the Jensen comparison exclude that graph. The three pure owners would otherwise give a forbidden affine triangle or an excessive pair energy.
+
+The exact controls verify the direction of the quadratic root bounds, the concavity polynomial for the product comparison, and the final test against \(1/b\). I found no exclusion gap after applying the spatial convention above. The result excludes this spherical type at transverse maxima with \(b\ge4999/5000\) and foot in the chamber, independently of the nine tangent coordinates.

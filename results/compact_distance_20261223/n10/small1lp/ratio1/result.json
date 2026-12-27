@@ -1,0 +1,131 @@
+{
+  "accepted_bounds_changed": false,
+  "files": {
+    "face_units_0.exact.json": "bc8be31cc9c3a08d7f3f66506aace0ae9951378703352f355a626a3b773f8e39",
+    "face_units_0.hint.json": "da64cf3dfaeefabceb2f13af9b48f45cbf56e4c4d43aefa2ee0d75db1335522f",
+    "face_units_0.log": "2ae82adaa50885c82feecbe45fdc8a8cef6afbe23f57d6b5168528137eff27a2",
+    "pool.json": "68b1d0348d84aa9316265071ba1775459ab3a0f56e897edb07004f7a5df5c046",
+    "source.json": "ebb972b386f5b7b5498a48b0941cf13886e8d81d8a1bfe8d6faddf0bdbe5bc9e",
+    "transport_theta.exact.json": "29c9de31d33a7792f75e665b19c9f967ef1a0a86148631a0a01645bc4f314579",
+    "transport_theta.hint.json": "8e64d7bfd4c8025b04de683c32b19f32190305a30bbceba33a874b2565912f97",
+    "transport_theta.log": "8ea9fa21ca03257afd26fbba2be4f11c9ec6765c5d88bcd475a24dd03d26aa41"
+  },
+  "full_primal_claimed": false,
+  "root": "slack",
+  "source_sha256": "8660fcaff8fc959b5a39f5222738326e5625dd6e6643f22e6385ae7fdde92801",
+  "status": "EXACT_ORIGINAL_RATIO_IDENTITIES_CHECKED",
+  "trials": {
+    "face_units_0": {
+      "attempts": [
+        {
+          "changed": 2,
+          "grid": 1000000000000000000,
+          "kind": "empty",
+          "start": "0",
+          "unpaid": 0,
+          "upper": "294811320754717/62500000000000000"
+        },
+        {
+          "changed": 1444,
+          "grid": 1000000000000000000,
+          "kind": "all",
+          "start": "899971399905237075632150237/125600000000000000000000000000",
+          "unpaid": 0,
+          "upper": "899983090391026912932150237/125600000000000000000000000000"
+        }
+      ],
+      "proposal": {
+        "api": "HighsStatus.kWarning",
+        "columns": 42718,
+        "dual_valid": true,
+        "elapsed": 93.03973412499909,
+        "estimate": 0.004424778760795062,
+        "nonzeros": 2213724,
+        "numerical_only": true,
+        "options": {
+          "dual_feasibility_tolerance": 1e-08,
+          "ipm_optimality_tolerance": 1e-09,
+          "log_file": "/Users/sasha/CoxeterPolytopes/results/compact_distance_20261223/n10/small1lp/ratio1/face_units_0.log",
+          "log_to_console": false,
+          "parallel": "off",
+          "presolve": "on",
+          "primal_feasibility_tolerance": 1e-08,
+          "run_crossover": "off",
+          "small_matrix_value": 1e-12,
+          "solver": "ipm",
+          "threads": 1,
+          "time_limit": 220.0
+        },
+        "rows": 102347,
+        "status": "HighsModelStatus.kUnknown",
+        "value_valid": true
+      },
+      "upper": "294811320754717/62500000000000000",
+      "verification": {
+        "all_coefficients_zero": true,
+        "columns": 147790,
+        "constant_zero": true,
+        "equations": 23653,
+        "inequalities": 723358,
+        "nonzero_prices": 3,
+        "scalar_signs_checked": true
+      }
+    },
+    "transport_theta": {
+      "attempts": [
+        {
+          "changed": 1,
+          "grid": 1000000000000000000,
+          "kind": "empty",
+          "start": "0",
+          "unpaid": 0,
+          "upper": "119834710743801653/125000000000000000"
+        },
+        {
+          "changed": 1777,
+          "grid": 1000000000000000000,
+          "kind": "all",
+          "start": "472199987766573959804305109/602880000000000000000000000",
+          "unpaid": 0,
+          "upper": "472201250104101157357585109/602880000000000000000000000"
+        }
+      ],
+      "proposal": {
+        "api": "HighsStatus.kWarning",
+        "columns": 42718,
+        "dual_valid": true,
+        "elapsed": 89.84040733399888,
+        "estimate": 0.7825595685380408,
+        "nonzeros": 2213724,
+        "numerical_only": true,
+        "options": {
+          "dual_feasibility_tolerance": 1e-08,
+          "ipm_optimality_tolerance": 1e-09,
+          "log_file": "/Users/sasha/CoxeterPolytopes/results/compact_distance_20261223/n10/small1lp/ratio1/transport_theta.log",
+          "log_to_console": false,
+          "parallel": "off",
+          "presolve": "on",
+          "primal_feasibility_tolerance": 1e-08,
+          "run_crossover": "off",
+          "small_matrix_value": 1e-12,
+          "solver": "ipm",
+          "threads": 1,
+          "time_limit": 220.0
+        },
+        "rows": 102347,
+        "status": "HighsModelStatus.kUnknown",
+        "value_valid": true
+      },
+      "upper": "472201250104101157357585109/602880000000000000000000000",
+      "verification": {
+        "all_coefficients_zero": true,
+        "columns": 147790,
+        "constant_zero": true,
+        "equations": 23653,
+        "inequalities": 723358,
+        "nonzero_prices": 115525,
+        "scalar_signs_checked": true
+      }
+    }
+  }
+}

@@ -1,6 +1,8 @@
 """Finite sparse necessary moments, with exact shared pushforward equations."""
 from dataclasses import dataclass, field
 from fractions import Fraction as F
+from heapq import heapify, heappop, heappush
+from itertools import islice
 
 from . import conic
 from .polynomial import Poly, as_poly, var, monomials
@@ -144,17 +146,33 @@ class Measure:
         # Every local variable is nonnegative. Only bounded factors are
         # removed in upper inequalities; unbounded geometry is never boxed.
         done = set()
-        while set(self.moments)-done:
-            m = min(set(self.moments)-done, key=lambda a: (len(a), a)); done.add(m)
+        scheduled = set(self.moments)
+        pending = [(len(m), m) for m in self.moments]
+        heapify(pending)
+
+        def tracked_linear(polynomial):
+            before = len(self.moments)
+            result = self.linear(polynomial)
+            # The registry only appends keys. Visit just the new dictionary
+            # tail, without rescanning all previously registered monomials.
+            for added in islice(reversed(self.moments), len(self.moments)-before):
+                if added not in scheduled:
+                    scheduled.add(added)
+                    heappush(pending, (len(added), added))
+            return result
+
+        while pending:
+            _, m = heappop(pending)
+            done.add(m)
             if not m:
                 continue
             expression = Poly({m: 1})
-            self.program.ge(f"{self.name}_monomial_positive_{len(done)}", self.linear(expression))
+            self.program.ge(f"{self.name}_monomial_positive_{len(done)}", tracked_linear(expression))
             for v in sorted(set(m) & self.domain.bounded):
                 remaining = list(m); remaining.remove(v)
                 self.program.ge(f"{self.name}_monomial_upper_{len(done)}_{v}",
-                    conic.plus(conic.times(self.domain.upper_bounds[v], self.linear(Poly({tuple(remaining): 1}))),
-                        conic.times(-1, self.linear(expression))))
+                    conic.plus(conic.times(self.domain.upper_bounds[v], tracked_linear(Poly({tuple(remaining): 1}))),
+                        conic.times(-1, tracked_linear(expression))))
 
 
 class Program:

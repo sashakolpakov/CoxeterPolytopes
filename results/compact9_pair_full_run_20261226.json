@@ -1,0 +1,63 @@
+{
+  "status": "PASS_BOUNDED_RESEARCH_CHECK",
+  "command": [
+    "scripts/fit_compact_full_e8.py",
+    "--output",
+    "pureE8Full1",
+    "--seconds",
+    "280",
+    "--iterations",
+    "18000"
+  ],
+  "elapsed_seconds": 231.895,
+  "peak_process_tree_rss_bytes": 1380728832,
+  "initial_resources": {
+    "free_disk_gib": 25.7,
+    "available_memory_gib": 7.76,
+    "disk_free_bytes": 27595845632,
+    "disk_total_bytes": 994610155520,
+    "available_memory_bytes": 8332296192,
+    "physical_memory_bytes": 25769803776,
+    "free_disk_percent": 2.774539,
+    "available_memory_percent": 32.333565,
+    "resource_policy": {
+      "id": "percentage-v1-20261025",
+      "admission_disk_percent": 2,
+      "admission_memory_percent": 15,
+      "abort_disk_percent": 1,
+      "abort_memory_percent": 6,
+      "cleanup_disk_percent": 2,
+      "rounding_digits": 6,
+      "source_sha256": "51ff53ece114b805c50a79f1e69a72ba4f275296b4239679232fda2c3430114f"
+    }
+  },
+  "wall_limit_seconds": 900,
+  "rss_limit_bytes": 10000000000,
+  "threads": 1,
+  "wall_time_policy": {
+    "source": "User instruction, 22 November 2026",
+    "request": "even LPs if large enough may need more time, though you can use gurobi instead",
+    "preceding_request": "we need to rerun the previous tasks if they are not too large RAM-wise. this is because they are relatively large SDPs and we may need more time for them. also use SDPA on them",
+    "wall_limit_seconds": 900,
+    "duration_selection": "15-minute research batches chosen for the requested longer LP/SDP runs",
+    "supersedes_scientific_default_seconds": 300,
+    "thread_lock_and_resource_gates_unchanged": true,
+    "memory_policy": "separate explicit 10GB user authorization, 23 November UTC"
+  },
+  "memory_policy": {
+    "source": "User instruction, 23 November 2026 UTC (22 November local)",
+    "request": "go up to 10GB RAM usage, no worries",
+    "rss_limit_bytes": 10000000000,
+    "units": "decimal GB; 10,000,000,000 bytes",
+    "supersedes_previous_authorized_rss_bytes": 5000000000,
+    "supersedes_scientific_default_rss_bytes": 1073741824,
+    "thread_lock_and_resource_gates_unchanged": true
+  },
+  "historical_runner_sha256": "4d8a2a74fa9fddcac796ca60f59505e633eb1f9912d4418a4e563debf4594132",
+  "previous_runner_sha256": "596d6ce951bfe028977b520b8277ad4ce1dfafb8830cd67a45c70467838c8aaf",
+  "stdout_bytes": 5887,
+  "stdout": "{'stage': 'verified', 'elapsed': 12.088695832993835, 'digest': '92596667211946645700e658fdf5362e224cb471b4f4d6666801a5ba5790ffdc'}\n{'stage': 'section', 'elapsed': 17.039305541984504, 'coordinates': 29114, 'rank': 23917, 'remaining': 8941}\n{'stage': 'projected', 'elapsed': 21.02972087499802, 'blocks': 27728}\n{'stage': 'compressed', 'elapsed': 31.23466562500107, 'blocks': 27683, 'variables': 8938, 'forced_equations': 0, 'eliminated_variables': 0, 'removed_constant_cones': 0, 'removed_duplicate_cones': 45, 'removed_PSD_dimensions': 0}\n{'stage': 'normal_matrix', 'elapsed': 31.730287124984898, 'variables': 8938, 'packed_rows': 57314, 'nnz': 549604, 'normal_nnz': 2312036}\n{'stage': 'fit', 'elapsed': 32.04303074997733, 'iteration': 1, 'shift': 1e-05, 'best': {'minimum_scalar': -0.01958910367984701, 'negative_scalars': 1619, 'minimum_psd_eigenvalue': -0.20786135649648568, 'negative_psd_blocks': 491, 'negative_psd_eigenvalues': 740, 'distance_squared': 0.5392457610162822}, 'loss': 0.5392457610162822}\n{'stage': 'fit', 'elapsed': 47.0459893749794, 'iteration': 1623, 'shift': 1e-05, 'best': {'minimum_scalar': -2.6210167988019926e-05, 'negative_scalars': 66, 'minimum_psd_eigenvalue': -4.61781737855416e-05, 'negative_psd_blocks': 97, 'negative_psd_eigenvalues': 148, 'distance_squared': 5.074746432682205e-09}, 'loss': 1.3433160287043974e-08}\n{'stage': 'fit', 'elapsed': 62.049455582979135, 'iteration': 3229, 'shift': 1e-05, 'best': {'minimum_scalar': -9.1519164198358e-06, 'negative_scalars': 54, 'minimum_psd_eigenvalue': -5.786707428398002e-06, 'negative_psd_blocks': 88, 'negative_psd_eigenvalues': 116, 'distance_squared': 7.124624863456701e-10}, 'loss': 1.9710482855811087e-09}\n{'stage': 'fit', 'elapsed': 77.05871041698265, 'iteration': 4817, 'shift': 1e-05, 'best': {'minimum_scalar': -9.944503617970958e-06, 'negative_scalars': 47, 'minimum_psd_eigenvalue': -5.6142591365117635e-06, 'negative_psd_blocks': 84, 'negative_psd_eigenvalues': 106, 'distance_squared': 4.2916070137919366e-10}, 'loss': 5.17640212552802e-10}\n{'stage': 'fit', 'elapsed': 92.05789987498429, 'iteration': 6498, 'shift': 1e-05, 'best': {'minimum_scalar': -9.747112962966125e-06, 'negative_scalars': 43, 'minimum_psd_eigenvalue': -5.056488969061995e-06, 'negative_psd_blocks': 82, 'negative_psd_eigenvalues': 102, 'distance_squared': 3.8748827595784304e-10}, 'loss': 3.9181816717509256e-10}\n{'stage': 'fit', 'elapsed': 107.06560195799102, 'iteration': 8147, 'shift': 1e-05, 'best': {'minimum_scalar': -9.74492100791449e-06, 'negative_scalars': 45, 'minimum_psd_eigenvalue': -5.330715554042124e-06, 'negative_psd_blocks': 82, 'negative_psd_eigenvalues': 102, 'distance_squared': 3.8297750672643125e-10}, 'loss': 4.1621611981521873e-10}\n{'stage': 'fit', 'elapsed': 122.08002533297986, 'iteration': 9513, 'shift': 1e-05, 'best': {'minimum_scalar': -9.46627500722792e-06, 'negative_scalars': 42, 'minimum_psd_eigenvalue': -4.861727555680634e-06, 'negative_psd_blocks': 81, 'negative_psd_eigenvalues': 103, 'distance_squared': 3.515627904604904e-10}, 'loss': 3.7341382983308235e-10}\n{'stage': 'fit', 'elapsed': 137.081406332989, 'iteration': 10509, 'shift': 1e-05, 'best': {'minimum_scalar': -9.46627500722792e-06, 'negative_scalars': 42, 'minimum_psd_eigenvalue': -4.861727555680634e-06, 'negative_psd_blocks': 81, 'negative_psd_eigenvalues': 103, 'distance_squared': 3.515627904604904e-10}, 'loss': 5.13549759653106e-10}\n{'stage': 'fit', 'elapsed': 152.0888478749839, 'iteration': 11845, 'shift': 1e-08, 'best': {'minimum_scalar': -2.270655033832805e-07, 'negative_scalars': 38, 'minimum_psd_eigenvalue': -2.642858816142389e-07, 'negative_psd_blocks': 4, 'negative_psd_eigenvalues': 22, 'distance_squared': 4.5136996742809314e-13}, 'loss': 5.068917905905994e-13}\n{'stage': 'fit', 'elapsed': 167.096512832999, 'iteration': 13203, 'shift': 1e-08, 'best': {'minimum_scalar': -4.936167106524076e-08, 'negative_scalars': 26, 'minimum_psd_eigenvalue': -1.4012330115576928e-07, 'negative_psd_blocks': 2, 'negative_psd_eigenvalues': 10, 'distance_squared': 5.1196424524234623e-14}, 'loss': 8.24042778647373e-14}\n{'stage': 'fit', 'elapsed': 182.09890516698943, 'iteration': 14566, 'shift': 1e-08, 'best': {'minimum_scalar': -2.920757516269103e-09, 'negative_scalars': 21, 'minimum_psd_eigenvalue': -7.155673192984465e-08, 'negative_psd_blocks': 2, 'negative_psd_eigenvalues': 8, 'distance_squared': 1.4054654772473045e-14}, 'loss': 1.4054654772473045e-14}\n{'stage': 'fit', 'elapsed': 197.10306341698742, 'iteration': 16167, 'shift': 1e-08, 'best': {'minimum_scalar': -2.9207496307039113e-09, 'negative_scalars': 21, 'minimum_psd_eigenvalue': -5.06044563260936e-08, 'negative_psd_blocks': 2, 'negative_psd_eigenvalues': 4, 'distance_squared': 6.2050108169740795e-15}, 'loss': 6.2050108169740795e-15}\n{'stage': 'fit', 'elapsed': 212.11418591698748, 'iteration': 17504, 'shift': 0.0, 'best': {'minimum_scalar': -8.634362075520755e-11, 'negative_scalars': 128, 'minimum_psd_eigenvalue': -3.835902777658033e-08, 'negative_psd_blocks': 3, 'negative_psd_eigenvalues': 45, 'distance_squared': 3.0371699187913413e-15}, 'loss': 3.0371699187913413e-15}\n{'stage': 'proposal', 'elapsed': 217.52596924998215, 'iterations': 18000, 'best': {'minimum_scalar': -7.100614494880066e-11, 'negative_scalars': 136, 'minimum_psd_eigenvalue': -3.7341609145631515e-08, 'negative_psd_blocks': 4, 'negative_psd_eigenvalues': 47, 'distance_squared': 2.862745095593625e-15}, 'unscaled': {'minimum_scalar': -2.051392711874668e-10, 'negative_scalars': 136, 'minimum_psd_eigenvalue': -5.4023841344534665e-09, 'negative_psd_blocks': 4, 'negative_psd_eigenvalues': 47, 'distance_squared': 7.020840862148766e-17}}\n{'stage': 'original', 'elapsed': 217.83457862498472, 'deficit': 0.0033827650695227307, 'failed_deferred': []}\n{'stage': 'done', 'elapsed': 231.5409738330054, 'status': 'NO_EXACT_PURE_E8_FEASIBILITY_DECISION', 'negative_scalars': 262}\n",
+  "runner_sha256": "5072aba45b69ab58cb35111dfc909ef4c5256d8faec888572f104ad93d5cd2fd",
+  "checker_sha256": "d0500c6574bbe5ffcef0efb27c0ef5382a1572065f27f7e4c09d9e520b329e9f",
+  "lock_owner": "wrapper"
+}

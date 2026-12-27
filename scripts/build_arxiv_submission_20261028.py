@@ -86,10 +86,11 @@ def build(paper: str, stem: str, pdf: Path, report_path: Path,
     source = checked(folder / "main.tex")
     if not source.is_file():
         raise ValueError(f"Missing submission source: {source}")
+    source_limit = 512 * 1024 if paper == "linear_programming_dimension_bounds" else SOURCE_LIMIT
     with source.open("rb") as stream:
-        payload = stream.read(SOURCE_LIMIT + 1)
-    if not payload or len(payload) > SOURCE_LIMIT:
-        raise ValueError(f"Submission source exceeds {SOURCE_LIMIT} bytes")
+        payload = stream.read(source_limit + 1)
+    if not payload or len(payload) > source_limit:
+        raise ValueError(f"Submission source is empty or exceeds {source_limit} bytes")
     original = hashlib.sha256(payload).hexdigest()
     bibliography = checked(source.with_name("references.bib"))
     if not bibliography.is_file() or not 0 < bibliography.stat().st_size <= 256 * 1024:

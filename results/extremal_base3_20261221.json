@@ -1,0 +1,61 @@
+{
+  "status": "PASS_BOUNDED_RESEARCH_CHECK",
+  "command": [
+    "scripts/replay_extremal_inputs.py",
+    "/private/tmp/gkz_e62f75c700",
+    "middle",
+    "late",
+    "tail"
+  ],
+  "elapsed_seconds": 191.798,
+  "peak_process_tree_rss_bytes": 426246144,
+  "initial_resources": {
+    "free_disk_gib": 67.82,
+    "available_memory_gib": 5.4,
+    "disk_free_bytes": 72825257984,
+    "disk_total_bytes": 994610155520,
+    "available_memory_bytes": 5800345600,
+    "physical_memory_bytes": 25769803776,
+    "free_disk_percent": 7.32199,
+    "available_memory_percent": 22.508303,
+    "resource_policy": {
+      "id": "percentage-v1-20261025",
+      "admission_disk_percent": 2,
+      "admission_memory_percent": 15,
+      "abort_disk_percent": 1,
+      "abort_memory_percent": 6,
+      "cleanup_disk_percent": 2,
+      "rounding_digits": 6,
+      "source_sha256": "51ff53ece114b805c50a79f1e69a72ba4f275296b4239679232fda2c3430114f"
+    }
+  },
+  "wall_limit_seconds": 900,
+  "rss_limit_bytes": 10000000000,
+  "threads": 1,
+  "wall_time_policy": {
+    "source": "User instruction, 22 November 2026",
+    "request": "even LPs if large enough may need more time, though you can use gurobi instead",
+    "preceding_request": "we need to rerun the previous tasks if they are not too large RAM-wise. this is because they are relatively large SDPs and we may need more time for them. also use SDPA on them",
+    "wall_limit_seconds": 900,
+    "duration_selection": "15-minute research batches chosen for the requested longer LP/SDP runs",
+    "supersedes_scientific_default_seconds": 300,
+    "thread_lock_and_resource_gates_unchanged": true,
+    "memory_policy": "separate explicit 10GB user authorization, 23 November UTC"
+  },
+  "memory_policy": {
+    "source": "User instruction, 23 November 2026 UTC (22 November local)",
+    "request": "go up to 10GB RAM usage, no worries",
+    "rss_limit_bytes": 10000000000,
+    "units": "decimal GB; 10,000,000,000 bytes",
+    "supersedes_previous_authorized_rss_bytes": 5000000000,
+    "supersedes_scientific_default_rss_bytes": 1073741824,
+    "thread_lock_and_resource_gates_unchanged": true
+  },
+  "historical_runner_sha256": "4d8a2a74fa9fddcac796ca60f59505e633eb1f9912d4418a4e563debf4594132",
+  "previous_runner_sha256": "596d6ce951bfe028977b520b8277ad4ce1dfafb8830cd67a45c70467838c8aaf",
+  "stdout_bytes": 6703,
+  "stdout": "pinned inputs e62f75c70099f1cfea315871f10e6ac839b3c90f 96162bc7044de8f0f4ce425a67a78b651fac808adc8f4f34b9575dde21bd9f8a 1025\nreduce 0 5.2\njoint 0 7.4\nspecial 0 1.7\npair 0 6.9\nearly 0 5.5\ncollar 0 2.0\narc 0 2.1\nrich 0 3.7\ncuff 0 9.7\nknot 0 12.4\nhinge 0 2.5\nlate_arithmetic 0 0.2\nlate_dual 0 27.6\nlate_finite 0 1.1\nlate_singleton 0 26.4\nlate_moves 0 0.8\nlate_little 0 25.9\nlate_forest_end 0 4.1\nlate_last 0 2.7\nlate_rank21 0 8.0\nlate_oak 0 2.0\ntail_twowall 0 4.4\ntail_sixteen 0 1.9\ntail_smallrank 0 4.1\ntail_rays 0 2.3\ntail_mix 0 1.1\ntail_rim 0 1.5\ntail_isolated 0 17.2\ntail_tangent 0 0.3\ntail_spin 0 0.3\narc cab9c301331bae88bdb7512612c84c1dacbcee06e4273ab90b54e6894e84d38f b96a46bb3c901bef9134f7c465ca1c15f6f9855406fbd5b8604097873d2c2521\nchain_ref 030dbd9c5625672a1c1339ff250f7b15d013760954e24d41631c587734bed339 5ae7fafa01c654917c883c8e7dbb2796930c78bc1102a3737dcd653ea2ac6b69\ncollar 1b7fbff67fb3b57aec9f3e08eca6614f93f4dd352488cf6f307b70880310b74b 8206381a69bc6c7df516e4e8c4f65a46694adc354d1a1fadba0886912c022edb\ncone_ref b837bc2e675e279e4db251f06213b9109f49db3481f3a07b93084f5b0cd71e75 e827b7be71f11681fe23c788831aee421fc69997c3b0ff8693bc0c79dba1687a\nconnected_audit 9304dbfa916b2e488d1fc8bb6ffaeb3b6cbb595e2f26532379628ea00807e19a ec21b72b0670ffff823b96dbc0fa51f6c707351b5b9a92fd2be2f240e81adde1\ncovered 3d8726b55cf0e8946739d3d58b03816469f212f26dca24816b858bf3f8002aa9 5af28f03f9bbc517967789e8fd85cc71740f0abf834c8b91d65c6b00175eabbd\ncuff 976c4610edc4564124c7e1986eb3ee2102428f1778b2be2aec9610060ba17bf2 b349688d9ddb6f166d48e71314b4a309576ef862867856a972801ad6461be2b9\nearly 7ffda8e2dda6c5ced64ff3d584a0e5d223b91d19d40d640102aa108ce245195b 7b68ad6ccc912ce7991b9faef95f9956ba8a509aa81ab2c9079deee1f0151b7d\nforest_audit 21e74667cf881f04ced2279f9eba7635aaafd0ae43a78655fcac8fe62ec6f113 c239cb95f92aaa74daf6ca8ef44df835a3dfbac2b73613afb1dfc2cd41f516ea\nforest_controls 508298bfec03122ca8d66573b7c77c9bc26ac578b1936a8c8acc7c5f907ec1d5 d98fef83a0c6d0e53dfc86d608ba9b63f635d4dca304c8d77b3f2282425d4851\nforest_pivot_check 9900ab50dd6294513518c80b33d67f10960527e6904d340ba085695cb4ae36e0 87121b79c63f2253145266187b878cb1ecf544893e40d4c04681be529e64b70a\nhinge a2652a777048803224c64d2f01cc2fbeef09ba3e2eaac5cae2b67e1d6bde27bc 0f6e23e7b28d3924c6275858a8964baaeb74557e999813ed56aae398ae048f2e\nideal_audit 2dfba29c18abdcba7340c022531faf2c61d967afbff0f6201bf9214a21b8c2af 40063448eb65905ead4f6fd22954d17f3c6dacf35c9309c60236d6cce19a5546\nideal_auxiliary 6f1bd08294fd1c9c94ecb689269b8dcd3140969d54e6868464750149be4b762a b6427365b66bfd41ca909d211d16418c242aa1dbd6394b7098ba770cd8ef36c5\ninitials 3d1b33cee7587cb297a11664425f726cd70644472f06dbbc9a475ead4f005a41 4b9a5251ab257a437b7e49a22b182aa32b8f916130f1b6b5ade1aefea3b08c02\njoint 546ccafd7a4299edb41ba59eaa61e5b809a2e582379c086e7e07a27573eaf0a4 08178cbb5f4fd2fa28d680925f22258262f12544537442ea31d33820cbe15b01\nknot 172726e366f8dde2c24deb4be1ec696de0804aca4e95a7c785e28ca65ece7f27 b2538d2647f794131d4cc41425ff93446733dc4e6372b775cf159bbe4661aac8\nlate_arithmetic 320bb6a665b5889321d6d68cb531f8359a27c2b3286edb68a64f5eaefaa7bf25 109ec796b6ff886f498409f127653b9abc37d16f34facaff2f15762dd56754b5\nlate_dual bc22c269e1094025d58061dfff573974e12a73280ef734d8329c1dcea77306c8 e8b66b91737977e2e7bfafbab631c82ad8e1b05c6390d71ad51fc77daf27f11c\nlate_finite 0d52218c72f1b21aa07e5916748fc547d25ac37f6058a4f9ce3310f1148ab8b5 0a1025f012172ca6d2905aeb3259d6e637e561523bf74fb0c16b182da6322496\nlate_forest_end a77446e621290c92ee5b6f106b31a8b980934c1e6205cf9a989a7481f067cbc5 8e73d23b3073d086249e9f41cd82509f5ea9712fa40b13cfe903a6a36d37813d\nlate_last c0cb0a9b4f7dd272a108848eaaf990c8bc06b162a163b7db474ab51dea231267 5dd47902cafb0d264f146d54344085f261be36f1dd5dac3c1c95159d88eadde5\nlate_little fe555645b5e289701739dfdbc645024aaa47f8b6da547b4337cc572cffe3dcbc ad823088c34c85ddb8ded51430bbcb7ca43a02526d14d5c717fa6763d8f3dbc0\nlate_moves 430b0c69a2b546f5228bc6400b90c98959282c01a631ad5d9feed9f8e498e9d6 f6d43b80a4907fb4dc395f0815caeb2078570e6a7409b71621bcfd58be909790\nlate_oak b0fc0ed4185bfaf59a57ac2f77ce2052c675a91845e1ed524607e58294c6c516 3b6e8719d96a1ff7a27b014dd829725285b6145e47eb5bc4054b8e5b43e30c83\nlate_rank21 9acc650e91ed5cf0be4b8bf4c63162a31c5096f394eb7875d34278d777d1c1de 5c09b3aedde557cc9a1f4c87b99b40a18105b8eed92b554d3a95c31f7e342d5c\nlate_singleton ac3f50a23846e74a3546c36e1b982549ce252d1d131a0abfcfbf4dcca5bc5826 14e988552b35f38e51879b34c8c6a23687aed541ad677c122c53b3fdfc4fee21\npair 3c96be72da49200dd9fa4e1a3ca9cdd5f3b42d7bca2c990e904c13b453ab8c96 fde1a1c24861108ebf0b5ed3d17e7c2f2fa360e41b4de3497cc79b66f9be4150\nrecursion_audit 7233853ea6c5f05964c505b833705037a285e08822740d547a0f4c708dca128d 3975b63e929836ae338e505da2e4b09e340a9cd48c869030e1b87754a094b985\nreduce 424d8decb325d618ba57ad386ec59aa5d9607c8b8b3faf6265f2a276c212803b 11dc2103f10f9518854221aed15718f74d248fb62194b8c30a303e446730355d\nrich 906f4ed088827c84eb385ef0f42043cb222441d09719e096d4aeef7fcc0bdffb ad0301e18981cc4b9c3a16455a8c34afc846fb723803c7ef206afce3d8d34e04\nroots dbdefba0c86325c66b4cdd80a075b9c9f31ee2e8c36cd775a5f9a96ddfdbafc2 93465a892a2614fda8a42e774c96bc876b1c136f63bf3d6f3c5cf0cfea7f1749\nspecial dd147a9b08feff12457a7c64041a98ce744a24a5ef32f3ac6f7f8ab2ce3fb78a a03a927e45dcdd789b167a481c4bd50276e254a3ac4b01f1ba414431f9d325a5\ntail_isolated 5b8c0a9b29cde7a72a26fd43b6fe6919e211649c7c311188e36d17e163317924 c1c8d5bdac25af333472d0cd297db3cf1e4dc476b068e2ee82cea606b79e140c\ntail_mix ccd5cc08f469a0dcb7efb38b361f00cd2fc685ee07fa44b83309b8cf10452742 fe6dd1400c43be1a1f203ec29e7cb896fcda43bf3e0b0db1916990441fffe40a\ntail_rays 955e3436d339b777afaa0b874ea506bba4b109cf2739bba55de926504bb71b56 6ca6637ffac30c66fa6f1577aab56ad240c724c9b0e9795f4821e3166f18fac9\ntail_rim d696775f5557daca7d87d92881102a7657726df379ee223af8cda882c8307932 34474f0aea21d647ab418434c81409a92c74ffbda74cee81623c49f3016aaa6c\ntail_sixteen 7e2700a6c9c4d378cba5062be887e912a46f16effacf27e9e02ce22ae01f7aee f0d9606c683e768f0d527e96d691a26797c2f9298c80d7294597c5cc7f26902a\ntail_smallrank 5db63f1b69b5fc753dda3ea22ef90dd6db599c359dfad6468a2793cd75d36e35 cf44811635d867314728b56f88876acb7ca8b66f5bd606b90c15921c5fcd16ca\ntail_spin 166632cc5a090be6f0df3cac6078d9d0620a9721f8b51ec56045f2e45fafc9e7 e7a4306904c498d9123506871ff9b34612a2f8c89b9c4efaf4d852a40ef8cbb2\ntail_tangent e5af98bcfdd2e59a6c22137118219769f5441a87bcbeb1a0d00597c62e413a2b 61cfc53ae9a376ee75ce3ba2fe52e8f08bc6f1906b86350d1826b63e88d6c7d6\ntail_twowall 799145dd7e318dc1d22142c563e33141598b7ee1b3862eaeeb1412f3e66eaef5 00f652d3cd5041dd0136eb20133570d659870945c4635fd876fdedb80442bac0\nvale 1349601b6dbc33feb136d375bd386f0bc571affa4cea214de094e36711281a65 d09b37db2e80a4991064b533b6bd570d97a92ecc033debd1802e4ba698fbdac6\nbatches [\"middle\", \"late\", \"tail\"] dispatched jobs to date 43\n",
+  "runner_sha256": "5072aba45b69ab58cb35111dfc909ef4c5256d8faec888572f104ad93d5cd2fd",
+  "checker_sha256": "c72fa665276a1d4e7a3dc0c5357646324e5afe895acc5d9d6120e312833c1fc2",
+  "lock_owner": "wrapper"
+}

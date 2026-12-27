@@ -1,14 +1,103 @@
 # Reproducing the LP dimension certificates
 
-The [LP manuscript](../../arxiv/linear_programming_dimension_bounds/main.pdf)
-uses one list of local inequalities for each compact or compact arithmetic
-configuration. The [published certificate](disjoint_supports.json) identifies
+The [working manuscript](../../arxiv/linear_programming_dimension_bounds/main.pdf)
+of 22 December 2026 gives **21** for finite volume, **17** for compact polytopes and **15** for compact
+arithmetic polytopes. Section 7 treats all higher dimensions. Section 8
+and Appendix A describe the exact checks and reproduction files.
+
+### Scope of the December research files
+
+The separate [compact dimension-ten review](../../research/global_formulation/compact_ten_height_review.md)
+has its parent and final LP arrays and the scaled certificate in Git.
+The [compact dimension-nine calculation](../../research/global_formulation/compact_nine_pure_results.md)
+includes the original pure-opening model, the reduced scalar LP and both
+rational endpoint witnesses. These data test the scalar rows and matrix
+diagonals. Full SDP feasibility remains open.
+
+The research notes also refer to local solver files. The checkout includes
+selected verification records. Large intermediate models, reduction proofs
+and native checkpoints from earlier stages remain local. A complete solver
+preflight needs all files identified in its recorded input hashes. A saved
+preflight receipt alone cannot supply those inputs.
+
+## §3. Finite volume at a vertex of maximum height
+
+The height construction and the case reductions originate in joint work
+by Lizi Guo, Alexander Kolpakov and Fangting Zheng. For provenance,
+the supplied December draft develops these in Part III. The [extended
+calculations](https://github.com/GeoTopChristy/CoxeterDimBound-Proofs/blob/be8d957500c78d456587a4977d7e92b84082a5f1/Detailed-appendices.pdf)
+and the [data and verification programs](https://github.com/GeoTopChristy/CoxeterDimBound/tree/e62f75c70099f1cfea315871f10e6ac839b3c90f)
+identify the original inputs. The working article derives the geometry
+in §3. The finite calculations still use pinned files from that repository.
+
+The [descent](../../arxiv/linear_programming_dimension_bounds/main.pdf#page=4)
+leaves dimensions 22 through 25. The
+[case reductions](../../arxiv/linear_programming_dimension_bounds/main.pdf#page=11)
+give simultaneous comparisons and the
+[symmetric LP](../../arxiv/linear_programming_dimension_bounds/main.pdf#page=53)
+gives upper bound zero on a strictly positive gap. The connected
+reduction also uses 28 quadratic checks in dimension 22.
+
+For the local verification stages use the same private work tree as
+the [intermediate computations](../../research/global_formulation/extremal_lp.md#how-to-reproduce-the-arithmetic).
+Set `work` to the directory containing `partIII/`, and use a fresh ledger
+name on replay. Run each command separately under CPython 3.12.
+
+```sh
+runner=scripts/run_bounded_scientific_long_10gb_20261123.py
+python3.12 -B "$runner" --parent-lock --ledger results/local_cone.json -- scripts/check_connected_reductions.py "$work" --stage cone
+python3.12 -B "$runner" --parent-lock --ledger results/local_finite.json -- scripts/check_disconnected_reductions.py "$work" --stage routing
+python3.12 -B "$runner" --parent-lock --ledger results/local_ideal.json -- scripts/check_ideal_reductions.py "$work" --stage routing
+```
+
+The [connected check](../../results/height_connected2_20261223.json)
+reconstructs the final exclusions and the equality on 25 active sets.
+The [disconnected check](../../results/height_disconnected2_20261223.json)
+verifies table transitions and budgets. The
+[ideal check](../../results/height_ideal2_20261223.json) recomputes the
+link multisets and checks their partition. Each driver pins the same
+925 manifest entries. To repeat a specific intermediate calculation,
+replace its local stage with a worker name from the corresponding
+[connected](connected_reductions.py), [disconnected](disconnected_reductions.py)
+or [ideal](ideal_reductions.py) schedule. The three local checks alone
+do not replay every intermediate elimination.
+
+The [21 December inputs](../../results/section_lp_20261221/sources.json)
+include the original four working notes. Their conditional statements
+describe the scope of the standalone check.
+
+For a short arithmetic replay, run the following from the repository root
+with Python 3.12, the macOS watchdog utilities and a fresh ledger path.
+The [checker](../../scripts/check_section_geometry.py) reads the
+[frozen geometric data](../../results/section_geometry_20261222/geometry.jsonl.gz)
+and solves for the rational weights using the standard library.
+
+```sh
+mkdir -p formal/.proof-batches
+python3.12 -B scripts/run_bounded_scientific_long_10gb_20261123.py \
+    --parent-lock --ledger results/section_geometry_check_fresh.json -- \
+    scripts/check_section_geometry.py results/section_geometry_20261222/geometry.jsonl.gz
+```
+
+The [22 December check](../../results/section_final_independent_20261222.json)
+covers 5,706 systems, with five exact equalities. It uses reselected
+positions in the ideal boxes. The [original LP optima](../../results/section_lp_20261221/optima.json)
+and [exact replay](../../results/section_lp_20261221/replay.json) refer to
+the 21 December systems. Both calculations give a largest upper bound
+of zero. The [full reproduction instructions](../../research/global_formulation/section_results.md#reproducing-the-calculation)
+describe how to rebuild the data and replay the original LPs.
+Independent review of geometric coverage remains necessary.
+
+## §§4–6. Graph certificates for the compact bounds
+
+Each compact or compact arithmetic configuration has one list of local
+inequalities. The [published certificate](disjoint_supports.json) identifies
 750 classes by their selected inequalities and 167 by the local theorem
 excluding them. The compact catalogue in dimensions 18–29 is shared by both
 arguments. The combined catalogue adds the arithmetic cases in dimensions 16
 and 17.
 
-## Exact catalogue and LP replay
+### Exact catalogue and LP replay
 
 Run these commands in order from the repository root with Python 3.11 or
 later. The repository watchdog uses the macOS resource utilities `vm_stat`,
@@ -52,7 +141,13 @@ catalogue, both matrices and the original candidate to their SHA-256 hashes.
 [Compact archive](../../results/existing_proof_compact17_energy_master01_20261118/)
 · [Combined archive](../../results/existing_proof_arithmetic15_energy_master01_20261118/)
 
-## Lean replay of the manuscript
+## Historical Hexagon v2 verification
+
+The [3 December edition at commit `4bf50d76`](https://github.com/sashakolpakov/CoxeterPolytopes/tree/4bf50d7630336a1908c29257bb24455668eb835b/arxiv/linear_programming_dimension_bounds)
+used a finite-volume bound of 57. Its [submission receipt](../../release/linear_programming_dimension_bounds/hexagon_v2_20261203.json)
+identifies the submitted source. The Lean release covers that incidence
+argument and the compact graph certificates. The height comparisons in
+the current §3 use the separate rational check above.
 
 The [incidence theorem](../../formal/CoxeterProofs/LPCornerIncidence.lean)
 counts the same corners in two orders. A triangle receives weight at

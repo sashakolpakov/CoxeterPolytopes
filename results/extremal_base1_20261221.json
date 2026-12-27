@@ -1,0 +1,61 @@
+{
+  "status": "PASS_BOUNDED_RESEARCH_CHECK",
+  "command": [
+    "scripts/replay_extremal_inputs.py",
+    "/private/tmp/gkz_e62f75c700",
+    "ideal",
+    "connected",
+    "recursion"
+  ],
+  "elapsed_seconds": 95.07,
+  "peak_process_tree_rss_bytes": 426065920,
+  "initial_resources": {
+    "free_disk_gib": 68.12,
+    "available_memory_gib": 5.5,
+    "disk_free_bytes": 73141149696,
+    "disk_total_bytes": 994610155520,
+    "available_memory_bytes": 5908758528,
+    "physical_memory_bytes": 25769803776,
+    "free_disk_percent": 7.353751,
+    "available_memory_percent": 22.929001,
+    "resource_policy": {
+      "id": "percentage-v1-20261025",
+      "admission_disk_percent": 2,
+      "admission_memory_percent": 15,
+      "abort_disk_percent": 1,
+      "abort_memory_percent": 6,
+      "cleanup_disk_percent": 2,
+      "rounding_digits": 6,
+      "source_sha256": "51ff53ece114b805c50a79f1e69a72ba4f275296b4239679232fda2c3430114f"
+    }
+  },
+  "wall_limit_seconds": 900,
+  "rss_limit_bytes": 10000000000,
+  "threads": 1,
+  "wall_time_policy": {
+    "source": "User instruction, 22 November 2026",
+    "request": "even LPs if large enough may need more time, though you can use gurobi instead",
+    "preceding_request": "we need to rerun the previous tasks if they are not too large RAM-wise. this is because they are relatively large SDPs and we may need more time for them. also use SDPA on them",
+    "wall_limit_seconds": 900,
+    "duration_selection": "15-minute research batches chosen for the requested longer LP/SDP runs",
+    "supersedes_scientific_default_seconds": 300,
+    "thread_lock_and_resource_gates_unchanged": true,
+    "memory_policy": "separate explicit 10GB user authorization, 23 November UTC"
+  },
+  "memory_policy": {
+    "source": "User instruction, 23 November 2026 UTC (22 November local)",
+    "request": "go up to 10GB RAM usage, no worries",
+    "rss_limit_bytes": 10000000000,
+    "units": "decimal GB; 10,000,000,000 bytes",
+    "supersedes_previous_authorized_rss_bytes": 5000000000,
+    "supersedes_scientific_default_rss_bytes": 1073741824,
+    "thread_lock_and_resource_gates_unchanged": true
+  },
+  "historical_runner_sha256": "4d8a2a74fa9fddcac796ca60f59505e633eb1f9912d4418a4e563debf4594132",
+  "previous_runner_sha256": "596d6ce951bfe028977b520b8277ad4ce1dfafb8830cd67a45c70467838c8aaf",
+  "stdout_bytes": 1469,
+  "stdout": "pinned inputs e62f75c70099f1cfea315871f10e6ac839b3c90f 96162bc7044de8f0f4ce425a67a78b651fac808adc8f4f34b9575dde21bd9f8a 1025\nideal_auxiliary 0 7.9\nideal_audit 0 12.4\ncovered 0 2.4\nchain_ref 0 4.5\nconnected_audit 0 58.1\nvale 0 3.2\ncone_ref 0 4.7\nrecursion_audit 0 1.0\nchain_ref 030dbd9c5625672a1c1339ff250f7b15d013760954e24d41631c587734bed339 5ae7fafa01c654917c883c8e7dbb2796930c78bc1102a3737dcd653ea2ac6b69\ncone_ref b837bc2e675e279e4db251f06213b9109f49db3481f3a07b93084f5b0cd71e75 e827b7be71f11681fe23c788831aee421fc69997c3b0ff8693bc0c79dba1687a\nconnected_audit 9304dbfa916b2e488d1fc8bb6ffaeb3b6cbb595e2f26532379628ea00807e19a ec21b72b0670ffff823b96dbc0fa51f6c707351b5b9a92fd2be2f240e81adde1\ncovered 3d8726b55cf0e8946739d3d58b03816469f212f26dca24816b858bf3f8002aa9 5af28f03f9bbc517967789e8fd85cc71740f0abf834c8b91d65c6b00175eabbd\nideal_audit 2dfba29c18abdcba7340c022531faf2c61d967afbff0f6201bf9214a21b8c2af 40063448eb65905ead4f6fd22954d17f3c6dacf35c9309c60236d6cce19a5546\nideal_auxiliary 6f1bd08294fd1c9c94ecb689269b8dcd3140969d54e6868464750149be4b762a b6427365b66bfd41ca909d211d16418c242aa1dbd6394b7098ba770cd8ef36c5\nrecursion_audit 7233853ea6c5f05964c505b833705037a285e08822740d547a0f4c708dca128d 3975b63e929836ae338e505da2e4b09e340a9cd48c869030e1b87754a094b985\nvale 1349601b6dbc33feb136d375bd386f0bc571affa4cea214de094e36711281a65 d09b37db2e80a4991064b533b6bd570d97a92ecc033debd1802e4ba698fbdac6\nbatches [\"ideal\", \"connected\", \"recursion\"] dispatched jobs to date 8\n",
+  "runner_sha256": "5072aba45b69ab58cb35111dfc909ef4c5256d8faec888572f104ad93d5cd2fd",
+  "checker_sha256": "c72fa665276a1d4e7a3dc0c5357646324e5afe895acc5d9d6120e312833c1fc2",
+  "lock_owner": "wrapper"
+}

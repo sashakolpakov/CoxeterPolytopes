@@ -18,7 +18,8 @@ def main():
     parser.add_argument("--output", required=True)
     parser.add_argument("--upper-dimension", type=int, choices=(57,),
         help="Use the retained n>=58 theorem to cover the complementary tail")
-    parser.add_argument("--level", type=int, choices=(1, 2, 3, 4, 5, 6, 7), default=7)
+    parser.add_argument("--level", type=int, choices=(1, 2, 3, 4, 5, 6, 7, 8), default=7,
+        help="Declared hierarchy level; level8 adds common marked direct/inverse responses")
     parser.add_argument("--input")
     parser.add_argument("--point")
     args = parser.parse_args()

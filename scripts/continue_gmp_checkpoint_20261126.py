@@ -96,16 +96,39 @@ def state(path,m,sizes):
         affine_feasibility_not_inferred_from_barrier_state=True)
 
 
-def native(input_path,out,seconds,iterations,initial=None,shape=None):
+def native(input_path,out,seconds,iterations,initial=None,shape=None,owned_rss_limit_bytes=8_800_000_000,validated_initial=None):
+    if not 0 < owned_rss_limit_bytes <= 15_000_000_000:
+        raise ValueError('The native RSS stop must respect the approved 15 GB cap')
     solver=gmp.executable_check();gmp.parameters(out/'param.sdpa',256,iterations)
     command=[str(gmp.EXECUTABLE),'-ds',str(input_path),'-o',str(out/'native.result'),'-p',str(out/'param.sdpa')]
     initial_info=None
     if initial is not None:
-        fields,initial_info=state(initial,*shape)
-        checkpoint=out/'native_initial.dat'
-        checkpoint.write_text('\n'.join(fields[k] for k in ('xVec','xMat','yMat'))+'\n')
-        del fields
-        if not checkpoint.read_text().startswith('{'):raise ValueError('Report header leaked into initial state')
+        if validated_initial is None:
+            fields,initial_info=state(initial,*shape)
+            checkpoint=out/'native_initial.dat'
+            checkpoint.write_text('\n'.join(fields[k] for k in ('xVec','xMat','yMat'))+'\n')
+            del fields
+        else:
+            checkpoint,proof_path,shape_path=map(Path,validated_initial)
+            proof=gmp.read(proof_path)
+            required={Path(__file__).resolve(),ROOT/'scripts/prepare_gmp_restart_arrays_20261128.py',
+                Path(feasibility.__file__).resolve(),Path(conic.__file__).resolve(),Path(field_rounding.__file__).resolve()}
+            bound={Path(p).resolve() for p in proof['source_bindings']}
+            if (proof['status']!='GMP_RESTART_ARRAYS_EXACTLY_VALIDATED' or not required<=bound
+                    or Path(proof['source_native']).resolve()!=Path(initial).resolve()
+                    or proof['source_native_sha256']!=solver_gate.file_digest(initial)
+                    or proof['source_report_sha256']!=solver_gate.file_digest(Path(initial).parent/'result.json')
+                    or Path(proof['initialization_file']).resolve()!=checkpoint.resolve()
+                    or proof['initialization_sha256']!=solver_gate.file_digest(checkpoint)
+                    or proof['shape_sha256']!=solver_gate.file_digest(shape_path)
+                    or proof['variables']!=shape[0] or proof['native_block_sizes']!=shape[1]
+                    or proof['state']['cone_state_strictly_positive'] is not True):
+                raise ValueError('No matching exact restart-array preparation proof')
+            gmp.check_bindings(proof['source_bindings'])
+            initial_info=dict(proof['state'],validation_process_exited=True,
+                preparation_proof=str(proof_path),preparation_proof_sha256=solver_gate.file_digest(proof_path))
+        with checkpoint.open() as stream:
+            if stream.read(1)!='{':raise ValueError('Report header leaked into initial state')
         command+=['-id',str(checkpoint)]
         initial_info.update(source=str(initial),source_sha256=solver_gate.file_digest(initial),
             initialization_sha256=solver_gate.file_digest(checkpoint),only_three_arrays=True)
@@ -119,7 +142,7 @@ def native(input_path,out,seconds,iterations,initial=None,shape=None):
         worker=subprocess.Popen(command,stdout=stream,stderr=subprocess.STDOUT)
         while worker.poll() is None:
             current=gmp.process_rss(os.getpid());peak=max(peak,current)
-            if current>8_800_000_000:stop='OWNED_NATIVE_MEMORY_LIMIT'
+            if current>owned_rss_limit_bytes:stop='OWNED_NATIVE_MEMORY_LIMIT'
             if time.monotonic()-started>seconds:stop='NATIVE_BATCH_TIME_LIMIT'
             if stop:
                 worker.terminate()
@@ -128,7 +151,20 @@ def native(input_path,out,seconds,iterations,initial=None,shape=None):
                 break
             time.sleep(.5)
     path=out/'native.result'
-    text=path.read_text() if path.exists() and path.stat().st_size<128*1024**2 else ''
+    text='';arrays={k:False for k in ('xVec','xMat','yMat')}
+    if path.exists() and path.stat().st_size<128*1024**2:
+        header=[];in_header=True;header_bytes=0
+        with path.open() as stream:
+            for line in stream:
+                key=re.match(r'^\s*(xVec|xMat|yMat)\s*=',line)
+                if key:
+                    in_header=False;arrays[key[1]]=True
+                if in_header:
+                    header_bytes+=len(line)
+                    if header_bytes>1024**2:raise ValueError('Oversized native metadata header')
+                    header.append(line)
+                if all(arrays.values()):break
+        text=''.join(header)
     stdout=(out/'solver.stdout').read_text()
     phase=re.search(r'phase\.value\s*=\s*(\S+)',text)
     precision=re.search(r'^\s*precision\s*=\s*(\d+)',text,re.M)
@@ -137,13 +173,15 @@ def native(input_path,out,seconds,iterations,initial=None,shape=None):
         if not precision or int(precision[1])!=256 or formats!={k:'%+100.90Fe' for k in ('xPrint','XPrint','YPrint','infPrint')}:
             raise ValueError('Wrong native arithmetic precision or output formats')
     metrics={k:v for k,v in re.findall(r'^\s*(mu|objValPrimal|objValDual|p\.feas\.error|d\.feas\.error|relative eps|gap)\s*=\s*(\S+)',text,re.M)}
+    count=re.search(r'^\s*Iteration\s*=\s*(\d+)',text,re.M)
     return dict(status=stop or ('NATIVE_TERMINAL_STATUS' if phase else 'NATIVE_ERROR_NO_TERMINAL_PHASE'),
         phase=phase[1] if phase else None,returncode=worker.returncode,command=command,solver=solver,
         precision_bits=256,reported_precision_bits=int(precision[1]) if precision else None,
         full_precision_output_formats=formats,metrics=metrics,
-        solution_arrays_present={k:k in text for k in ('xVec','xMat','yMat')},
+        solution_arrays_present=arrays,completed_iterations=None if count is None else int(count[1]),
         native_result_sha256=solver_gate.file_digest(path) if path.exists() else None,
-        observed_owned_process_tree_rss_bytes=peak,elapsed_seconds=time.monotonic()-started,
+        observed_owned_process_tree_rss_bytes=peak,inner_owned_memory_stop_bytes=owned_rss_limit_bytes,
+        elapsed_seconds=time.monotonic()-started,
         actual_native_wall_limit_seconds=seconds,
         initialization=initial_info,iteration_limit=iterations,
         completed_checkpoint_is_not_a_feasibility_certificate=True)

@@ -3,10 +3,12 @@
 Finite volume: one corner rule and two kinds of vertex
 ======================================================
 
-The general finite-volume argument proves the repository ceiling
+The geometric dimension article proves the reviewed ceiling
 :math:`n\leq57` for finite-sided, finite-volume real hyperbolic Coxeter
 polytopes. It assumes neither arithmeticity nor compactness. Ideal vertices
 may be nonsimple, and no bound on the number of facets is imposed.
+The :ref:`sharp bound of 21 in §3 of the LP companion <lp-maximum-height>`
+uses a separate comparison at one vertex of maximum height.
 
 Parts I and IV of the :download:`combined dimension article <../../manuscripts/addenda/dimension_bounds_20261030/main.pdf>`
 contain the geometric argument, finite algorithm contracts and reviewed
